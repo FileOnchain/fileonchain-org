@@ -1,4 +1,5 @@
 import * as React from "react";
+import { ViewTransition } from "react";
 import { cn } from "@/lib/cn";
 
 interface PageHeaderProps {
@@ -39,9 +40,11 @@ export const PageHeader = ({
       className="flex items-center gap-3 animate-fade-up motion-reduce:animate-none"
       style={reveal(0)}
     >
-      <span className="font-mono text-[10px] font-semibold tracking-[0.22em] text-primary">
-        N°{index}
-      </span>
+      <ViewTransition name="page-eyebrow" share="page-morph">
+        <span className="font-mono text-[10px] font-semibold tracking-[0.22em] text-primary">
+          N°{index}
+        </span>
+      </ViewTransition>
       <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">
         {kicker}
       </p>
@@ -50,12 +53,14 @@ export const PageHeader = ({
 
     <div className="mt-5 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div className="max-w-2xl space-y-3">
+        <ViewTransition name="page-title" share="page-morph">
         <h1
           className="text-balance text-4xl font-bold leading-[1.02] tracking-tight text-foreground md:text-5xl animate-fade-up motion-reduce:animate-none"
           style={reveal(60)}
         >
           {title}
         </h1>
+        </ViewTransition>
         {lede && (
           <p
             className="text-pretty text-sm leading-relaxed text-muted md:text-base animate-fade-up motion-reduce:animate-none"
