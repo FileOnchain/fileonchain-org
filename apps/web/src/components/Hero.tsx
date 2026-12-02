@@ -5,7 +5,6 @@ import { motion } from "motion/react";
 import { FiArrowRight } from "react-icons/fi";
 import ChunkFlowVisual from "@/components/ChunkFlowVisual";
 import MagneticButton from "@/components/MagneticButton";
-import WordReveal from "@/components/WordReveal";
 import LiveLedgerTicker, {
   StatCounter,
   type LedgerTickerEvent,
@@ -89,7 +88,7 @@ interface RecentAnchorEvent {
  *
  * Composition:
  *   1. Kicker chip a newcomer can parse, with a live dot
- *   2. Word-by-word revealed headline (bold sans, no italics, no gradients)
+ *   2. Headline (bold sans, no italics, no gradients), static: it is the LCP
  *   3. Subhead with the two concrete examples
  *   4. Two magnetic-style CTAs (primary anchor + ghost)
  *   5. Live ledger ticker strip (real indexed anchors only)
@@ -107,37 +106,28 @@ const Hero = ({
     <section className="relative w-full">
       <div className="grid w-full items-center gap-10 md:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         {/* Text column ----------------------------------------------------- */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4 }}
-          className="flex flex-col items-start gap-6"
-        >
+        {/* Rendered without an entrance on purpose: the headline and the
+            intro paragraph are the phone LCP element, and an opacity-0
+            start kept them invisible until the client JS had hydrated
+            (5.7 s on a throttled phone). Motion lives on the figure. */}
+        <div className="flex flex-col items-start gap-6">
           {/* Kicker */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: EASE_OUT }}
+          <div
             className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted backdrop-blur"
           >
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-success">
               <span className="absolute inset-0 animate-orbit-pulse rounded-full bg-success" />
             </span>
             <span>Open evidence protocol · local verifier · hash-only by default</span>
-          </motion.div>
+          </div>
 
-          {/* Headline — word-by-word reveal, no italic, no gradient */}
-          <WordReveal
-            as="h1"
-            text={`Seal any file or agent run.\nAnyone can verify it.`}
-            className="text-balance whitespace-pre-line text-[44px] font-bold leading-[0.98] tracking-tight md:text-6xl lg:text-[72px] text-foreground"
-          />
+          {/* Headline: no italic, no gradient */}
+          <h1 className="text-balance whitespace-pre-line text-[44px] font-bold leading-[0.98] tracking-tight md:text-6xl lg:text-[72px] text-foreground">
+            {`Seal any file or agent run.\nAnyone can verify it.`}
+          </h1>
 
           {/* Subhead */}
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.9, ease: EASE_OUT }}
+          <p
             className="max-w-xl text-pretty text-base leading-relaxed text-muted md:text-lg"
           >
             A document, a dataset, a release, or a full{" "}
@@ -154,15 +144,10 @@ const Hero = ({
             that shows it existed, unchanged, at that time. Anyone can check it
             with the open verifier. Store the bytes onchain if you want to; by
             default only the hash leaves your machine.
-          </motion.p>
+          </p>
 
           {/* CTAs — magnetic primary + ghost outline */}
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 1.0, ease: EASE_OUT }}
-            className="mt-1 flex flex-wrap items-center gap-3"
-          >
+          <div className="mt-1 flex flex-wrap items-center gap-3">
             <MagneticButton
               href="#dropzone"
               data-cta="upload_file"
@@ -185,7 +170,7 @@ const Hero = ({
                 ›
               </span>
             </Link>
-          </motion.div>
+          </div>
 
           {/* Live ledger ticker — real indexed anchors only; hidden while
               the feed loads or when the indexer has no rows. */}
@@ -231,8 +216,7 @@ const Hero = ({
               </>
             )}
           </motion.div>
-
-        </motion.div>
+        </div>
 
         {/* Visual column ---------------------------------------------------- */}
         <motion.div
