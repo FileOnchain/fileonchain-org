@@ -5,7 +5,6 @@ import AnalyticsGate from "@/components/AnalyticsGate";
 import CtaTracker from "@/components/CtaTracker";
 import ThemeProvider from "@/components/ThemeProvider";
 import AuthSessionProvider from "@/components/providers/AuthSessionProvider";
-import WalletPairingProviders from "@/components/providers/WalletPairingProviders";
 import VersionWatcher from "@/components/VersionWatcher";
 import { ToastProvider } from "@/components/ui/Toast";
 import Nav from "@/components/layout/Nav";
@@ -211,17 +210,19 @@ export default function RootLayout({
       <body className="bg-background text-foreground font-sans min-h-screen flex flex-col antialiased">
         <ThemeProvider>
           <AuthSessionProvider>
-            <WalletPairingProviders>
-              <ToastProvider>
-                <VersionWatcher />
-                <ScrollProgress />
-                <Nav />
-                <RouteFade>
-                  <div className="flex-1">{children}</div>
-                </RouteFade>
-                <Footer />
-              </ToastProvider>
-            </WalletPairingProviders>
+            {/* Wallet-pairing providers (TON Connect, Hedera AppKit) are
+                mounted by the wallet surfaces that use them, not here:
+                at the root they shipped ~200 KB gzipped of TON Connect UI
+                to every page, the blog included. */}
+            <ToastProvider>
+              <VersionWatcher />
+              <ScrollProgress />
+              <Nav />
+              <RouteFade>
+                <div className="flex-1">{children}</div>
+              </RouteFade>
+              <Footer />
+            </ToastProvider>
           </AuthSessionProvider>
         </ThemeProvider>
         {/* Delegated `data-cta` click tracking; inert without a GA id. */}

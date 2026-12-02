@@ -24,6 +24,7 @@ import { getFamilyAddress, useWalletStates } from "@/states/wallet";
 import WalletAccountPanel from "@/components/chain/WalletAccountPanel";
 import { NetworkId, networks } from "@autonomys/auto-utils";
 import { truncateFileName } from "@/utils/truncateFileName";
+import WalletPairingProviders from "@/components/providers/WalletPairingProviders";
 
 const ADDRESS_MAX = 16;
 
@@ -184,7 +185,13 @@ interface WalletConnectPanelProps {
  * global active anchoring chain; callers that want to follow the connected
  * wallet do it via `onConnected`.
  */
-export const WalletConnectPanel = ({
+export const WalletConnectPanel = (props: WalletConnectPanelProps) => (
+  <WalletPairingProviders>
+    <WalletConnectPanelBody {...props} />
+  </WalletPairingProviders>
+);
+
+const WalletConnectPanelBody = ({
   initialFamily,
   onConnected,
   onSignedIn,

@@ -474,6 +474,9 @@ over hardcoding URLs or titles. The whole tree is server-rendered: never
 wrap `children` of the root layout in a `next/dynamic({ ssr: false })`
 component, or every page prerenders as an empty client-side-rendering
 bailout shell (see `components/providers/WalletPairingProviders.tsx`).
+Keep wallet SDKs and their providers out of the root layout: the TON +
+Hedera pairing providers wrap only `WalletConnectPanel` and the profile
+page, because at the root they shipped ~200 KB gzipped to every page.
 
 ## Language & claims policy
 
