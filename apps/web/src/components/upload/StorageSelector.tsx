@@ -139,7 +139,7 @@ const StorageSelector = ({
       </header>
 
       {mode === "onchain" && (
-        <p className="mt-1.5 text-[10px] leading-relaxed text-muted/80">
+        <p className="mt-1.5 text-[10px] leading-relaxed text-muted">
           {COST_ESTIMATE_DISCLAIMER}
         </p>
       )}

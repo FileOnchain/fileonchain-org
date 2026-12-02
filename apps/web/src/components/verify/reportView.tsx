@@ -51,7 +51,7 @@ export const STATUS_ICON: Record<
   fail: { Icon: FiX, className: "text-danger", label: "Fail" },
   warning: { Icon: FiAlertTriangle, className: "text-warning", label: "Warning" },
   unknown: { Icon: FiHelpCircle, className: "text-muted", label: "Unknown" },
-  skipped: { Icon: FiMinus, className: "text-muted/60", label: "Skipped" },
+  skipped: { Icon: FiMinus, className: "text-muted", label: "Skipped" },
 };
 
 /** The report's ten check groups, folded into six plain-language sections. */

@@ -36,7 +36,7 @@ export const RuntimeChip = ({ family, active = true, className }: RuntimeChipPro
       "rounded border px-1.5 py-0.5 font-mono text-[10px]",
       active
         ? "border-border bg-surface-elevated text-foreground"
-        : "border-dashed border-border text-muted/60 opacity-50",
+        : "border-dashed border-border text-muted opacity-50",
       className,
     )}
   >

@@ -215,9 +215,15 @@ export default function RootLayout({
               <ToastProvider>
                 <VersionWatcher />
                 <ScrollProgress />
+                <a
+                  href="#main-content"
+                  className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+                >
+                  Skip to main content
+                </a>
                 <Nav />
                 <RouteFade>
-                  <div className="flex-1">{children}</div>
+                  <div id="main-content" tabIndex={-1} className="flex-1 outline-none">{children}</div>
                 </RouteFade>
                 <Footer />
               </ToastProvider>

@@ -291,7 +291,7 @@ const VerifyPanel = () => {
           }}
           spellCheck={false}
           placeholder='{"protocol": "fileonchain-evidence", …}'
-          className="mt-2 h-56 w-full resize-y rounded-md border border-border bg-surface p-3 font-mono text-xs text-foreground placeholder:text-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="mt-2 h-56 w-full resize-y rounded-md border border-border bg-surface p-3 font-mono text-xs text-foreground placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         />
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -401,7 +401,7 @@ const VerifyPanel = () => {
                   })}
                 </ul>
               ) : (
-                <p className="mt-3 text-xs text-muted/70">
+                <p className="mt-3 text-xs text-muted">
                   {report ? "No checks in this group for this envelope." : "Awaiting a package…"}
                 </p>
               )}
