@@ -143,7 +143,7 @@ const DeveloperQuickstart = ({ tabs }: DeveloperQuickstartProps) => {
               href={item.href}
               data-cta={item.href}
               data-cta-location="developer_quickstart"
-              className="group flex h-full flex-col gap-1 rounded-lg border border-border bg-surface px-4 py-3 transition-colors duration-base hover:border-primary/50 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="group flex h-full flex-col gap-1 rounded-lg border border-border bg-surface px-4 py-3 hover-stamp hover:border-primary/50 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground">
                 {item.question}

@@ -48,7 +48,7 @@ const Nav = () => {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-surface/70 backdrop-blur-md supports-[backdrop-filter]:bg-surface/60">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 md:gap-6 md:px-6">
-        <Link href="/" className="flex items-center gap-2 shrink-0" aria-label="FileOnChain home">
+        <Link href="/" className="group flex items-center gap-2 shrink-0" aria-label="FileOnChain home">
           <Image
             src="/logo/svg/fileonchain-logo-white-blue.svg"
             alt=""
@@ -65,7 +65,7 @@ const Nav = () => {
             className="hidden dark:block"
             priority
           />
-          <span className="hidden font-semibold tracking-tight text-foreground sm:inline">
+          <span className="hover-underline hidden font-semibold tracking-tight text-foreground group-hover:[background-size:100%_2px] group-focus-visible:[background-size:100%_2px] sm:inline">
             FileOnChain
           </span>
         </Link>
@@ -80,7 +80,7 @@ const Nav = () => {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative rounded-md px-3 py-1.5 text-sm font-medium transition-colors duration-base",
+                    "hover-underline relative rounded-md px-3 py-1.5 text-sm font-medium",
                     active ? "text-foreground" : "text-muted hover:text-foreground",
                   )}
                 >
