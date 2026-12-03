@@ -344,7 +344,7 @@ importers:
         version: 5.1.1
       '@tonconnect/ui-react':
         specifier: ^6.0.0
-        version: 6.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 6.1.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@walletconnect/modal':
         specifier: ^2.7.0
         version: 2.7.0(@types/react@19.3.3)(react@19.3.1)
@@ -4417,20 +4417,17 @@ packages:
   '@tonconnect/protocol@3.0.0':
     resolution: {integrity: sha512-YqwllY12+rXsAZgKD5mlRBb6wXEbe9jKXMCFOV387yCKQDMnwXK1fbgKWrroPp9fPDtQHXhilZQNnuAKS/iR/w==}
 
-  '@tonconnect/sdk@5.1.0':
-    resolution: {integrity: sha512-uRbeHuh/qTszwpkCEf6D+PnEh28e54F76jwSv+U1Zj4X8Up1vJl7IVhNGfq7LfXV27WLY725/5e/3yjJcR5j+Q==}
-
   '@tonconnect/sdk@5.1.1':
     resolution: {integrity: sha512-kq3jDr89PG2VtZbEteEwe8+DBXT/CSwFu4b+IRgvRMjDDTQCmu4IYOZpZA97zvCE/adaItuebBWiMXJLkFh40A==}
 
-  '@tonconnect/ui-react@6.1.0':
-    resolution: {integrity: sha512-MnBeloIChmU520NPDCYef3SKulJTtClVcDqP4wtqGLZ/Y6AaqFBOxFkxhzlQt+7uBQfg+UwzgstCYgIWJM/PUw==}
+  '@tonconnect/ui-react@6.1.1':
+    resolution: {integrity: sha512-om9K/JEfsha+IhkKgf0dOPTGaRS8S3d85Ad2hpZNVK20zdq4GgUPQBtJDIUV/BmRlwj1PK68+4yGBUGsuP6V6A==}
     peerDependencies:
       react: '>=17.0.0'
       react-dom: '>=17.0.0'
 
-  '@tonconnect/ui@6.1.0':
-    resolution: {integrity: sha512-/yvR/lxQxx0R2VjGczP36ljJJZVAOTL1ZeIrsS3bnBrf0EJxaFmPF+k8piK+nACD4xUPMZ8Q8BFEoDTr+VXwbg==}
+  '@tonconnect/ui@6.2.0':
+    resolution: {integrity: sha512-BNc9CnZXzNuk59wgWdgQ3AZ+uYQ2OZ13Q+xhfLh6pFsfoXGEGiuMdCPOB0ooO2GU5dnFnCK3p5PIk6EU8Scdcw==}
 
   '@tybys/wasm-util@0.10.3':
     resolution: {integrity: sha512-F3fo1MYrRJYL3zER0OUOmkutjr1Vp23m7OsSgp7nq4SP6OqX6C/56XFIPAl5bt3zaBRjmW7SGz3u/6LwFpYcOg==}
@@ -13768,14 +13765,6 @@ snapshots:
       tweetnacl: 1.0.3
       tweetnacl-util: 0.15.1
 
-  '@tonconnect/sdk@5.1.0':
-    dependencies:
-      '@tonconnect/isomorphic-eventsource': 0.0.2
-      '@tonconnect/isomorphic-fetch': 0.0.3
-      '@tonconnect/protocol': 3.0.0
-    transitivePeerDependencies:
-      - encoding
-
   '@tonconnect/sdk@5.1.1':
     dependencies:
       '@tonconnect/isomorphic-eventsource': 0.0.2
@@ -13784,17 +13773,17 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@tonconnect/ui-react@6.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tonconnect/ui-react@6.1.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@tonconnect/ui': 6.1.0
+      '@tonconnect/ui': 6.2.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     transitivePeerDependencies:
       - encoding
 
-  '@tonconnect/ui@6.1.0':
+  '@tonconnect/ui@6.2.0':
     dependencies:
-      '@tonconnect/sdk': 5.1.0
+      '@tonconnect/sdk': 5.1.1
       classnames: 2.5.1
       csstype: 3.2.3
       deepmerge: 4.3.1
