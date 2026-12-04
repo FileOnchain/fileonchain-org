@@ -10,6 +10,7 @@ import {
   CHAIN_FAMILY_TAGLINES,
   type ChainConfig,
   type ChainFamily,
+  ACTIVE_CHAINS,
 } from "@fileonchain/sdk";
 import { useChain } from "@/hooks/useChain";
 import { useVisibleChains } from "@/hooks/useVisibleChains";
@@ -99,7 +100,9 @@ const ChainsGrid = () => {
   const { activeChain, setActiveChainId } = useChain();
   const visibleChains = useVisibleChains();
   const liveChains = visibleChains.filter((c) => c.status === "active");
-  const liveRuntimes = new Set(liveChains.map((c) => c.family)).size;
+  // Heading count comes from the registry, not the testnet-filtered list, so
+  // it matches the hero and 404 copy.
+  const liveRuntimes = new Set(ACTIVE_CHAINS.map((c) => c.family)).size;
   const roadmapCount = visibleChains.length - liveChains.length;
 
   return (
@@ -110,7 +113,7 @@ const ChainsGrid = () => {
             Supported chains
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-            {liveChains.length} live {liveChains.length === 1 ? "network" : "networks"} across{" "}
+            {ACTIVE_CHAINS.length} live {ACTIVE_CHAINS.length === 1 ? "network" : "networks"} across{" "}
             {liveRuntimes} {liveRuntimes === 1 ? "runtime" : "runtimes"}.
             {roadmapCount > 0 && (
               <span className="block text-base font-medium text-muted md:text-lg">
