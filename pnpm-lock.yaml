@@ -341,7 +341,7 @@ importers:
         version: 16.3.0(@ton/core@0.63.1(@ton/crypto@3.3.0))(@ton/crypto@3.3.0)(debug@4.4.1(supports-color@8.1.1))(supports-color@8.1.1)
       '@tonconnect/sdk':
         specifier: ^5.0.0
-        version: 5.1.1
+        version: 5.1.2
       '@tonconnect/ui-react':
         specifier: ^6.0.0
         version: 6.1.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -4416,9 +4416,6 @@ packages:
 
   '@tonconnect/protocol@3.0.0':
     resolution: {integrity: sha512-YqwllY12+rXsAZgKD5mlRBb6wXEbe9jKXMCFOV387yCKQDMnwXK1fbgKWrroPp9fPDtQHXhilZQNnuAKS/iR/w==}
-
-  '@tonconnect/sdk@5.1.1':
-    resolution: {integrity: sha512-kq3jDr89PG2VtZbEteEwe8+DBXT/CSwFu4b+IRgvRMjDDTQCmu4IYOZpZA97zvCE/adaItuebBWiMXJLkFh40A==}
 
   '@tonconnect/sdk@5.1.2':
     resolution: {integrity: sha512-ImtVFu/TfXJ+xXTUDCUIcg134FoEsDW7JWWy1YxEsJQaeYphhANbo2UEhuOqTzFxo+rO5UxSyAiGRflhFCnjww==}
@@ -13763,14 +13760,6 @@ snapshots:
     dependencies:
       tweetnacl: 1.0.3
       tweetnacl-util: 0.15.1
-
-  '@tonconnect/sdk@5.1.1':
-    dependencies:
-      '@tonconnect/isomorphic-eventsource': 0.0.2
-      '@tonconnect/isomorphic-fetch': 0.0.3
-      '@tonconnect/protocol': 3.0.0
-    transitivePeerDependencies:
-      - encoding
 
   '@tonconnect/sdk@5.1.2':
     dependencies:
