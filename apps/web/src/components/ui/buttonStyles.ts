@@ -14,12 +14,12 @@ export const buttonBaseClasses =
 
 export const buttonVariantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-primary-foreground hover:bg-primary-hover active:translate-y-px disabled:bg-muted disabled:text-muted-foreground",
+    "hover-wipe [--wipe-color:var(--primary-hover)] bg-primary text-primary-foreground active:translate-y-px disabled:bg-muted disabled:text-muted-foreground",
   secondary:
-    "bg-surface text-foreground border border-border hover:bg-surface-elevated hover:border-primary/40",
+    "hover-wipe [--wipe-color:var(--surface-elevated)] bg-surface text-foreground border border-border hover:border-primary/40",
   ghost: "bg-transparent text-foreground hover:bg-surface",
   outline:
-    "bg-transparent text-primary border border-primary hover:bg-primary hover:text-primary-foreground",
+    "hover-wipe bg-transparent text-primary border border-primary hover:text-primary-foreground",
   danger:
     "bg-danger text-white hover:opacity-90 active:translate-y-px disabled:opacity-50",
 };

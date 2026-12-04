@@ -45,8 +45,8 @@ export const TabsTrigger = React.forwardRef<
   <RadixTabs.Trigger
     ref={ref}
     className={cn(
-      "inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium",
-      "text-muted hover:text-foreground transition-colors duration-base",
+      "hover-underline inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium",
+      "text-muted hover:text-foreground",
       "data-[state=active]:bg-surface-elevated data-[state=active]:text-foreground",
       "data-[state=active]:shadow-elev-1",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
