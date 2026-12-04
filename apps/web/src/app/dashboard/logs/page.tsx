@@ -94,7 +94,7 @@ export default async function LogsPage() {
                 <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted">
                   {details.map(([key, value]) => (
                     <span key={key} className="truncate">
-                      <span className="text-muted/70">{key}:</span>{" "}
+                      <span className="text-muted">{key}:</span>{" "}
                       <span className="font-mono">{String(value)}</span>
                     </span>
                   ))}

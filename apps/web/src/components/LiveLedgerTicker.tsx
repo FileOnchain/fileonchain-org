@@ -90,7 +90,7 @@ export const StatCounter = ({
       <span className="truncate text-[11px] font-medium uppercase tracking-wider text-muted">
         {label}
       </span>
-      {hint && <span className="truncate text-[10px] text-muted/70">{hint}</span>}
+      {hint && <span className="truncate text-[10px] text-muted">{hint}</span>}
       <motion.span
         aria-hidden
         initial={{ scaleX: 0 }}
@@ -156,7 +156,7 @@ const LiveLedgerTicker = ({ events }: LiveLedgerTickerProps) => {
             <span>·</span>
             <span>{e.chain}</span>
             <span className="text-muted">·</span>
-            <span className="text-muted/70">{e.time}</span>
+            <span className="text-muted">{e.time}</span>
           </a>
         ))}
       </div>
