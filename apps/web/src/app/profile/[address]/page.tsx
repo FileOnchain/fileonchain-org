@@ -6,6 +6,7 @@ import { truncateAddress } from "@/lib/cid/format";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import ProfileClient from "@/components/profile/ProfileClient";
+import WalletPairingProviders from "@/components/providers/WalletPairingProviders";
 
 interface PageProps {
   params: Promise<{ address: string }>;
@@ -70,7 +71,10 @@ export default async function ProfilePage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <ProfileClient profile={profile} initialFiles={initialFiles} />
+      {/* Linking a wallet here needs the TON + Hedera pairing context. */}
+      <WalletPairingProviders>
+        <ProfileClient profile={profile} initialFiles={initialFiles} />
+      </WalletPairingProviders>
     </>
   );
 }
