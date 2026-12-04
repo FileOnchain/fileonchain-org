@@ -268,8 +268,8 @@ importers:
         specifier: ^2.31.0
         version: 2.32.1
       '@meshsdk/core':
-        specifier: ^1.9.1
-        version: 1.9.2(@bufbuild/protobuf@1.10.1)(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)(debug@4.4.1(supports-color@8.1.1))(rxjs@7.8.2)(supports-color@8.1.1)
+        specifier: ^2.0.0
+        version: 2.0.0(@bufbuild/protobuf@1.10.1)(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)(debug@4.4.1(supports-color@8.1.1))(rxjs@7.8.2)(supports-color@8.1.1)
       '@mysten/sui':
         specifier: ^3.0.0
         version: 3.0.1(typescript@7.0.2)
@@ -1013,10 +1013,6 @@ packages:
       rxjs:
         optional: true
 
-  '@cardano-sdk/core@0.46.15':
-    resolution: {integrity: sha512-ubfUpDaSSEGxfmdCvV8xN7niXy1cR3HX4dCA/zJH91GpuV5XGGttI5pFbxpqDZubYHU2lw+QQ2kWJJGHQmjbog==}
-    engines: {node: '>=22'}
-
   '@cardano-sdk/core@0.47.1':
     resolution: {integrity: sha512-72G11AWm7dKOY1h+WR/nEbvmZXHjaBq79NSO/mDktDnxhVCIMviKSsw3cC9LoddfIpAg8KRE7obtYRMq0e8WmQ==}
     engines: {node: '>=22'}
@@ -1051,10 +1047,6 @@ packages:
       '@dcspark/cardano-multiplatform-lib-nodejs':
         optional: true
 
-  '@cardano-sdk/dapp-connector@0.13.29':
-    resolution: {integrity: sha512-KiWYAg3Gw7dioaDb4xyFXzOja2Hkni5rhEz4amv4xCpoI/TlYoyzUusjGPA9YZq+xVpbvH8zrpxPLIiw8HflSw==}
-    engines: {node: '>=22'}
-
   '@cardano-sdk/dapp-connector@0.13.31':
     resolution: {integrity: sha512-WbfZkA9Ps1MuQ3WDLjh+1KDy1ssAvXT50hyZyqwoapnv8tYHJGjEVnH1NGtAg7FrHgErjF6EeuusWnjRgi87yg==}
     engines: {node: '>=22'}
@@ -1065,10 +1057,6 @@ packages:
 
   '@cardano-sdk/input-selection@0.14.35':
     resolution: {integrity: sha512-Qd+/lVUSn5wUpTZDm5CaRW3fpiFXn1hSJTfPnR03TAsjvcCvSysidDI2v+yfg7p+fqp+4FCIIW0RTiIaSNRv3g==}
-    engines: {node: '>=22'}
-
-  '@cardano-sdk/key-management@0.29.17':
-    resolution: {integrity: sha512-MB57PcG6BKGgeP93oMsHdivaHrCO+DP31Djc7dzM9ysXHbX2OFJBcMFBuM2XdVvrAnY4QxO+16bmvb6+aIK+sw==}
     engines: {node: '>=22'}
 
   '@cardano-sdk/key-management@0.29.19':
@@ -2161,26 +2149,26 @@ packages:
   '@meshsdk/common@1.9.0-beta.100':
     resolution: {integrity: sha512-H3ktKR9eheRKZupg7DLdUr8A9dsefJbu7Wc+I1suwrv+oAZWiJ2wCuF3bX2QQo3LyWrSkVCE7WEiKFfQmukIww==}
 
-  '@meshsdk/common@1.9.2':
-    resolution: {integrity: sha512-iQ5lpisaZbZy5GNByfsQsCfN0X9EWLm0AwQFBiCshA6nPs6BYAi9WVvMMdTydScneCLccb+ZDvYXoa9VS8MXbA==}
+  '@meshsdk/common@2.0.0':
+    resolution: {integrity: sha512-HRFnZhj1TN2oBZJwB7mz9l9o6ktSUjZIS8ZRR/SUx/b7BUVSh5Ay5rgs9XSHfOy+bpxoLc505qm9cnTlhVBcfw==}
 
   '@meshsdk/core-cst@1.9.0-beta.100':
     resolution: {integrity: sha512-gXC7c81puzv12C3xJ6vhH/KIEc/P6ScuXsgmLlqFMpDv0SuoMg+42HgdyWi0WrccVwi8cdepsn5YhtCaYVn0nw==}
 
-  '@meshsdk/core-cst@1.9.2':
-    resolution: {integrity: sha512-iCqlbVkc6oW76YzWqjKb+4vevkl7bphyi5UHjQWa/6dP9KIZO0y2PgkOhFhX1hTwAR8SgVZwxMaSAoT4mDJK9g==}
+  '@meshsdk/core-cst@2.0.0':
+    resolution: {integrity: sha512-B3WRvpBnk3iIUC/W00fkjzvh5S3tRwIFZ7T5msuuxlpWWWrm377JvlMsxq4Qjdbzp1Bep8rbTcVHaR9yCeVSrQ==}
 
-  '@meshsdk/core@1.9.2':
-    resolution: {integrity: sha512-uc0SmxZK1cU+SrwBIyhLRxXR65sJr1nBOYSKbpS7Eqy9mc35ZVWC4Esj+s5nTjFMfJY+sPLvagjqjW684BK4ow==}
+  '@meshsdk/core@2.0.0':
+    resolution: {integrity: sha512-XqXQsNFdWdamQOSd/bfMqK1j0GdXOfxcfw5P7tAwmt5v47lAImR2KpM8rRCz480wsKZVPOjOgNFk2SG+FUGrNA==}
 
   '@meshsdk/provider@1.9.0-beta.101':
     resolution: {integrity: sha512-xbb0pCDpeHk8WEzgZCUlwy1CLpOPSPNn3TPtuLuMNnebCO8lZhvP3NYZqX/CUnTkOjXP4dxu5Zbf7ipZ43V4RQ==}
 
-  '@meshsdk/transaction@1.9.2':
-    resolution: {integrity: sha512-Bk79xYFIVputjM6BNaGyyB56TLVJb6DZ7R4t7+GqXecRYYasRbGAgD8dAmK7ZORUPBKjug7PoF0zXan1pkpk9g==}
+  '@meshsdk/transaction@2.0.0':
+    resolution: {integrity: sha512-dN1ZgXIrHPrbNoF4gErPqqwA0PkXmxpispHGuy8YPZp3x4DO4ftKkvBw657T7E/Akt7yUORVyNRDSP1S2xwNfQ==}
 
-  '@meshsdk/wallet@1.9.2':
-    resolution: {integrity: sha512-I1qBAkE2dPDkKg86qzCGIOSwbxwCRhkC6SCKa7wc5Pb0kbFiIpmoVV7lH+SaORSXoWu7xix1DDT8+L1d8/n/vw==}
+  '@meshsdk/wallet@2.0.0':
+    resolution: {integrity: sha512-UAbEWI40WnsPhpZBGvMm3S9ddaj6c/IEg3YSpzu/fOzYJWIUOSdL0UliSaHXmuB5zWKfd2ctCH9dG59e4C/Xvg==}
 
   '@modelcontextprotocol/sdk@1.32.2':
     resolution: {integrity: sha512-SWsVtH/0vULSQStoZ6xxH2K09Li8fXYTMC64ZeogCdpZ3XSi1eCPOByV1OpuJxuI3OcmHhosDWYyii07tpPsLw==}
@@ -9497,25 +9485,6 @@ snapshots:
       - react-native-b4a
       - utf-8-validate
 
-  '@cardano-sdk/core@0.46.15':
-    dependencies:
-      '@biglup/is-cid': 1.0.3
-      '@cardano-sdk/crypto': 0.4.7
-      '@cardano-sdk/util': 0.17.2
-      '@foxglove/crc': 0.0.3
-      '@scure/base': 1.2.6
-      fraction.js: 4.0.1
-      ip-address: 10.4.0
-      lodash: 4.18.1
-      ts-custom-error: 3.3.1
-      ts-log: 2.2.7
-      web-encoding: 1.1.5
-    transitivePeerDependencies:
-      - '@dcspark/cardano-multiplatform-lib-asmjs'
-      - '@dcspark/cardano-multiplatform-lib-browser'
-      - '@dcspark/cardano-multiplatform-lib-nodejs'
-      - react-native-b4a
-
   '@cardano-sdk/core@0.47.1':
     dependencies:
       '@biglup/is-cid': 1.0.3
@@ -9561,20 +9530,6 @@ snapshots:
     transitivePeerDependencies:
       - react-native-b4a
 
-  '@cardano-sdk/dapp-connector@0.13.29':
-    dependencies:
-      '@cardano-sdk/core': 0.46.15
-      '@cardano-sdk/crypto': 0.4.7
-      '@cardano-sdk/util': 0.17.2
-      ts-custom-error: 3.3.1
-      ts-log: 2.2.7
-      webextension-polyfill: 0.8.0
-    transitivePeerDependencies:
-      - '@dcspark/cardano-multiplatform-lib-asmjs'
-      - '@dcspark/cardano-multiplatform-lib-browser'
-      - '@dcspark/cardano-multiplatform-lib-nodejs'
-      - react-native-b4a
-
   '@cardano-sdk/dapp-connector@0.13.31':
     dependencies:
       '@cardano-sdk/core': 0.47.1
@@ -9592,7 +9547,7 @@ snapshots:
   '@cardano-sdk/input-selection@0.14.28(rxjs@7.8.2)':
     dependencies:
       '@cardano-sdk/core': 0.46.12(rxjs@7.8.2)
-      '@cardano-sdk/key-management': 0.29.17
+      '@cardano-sdk/key-management': 0.29.19
       '@cardano-sdk/util': 0.17.1
       bignumber.js: 9.3.1
       lodash: 4.18.1
@@ -9615,27 +9570,6 @@ snapshots:
       bignumber.js: 9.3.1
       lodash: 4.18.1
       ts-custom-error: 3.3.1
-    transitivePeerDependencies:
-      - '@dcspark/cardano-multiplatform-lib-asmjs'
-      - '@dcspark/cardano-multiplatform-lib-browser'
-      - '@dcspark/cardano-multiplatform-lib-nodejs'
-      - react-native-b4a
-
-  '@cardano-sdk/key-management@0.29.17':
-    dependencies:
-      '@cardano-sdk/core': 0.46.15
-      '@cardano-sdk/crypto': 0.4.7
-      '@cardano-sdk/dapp-connector': 0.13.29
-      '@cardano-sdk/util': 0.17.2
-      '@emurgo/cardano-message-signing-nodejs': 1.1.0
-      bip39: 3.1.0
-      chacha: 2.1.0
-      get-random-values: 2.1.0
-      lodash: 4.18.1
-      pbkdf2: 3.1.6
-      rxjs: 7.8.2
-      ts-custom-error: 3.3.1
-      ts-log: 2.2.7
     transitivePeerDependencies:
       - '@dcspark/cardano-multiplatform-lib-asmjs'
       - '@dcspark/cardano-multiplatform-lib-browser'
@@ -10716,7 +10650,7 @@ snapshots:
     transitivePeerDependencies:
       - react-native-b4a
 
-  '@meshsdk/common@1.9.2':
+  '@meshsdk/common@2.0.0':
     dependencies:
       bech32: 2.0.0
       bip39: 3.1.0
@@ -10755,7 +10689,7 @@ snapshots:
       - rxjs
       - utf-8-validate
 
-  '@meshsdk/core-cst@1.9.2(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)':
+  '@meshsdk/core-cst@2.0.0(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)':
     dependencies:
       '@cardano-sdk/core': 0.47.1
       '@cardano-sdk/crypto': 0.4.7
@@ -10765,7 +10699,7 @@ snapshots:
       '@harmoniclabs/pair': 1.0.0
       '@harmoniclabs/plutus-data': 1.2.6(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/cbor@1.6.0)
       '@harmoniclabs/uplc': 1.4.1(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/cbor@1.6.0)(@harmoniclabs/crypto@0.3.1)(@harmoniclabs/pair@1.0.0)(@harmoniclabs/plutus-data@1.2.6(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/cbor@1.6.0))
-      '@meshsdk/common': 1.9.2
+      '@meshsdk/common': 2.0.0
       '@types/base32-encoding': 1.0.2
       base32-encoding: 1.0.0
       bech32: 2.0.0
@@ -10781,13 +10715,13 @@ snapshots:
       - '@harmoniclabs/crypto'
       - react-native-b4a
 
-  '@meshsdk/core@1.9.2(@bufbuild/protobuf@1.10.1)(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)(debug@4.4.1(supports-color@8.1.1))(rxjs@7.8.2)(supports-color@8.1.1)':
+  '@meshsdk/core@2.0.0(@bufbuild/protobuf@1.10.1)(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)(debug@4.4.1(supports-color@8.1.1))(rxjs@7.8.2)(supports-color@8.1.1)':
     dependencies:
-      '@meshsdk/common': 1.9.2
-      '@meshsdk/core-cst': 1.9.2(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)
+      '@meshsdk/common': 2.0.0
+      '@meshsdk/core-cst': 2.0.0(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)
       '@meshsdk/provider': 1.9.0-beta.101(@bufbuild/protobuf@1.10.1)(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)(debug@4.4.1(supports-color@8.1.1))(rxjs@7.8.2)(supports-color@8.1.1)
-      '@meshsdk/transaction': 1.9.2(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)
-      '@meshsdk/wallet': 1.9.2(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)
+      '@meshsdk/transaction': 2.0.0(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)
+      '@meshsdk/wallet': 2.0.0(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)
     transitivePeerDependencies:
       - '@bufbuild/protobuf'
       - '@dcspark/cardano-multiplatform-lib-asmjs'
@@ -10826,12 +10760,12 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@meshsdk/transaction@1.9.2(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)':
+  '@meshsdk/transaction@2.0.0(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)':
     dependencies:
       '@cardano-sdk/core': 0.47.1
       '@cardano-sdk/util': 0.17.2
-      '@meshsdk/common': 1.9.2
-      '@meshsdk/core-cst': 1.9.2(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)
+      '@meshsdk/common': 2.0.0
+      '@meshsdk/core-cst': 2.0.0(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)
       bech32: 2.0.0
       json-bigint: 1.0.0
     transitivePeerDependencies:
@@ -10842,11 +10776,11 @@ snapshots:
       - '@harmoniclabs/crypto'
       - react-native-b4a
 
-  '@meshsdk/wallet@1.9.2(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)':
+  '@meshsdk/wallet@2.0.0(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)':
     dependencies:
-      '@meshsdk/common': 1.9.2
-      '@meshsdk/core-cst': 1.9.2(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)
-      '@meshsdk/transaction': 1.9.2(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)
+      '@meshsdk/common': 2.0.0
+      '@meshsdk/core-cst': 2.0.0(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)
+      '@meshsdk/transaction': 2.0.0(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)
       '@simplewebauthn/browser': 13.3.0
     transitivePeerDependencies:
       - '@dcspark/cardano-multiplatform-lib-asmjs'
