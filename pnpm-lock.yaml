@@ -290,7 +290,7 @@ importers:
         version: 2.4.0
       '@openrouter/sdk':
         specifier: ^1.0.0
-        version: 1.5.168
+        version: 1.5.170
       '@polkadot/api':
         specifier: 17.0.2
         version: 17.0.2
@@ -2486,8 +2486,8 @@ packages:
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
 
-  '@openrouter/sdk@1.5.168':
-    resolution: {integrity: sha512-aEqRTtyqqXR/6C/CfH+Yn03m/ikvEQsHCnElk6LqFBzBKREoP18hM/q23dWIY85/zU/EUnN5ad2H83YbfaVRmQ==}
+  '@openrouter/sdk@1.5.170':
+    resolution: {integrity: sha512-fgKyjUW2pYFLZB1fSLJPHtFZOjq/qceVFnQfw4JxMa3fZQAcLGNQkDtJa4m46IvEfbF1iMXWIftP40ZrrAWm4w==}
 
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
@@ -11175,7 +11175,7 @@ snapshots:
 
   '@nolyfill/is-core-module@1.0.39': {}
 
-  '@openrouter/sdk@1.5.168':
+  '@openrouter/sdk@1.5.170':
     dependencies:
       zod: 4.6.7
 
@@ -11964,7 +11964,7 @@ snapshots:
       metro: 0.84.4(supports-color@8.1.1)
       metro-config: 0.84.4(supports-color@8.1.1)
       metro-core: 0.84.4
-      semver: 7.8.5
+      semver: 7.8.6
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -18184,7 +18184,7 @@ snapshots:
       react-refresh: 0.14.2
       regenerator-runtime: 0.13.11
       scheduler: 0.27.0
-      semver: 7.8.5
+      semver: 7.8.6
       stacktrace-parser: 0.1.11
       tinyglobby: 0.2.17
       whatwg-fetch: 3.6.20
@@ -18455,8 +18455,7 @@ snapshots:
 
   semver@7.8.5: {}
 
-  semver@7.8.6:
-    optional: true
+  semver@7.8.6: {}
 
   send@0.19.2(supports-color@8.1.1):
     dependencies:
