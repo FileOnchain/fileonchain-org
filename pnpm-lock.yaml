@@ -272,7 +272,7 @@ importers:
         version: 2.0.0(@bufbuild/protobuf@1.10.1)(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)(debug@4.4.1(supports-color@8.1.1))(rxjs@7.8.2)(supports-color@8.1.1)
       '@mysten/sui':
         specifier: ^3.0.0
-        version: 3.0.2(typescript@7.0.2)
+        version: 3.1.0(typescript@7.0.2)
       '@neondatabase/serverless':
         specifier: ^1.1.0
         version: 1.2.2
@@ -2224,8 +2224,8 @@ packages:
   '@mysten/bcs@2.1.4':
     resolution: {integrity: sha512-ksfm0HGy82iDcuLaf4kAduaeTNqALH8D8WCdxxwU/L2Gpk4SnqoC7D8R4qMoMpCSkh56CFVG3Tme343Iz2P8PA==}
 
-  '@mysten/sui@3.0.2':
-    resolution: {integrity: sha512-X6bNh6oc/3AjQRmDipiVG/VWyIibtpUIHG01IyBdErIa0oUlMXu186RMu4zO1z1Bph5QcSm6O/aVpVV39ST+ag==}
+  '@mysten/sui@3.1.0':
+    resolution: {integrity: sha512-jefvL6X1wUu/x2UAxT9FkgE0bjIwOiA/iGx50vo36UhONX/UKS1V2XEKZI86D0zuHB2KvcMxK8WA+BjFsnCddg==}
     engines: {node: '>=22'}
 
   '@mysten/utils@0.4.2':
@@ -10966,7 +10966,7 @@ snapshots:
       '@mysten/utils': 0.4.2
       '@scure/base': 2.4.0
 
-  '@mysten/sui@3.0.2(typescript@7.0.2)':
+  '@mysten/sui@3.1.0(typescript@7.0.2)':
     dependencies:
       '@graphql-typed-document-node/core': 3.2.0(graphql@17.0.2)
       '@mysten/bcs': 2.1.4
