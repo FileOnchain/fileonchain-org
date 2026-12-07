@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { FiArrowRight, FiAward, FiLink } from "react-icons/fi";
 import { CHAIN_FAMILY_LABELS } from "@fileonchain/sdk";
@@ -108,9 +109,11 @@ const ProfileClient = ({ profile, initialFiles }: ProfileClientProps) => {
     <PageShell size="wide" padding="lg" atmosphere>
       {/* Ledger rule — mirrors PageHeader's kicker row. */}
       <div className="flex items-center gap-3">
-        <span className="font-mono text-[10px] font-semibold tracking-[0.22em] text-primary">
-          N°07
-        </span>
+        <ViewTransition name="page-eyebrow" share="page-morph">
+          <span className="font-mono text-[10px] font-semibold tracking-[0.22em] text-primary">
+            N°07
+          </span>
+        </ViewTransition>
         <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">
           Public profile
         </p>

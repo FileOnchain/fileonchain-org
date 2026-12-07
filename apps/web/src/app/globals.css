@@ -524,3 +524,22 @@
     margin: 12mm;
   }
 }
+
+/* Route transitions (React <ViewTransition>): the N° eyebrow and h1 morph
+   between pages; the rest of the page cross-fades quickly. */
+::view-transition-group(page-eyebrow),
+::view-transition-group(page-title) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
