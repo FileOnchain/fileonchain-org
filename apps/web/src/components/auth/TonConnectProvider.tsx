@@ -17,8 +17,10 @@ import { siteConfig } from "@/lib/site";
  *      shipped at `apps/web/public/tonconnect-manifest.json`. In production
  *      this resolves to the canonical `siteConfig.url`.
  *
- * Rendered on the server as well as the client (see
- * `components/providers/WalletPairingProviders.tsx`): `TonConnectUIProvider`
+ * Mounted through `components/providers/WalletPairingProviders.tsx` around
+ * the wallet surfaces only, so a saved TON session is restored when one of
+ * them mounts rather than on every page. Safe to render on the server:
+ * `TonConnectUIProvider`
  * only constructs the `TonConnectUI` singleton when `window` exists and
  * provides `null` otherwise, so it never touches the DOM during prerender.
  */

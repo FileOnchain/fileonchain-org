@@ -5,7 +5,6 @@ import AnalyticsGate from "@/components/AnalyticsGate";
 import CtaTracker from "@/components/CtaTracker";
 import ThemeProvider from "@/components/ThemeProvider";
 import AuthSessionProvider from "@/components/providers/AuthSessionProvider";
-import WalletPairingProviders from "@/components/providers/WalletPairingProviders";
 import VersionWatcher from "@/components/VersionWatcher";
 import { ToastProvider } from "@/components/ui/Toast";
 import Nav from "@/components/layout/Nav";
@@ -211,23 +210,25 @@ export default function RootLayout({
       <body className="bg-background text-foreground font-sans min-h-screen flex flex-col antialiased">
         <ThemeProvider>
           <AuthSessionProvider>
-            <WalletPairingProviders>
-              <ToastProvider>
-                <VersionWatcher />
-                <ScrollProgress />
-                <a
-                  href="#main-content"
-                  className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
-                >
-                  Skip to main content
-                </a>
-                <Nav />
-                <RouteFade>
-                  <div id="main-content" tabIndex={-1} className="flex-1 outline-none">{children}</div>
-                </RouteFade>
-                <Footer />
-              </ToastProvider>
-            </WalletPairingProviders>
+            {/* Wallet-pairing providers (TON Connect, Hedera AppKit) are
+                mounted by the wallet surfaces that use them, not here:
+                at the root they shipped ~200 KB gzipped of TON Connect UI
+                to every page, the blog included. */}
+            <ToastProvider>
+              <VersionWatcher />
+              <ScrollProgress />
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+              >
+                Skip to main content
+              </a>
+              <Nav />
+              <RouteFade>
+                <div id="main-content" tabIndex={-1} className="flex-1 outline-none">{children}</div>
+              </RouteFade>
+              <Footer />
+            </ToastProvider>
           </AuthSessionProvider>
         </ThemeProvider>
         {/* Delegated `data-cta` click tracking; inert without a GA id. */}

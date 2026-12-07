@@ -13,7 +13,8 @@ import { siteConfig } from "@/lib/site";
  * re-creating the AppKit on every render.
  *
  * The provider renders on the server too (mounted from
- * `apps/web/src/components/providers/WalletPairingProviders.tsx`). That is
+ * `apps/web/src/components/providers/WalletPairingProviders.tsx`, around the
+ * wallet surfaces only, so AppKit initializes when one of them mounts). That is
  * safe because `@reown/appkit` and the Hedera adapter, which touch
  * `window`, `IndexedDB`, and the WalletConnect relay, are only imported
  * inside the `useEffect` below.
