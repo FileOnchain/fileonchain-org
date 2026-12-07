@@ -35,7 +35,6 @@ const TYPE_ICONS = [
  */
 const DropZone = ({ onFiles, isLoading = false, hint, className }: DropZoneProps) => {
   const [dragActive, setDragActive] = React.useState(false);
-  const inputRef = React.useRef<HTMLInputElement>(null);
   const inputId = React.useId();
 
   const handleDrag = (e: DragEvent<HTMLDivElement>) => {
@@ -63,17 +62,6 @@ const DropZone = ({ onFiles, isLoading = false, hint, className }: DropZoneProps
 
   return (
     <motion.div
-      role="button"
-      tabIndex={0}
-      aria-label="Drop a file or click to browse"
-      aria-describedby={`${inputId}-help`}
-      onClick={() => inputRef.current?.click()}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          inputRef.current?.click();
-        }
-      }}
       onDragEnter={handleDrag}
       onDragOver={handleDrag}
       onDragLeave={handleDrag}
@@ -82,21 +70,21 @@ const DropZone = ({ onFiles, isLoading = false, hint, className }: DropZoneProps
       whileTap={{ scale: 0.995 }}
       transition={{ duration: 0.18 }}
       className={cn(
-        "group relative isolate flex w-full cursor-pointer flex-col items-center justify-center gap-4 overflow-hidden",
+        "group relative isolate flex w-full flex-col items-center justify-center gap-4 overflow-hidden",
         "rounded-2xl border-2 border-dashed bg-surface/40 p-8 md:p-14 lg:p-20",
         "transition-colors duration-base ease-out-soft",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+        "focus-within:ring-2 focus-within:ring-primary",
         dragActive ? "border-primary bg-primary/5 ring-glow" : "border-border hover:border-primary/40",
         className,
       )}
     >
       <input
-        ref={inputRef}
         id={inputId}
         type="file"
         multiple
         onChange={handleChange}
-        className="sr-only"
+        className="absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0 disabled:cursor-progress"
+        aria-labelledby={`${inputId}-label`}
         aria-describedby={`${inputId}-help`}
         disabled={isLoading}
       />
@@ -132,6 +120,7 @@ const DropZone = ({ onFiles, isLoading = false, hint, className }: DropZoneProps
       <div className="text-center">
         <AnimatePresence mode="wait">
           <motion.p
+            id={`${inputId}-label`}
             key={dragActive ? "drop" : isLoading ? "loading" : "idle"}
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
