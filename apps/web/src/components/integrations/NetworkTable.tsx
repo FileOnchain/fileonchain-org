@@ -175,7 +175,41 @@ const NetworkTable = ({ chains, label }: NetworkTableProps) => {
         )}
       </p>
 
-      <div className="mt-2 overflow-x-auto rounded-lg border border-border">
+      {/* Phone: one card per network, so Availability and Status stay on screen. */}
+      <ul className="mt-2 space-y-2 md:hidden" aria-label={`${label} (list)`}>
+        {rows.length === 0 ? (
+          <li className="rounded-lg border border-border px-4 py-6 text-center text-sm text-muted">
+            No networks match these filters.
+          </li>
+        ) : (
+          rows.map((chain) => (
+            <li key={chain.id} className="rounded-lg border border-border bg-surface p-3">
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-sm font-medium text-foreground">
+                  {chain.name}
+                  {chain.testnet && (
+                    <span className="ml-2 font-mono text-[10px] uppercase text-muted">
+                      testnet
+                    </span>
+                  )}
+                </p>
+                <Badge variant={integrationBadgeVariant(chain)} size="sm">
+                  {INTEGRATION_STATUS_LABELS[getIntegrationStatus(chain)]}
+                </Badge>
+              </div>
+              <p className="mt-1.5 flex items-center gap-2 text-xs text-muted">
+                {CHAIN_FAMILY_LABELS[chain.family]}
+                <span aria-hidden>·</span>
+                <Badge variant={isChainActive(chain) ? "success" : "outline"} size="sm">
+                  {CHAIN_STATUS_LABELS[chain.status]}
+                </Badge>
+              </p>
+            </li>
+          ))
+        )}
+      </ul>
+
+      <div className="mt-2 hidden overflow-x-auto rounded-lg border border-border md:block">
         <table className="w-full min-w-[720px] text-left text-sm" aria-label={label}>
           <thead>
             <tr className="border-b border-border bg-surface-elevated/60">

@@ -50,7 +50,7 @@ export default async function CloudSignerPage({ searchParams }: PageProps) {
     <CloudShell enabled={enabled} surfaceLabel="Server-side signer">
       <PageHeader
         className="mb-8"
-        index="03.5"
+        index="03.9"
         kicker="Cloud · Signer"
         title="Server-side signer (server_sign)"
         lede="Generate a per-org ed25519 key the Cloud uses to add an envelope signature — a service identity attesting it assembled the envelope — to submissions sent with server_sign. It never signs the artifact, so it makes no claim about who authored the subject."
@@ -61,7 +61,7 @@ export default async function CloudSignerPage({ searchParams }: PageProps) {
         <EmptyState
           icon={<FiKey size={20} />}
           title="Server-side signer is in development"
-          description="The key store, signing service, and POST /api/v1/agent-runs?server_sign=1 ship in this build. The management UI is not reachable for users until FILEONCHAIN_CLOUD_EVIDENCE_ENABLED is set."
+          description="The key store, signing service, and POST /api/v1/agent-runs?server_sign=1 ship in this build. The management UI is not open to users yet: coming to Cloud."
         />
       ) : orgs.length === 0 ? (
         <EmptyState

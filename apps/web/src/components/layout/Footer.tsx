@@ -53,9 +53,9 @@ const AUTHOR_LINKS = [
 const columnHeading =
   "text-[10px] font-semibold uppercase tracking-[0.22em] text-muted";
 const footerLink =
-  "text-sm text-muted transition-colors duration-base hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:rounded-sm";
+  "inline-block py-0.5 text-sm text-muted transition-colors duration-base hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:rounded-sm";
 const iconLink =
-  "text-muted transition-colors duration-base hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:rounded";
+  "inline-flex h-6 w-6 items-center justify-center text-muted transition-colors duration-base hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:rounded";
 
 /**
  * Footer — bottom of the layout chrome. Lives in `layout.tsx` (not page) so

@@ -80,7 +80,7 @@ export default async function CloudSearchPage({ searchParams }: PageProps) {
         <EmptyState
           icon={<FiSearch size={20} />}
           title="Search is in development"
-          description="The backend, schema, and GET /api/v1/evidence ship in this build. The UI and the route are not reachable for users until FILEONCHAIN_CLOUD_EVIDENCE_ENABLED is set."
+          description="The backend, schema, and GET /api/v1/evidence ship in this build. The UI and the route are not open to users yet: coming to Cloud."
         />
       ) : orgs.length === 0 ? (
         <EmptyState

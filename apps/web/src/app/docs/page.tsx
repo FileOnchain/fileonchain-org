@@ -15,13 +15,13 @@ export const metadata: Metadata = pageMetadata({
     "Anchor CIDs onchain with the @fileonchain packages: the @fileonchain/sdk umbrella, twelve per-family anchor clients, the hosted API client, and the MCP server.",
   path: "/docs",
   socialDescription:
-    "Anchor CIDs across twelve chain families with the @fileonchain/* packages — umbrella SDK, family clients, hosted API, and MCP server.",
+    "Anchor CIDs across twelve chain families with the @fileonchain/* packages, umbrella SDK, family clients, hosted API, and MCP server.",
 });
 
 const GITHUB_PACKAGES = "https://github.com/FileOnchain/fileonchain-org/tree/main/packages";
 
 /* ------------------------------------------------------------------ */
-/* Code snippets — kept as constants so the JSX below stays readable. */
+/* Code snippets, kept as constants so the JSX below stays readable. */
 /* ------------------------------------------------------------------ */
 
 const INSTALL_SNIPPET = `pnpm add @fileonchain/sdk
@@ -76,7 +76,7 @@ receipt.blockNumber;
 receipt.blockHash;
 receipt.submitter;
 
-// Later — anyone can read the first-write record without a wallet:
+// Later, anyone can read the first-write record without a wallet:
 const record = await getCIDRecord("evm:8453", "bafybeig...");
 record?.submitter;`;
 
@@ -99,7 +99,7 @@ import { Connection } from "@solana/web3.js";
 
 const connection = new Connection(rpcUrl);
 
-// \`wallet\` is any SolanaAnchorSigner — Phantom, Solflare, and
+// \`wallet\` is any SolanaAnchorSigner, Phantom, Solflare, and
 // wallet-standard adapters match the interface out of the box.
 const { signature, slot, memo } = await anchorCIDWithMemo(connection, wallet, {
   chainId: "solana:mainnet",
@@ -108,7 +108,7 @@ const { signature, slot, memo } = await anchorCIDWithMemo(connection, wallet, {
 
 const SIGNER_SNIPPET = `import { anchorChunkedFile } from "@fileonchain/sdk/aptos";
 
-// The dependency-free families take a minimal structural signer —
+// The dependency-free families take a minimal structural signer,
 // adapt an injected wallet (browser) or the chain's SDK (server).
 const receipt = await anchorChunkedFile(petraWallet, {
   chainId: "aptos:mainnet",
@@ -136,13 +136,13 @@ job.txHashes;                    // one { chainId, txHash, blockNumber } per cha
 await client.waitForJob(job.id); // poll until complete/failed
 await client.getCredits();       // { balanceMicroUsdc, balanceUsdc }`;
 
-const SHARE_LINK_SNIPPET = `# Report page — the reader's browser fetches the envelope and runs every check locally
-https://fileonchain.org/verify?url=https://example.com/releases/v1.2.0/evidence.json
+const SHARE_LINK_SNIPPET = `# Report page, the reader's browser fetches the envelope and runs every check locally
+https://fileonchain.org/verify?url=https://github.com/FileOnchain/fileonchain-org/releases/download/v1.2.0/evidence.json
 
-# Status badge — re-runs the offline verifier on the envelope at that URL each time it is fetched
-https://fileonchain.org/api/badge?url=https://example.com/releases/v1.2.0/evidence.json`;
+# Status badge, re-runs the offline verifier on the envelope at that URL each time it is fetched
+https://fileonchain.org/api/badge?url=https://github.com/FileOnchain/fileonchain-org/releases/download/v1.2.0/evidence.json`;
 
-const BADGE_MARKDOWN_SNIPPET = `[![FileOnChain evidence: valid](https://fileonchain.org/api/badge?url=https%3A%2F%2Fexample.com%2Freleases%2Fv1.2.0%2Fevidence.json)](https://fileonchain.org/verify?url=https%3A%2F%2Fexample.com%2Freleases%2Fv1.2.0%2Fevidence.json)`;
+const BADGE_MARKDOWN_SNIPPET = `[![FileOnChain evidence: valid](https://fileonchain.org/api/badge?url=https%3A%2F%2Fgithub.com%2FFileOnchain%2Ffileonchain-org%2Freleases%2Fdownload%2Fv1.2.0%2Fevidence.json)](https://fileonchain.org/verify?url=https%3A%2F%2Fgithub.com%2FFileOnchain%2Ffileonchain-org%2Freleases%2Fdownload%2Fv1.2.0%2Fevidence.json)`;
 
 const SEAL_ACTION_SNIPPET = `on:
   release:
@@ -168,7 +168,7 @@ const PROVISIONING_SNIPPET = `import { getChain, isChainProvisioned, ChainNotPro
 
 const chain = getChain("aptos:mainnet")!;
 if (!isChainProvisioned(chain)) {
-  // anchorCID / anchorChunkedFile would throw ChainNotProvisionedError here —
+  // anchorCID / anchorChunkedFile would throw ChainNotProvisionedError here,
   // nothing is deployed on this chain yet, so fall back or pick another chain.
 }`;
 
@@ -202,7 +202,7 @@ const FAMILY_ROWS: FamilyRow[] = [
   {
     pkg: "sdk-solana",
     subpath: "solana",
-    method: "SPL Memo program (native — always provisioned)",
+    method: "SPL Memo program (native, always provisioned)",
     peer: "@solana/web3.js",
     signer: "SolanaAnchorSigner",
   },
@@ -313,7 +313,7 @@ const PackageLink = ({ dir }: { dir: string }) => (
 );
 
 /**
- * Docs — developer guide for the @fileonchain/* packages. Server component
+ * Docs, developer guide for the @fileonchain/* packages. Server component
  * on purpose: everything here is static reference content, so it ships as
  * plain indexable HTML (the CopyButtons inside CodeBlock are the only
  * client islands).
@@ -322,7 +322,7 @@ const DocsPage = () => (
   <PageShell size="wide" padding="lg" atmosphere>
     <PageHeader
       className="mb-10"
-      index="07"
+      index="16"
       kicker="Developer guide"
       title="Build with the SDK."
       lede="Everything on fileonchain.org runs on the open-source @fileonchain packages. Anchor CIDs from your own app with a wallet, through the hosted API with credits, or from an AI agent over MCP."
@@ -363,7 +363,7 @@ const DocsPage = () => (
             <CardTitle className="font-mono text-sm">@fileonchain/api</CardTitle>
             <CardDescription className="mt-2">
               Hosted anchoring with account credits. FileOnChain&apos;s workers
-              sign and send — no wallet, no chain SDK, just an{" "}
+              sign and send, no wallet, no chain SDK, just an{" "}
               <code className="font-mono text-xs">fok_</code> API key from the
               dashboard.
             </CardDescription>
@@ -384,7 +384,7 @@ const DocsPage = () => (
       <section id="umbrella" className="scroll-mt-24 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <SectionHeading id="umbrella-heading">
-            <span className="font-mono">@fileonchain/sdk</span> — the umbrella
+            <span className="font-mono">@fileonchain/sdk</span>, the umbrella
           </SectionHeading>
           <PackageLink dir="sdk" />
         </div>
@@ -392,10 +392,10 @@ const DocsPage = () => (
           The package most apps should install. The root entry re-exports the
           entire dependency-free core (chain registry, CID validation, anchor
           payloads) plus the EVM contract ABIs. Each chain family lives on its own
-          subpath — <code className="font-mono text-xs">@fileonchain/sdk/evm</code>,{" "}
+          subpath, <code className="font-mono text-xs">@fileonchain/sdk/evm</code>,{" "}
           <code className="font-mono text-xs">…/substrate</code>,{" "}
           <code className="font-mono text-xs">…/solana</code>, and so on through
-          all twelve — and <code className="font-mono text-xs">…/api</code>{" "}
+          all twelve, and <code className="font-mono text-xs">…/api</code>{" "}
           re-exports the hosted API client. Heavy chain dependencies stay
           opt-in: only the EVM, Substrate, and Solana subpaths have (optional)
           peer dependencies.
@@ -404,11 +404,11 @@ const DocsPage = () => (
         <p className="max-w-[70ch] text-sm leading-relaxed text-muted md:text-base">
           Every family exports the same{" "}
           <code className="font-mono text-xs">anchorChunkedFile</code> with an
-          identical progress and receipt shape — chunk anchors first, the
+          identical progress and receipt shape, chunk anchors first, the
           file-level anchor last (indexers rely on that ordering). A folder
           anchors exactly like a file: anchor the CID of its DAG root. The
           file-level anchor is a free registry event, and its receipt slots
-          straight into an evidence package — the{" "}
+          straight into an evidence package, the{" "}
           <Link href="/protocol" className="text-primary underline underline-offset-2">
             protocol page
           </Link>{" "}
@@ -422,19 +422,19 @@ const DocsPage = () => (
       <section id="utils" className="scroll-mt-24 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <SectionHeading id="utils-heading">
-            <span className="font-mono">@fileonchain/utils</span> — the core
+            <span className="font-mono">@fileonchain/utils</span>, the core
           </SectionHeading>
           <PackageLink dir="utils" />
         </div>
         <p className="max-w-[70ch] text-sm leading-relaxed text-muted md:text-base">
-          The dependency-free foundation everything else builds on — the
+          The dependency-free foundation everything else builds on, the
           umbrella&apos;s root entry re-exports all of it, so you only depend on
           it directly when you want chain metadata without any anchoring code.
           It is the single source of truth for:
         </p>
         <ul className="list-disc space-y-2 pl-5 max-w-[70ch] text-sm leading-relaxed text-muted md:text-base">
           <li>
-            <span className="font-medium text-foreground">The chain registry</span> —{" "}
+            <span className="font-medium text-foreground">The chain registry</span>,{" "}
             <code className="font-mono text-xs">CHAINS</code>,{" "}
             <code className="font-mono text-xs">getChain(id)</code>,{" "}
             <code className="font-mono text-xs">getChainsByFamily(family)</code>,{" "}
@@ -445,25 +445,25 @@ const DocsPage = () => (
             addresses live on the chain entries themselves.
           </li>
           <li>
-            <span className="font-medium text-foreground">CID validation</span> —{" "}
+            <span className="font-medium text-foreground">CID validation</span>,{" "}
             <code className="font-mono text-xs">isValidCID</code> and{" "}
             <code className="font-mono text-xs">validateOrError</code> (CIDv1
             base32).
           </li>
           <li>
-            <span className="font-medium text-foreground">The anchor vocabulary</span> —{" "}
+            <span className="font-medium text-foreground">The anchor vocabulary</span>,{" "}
             <code className="font-mono text-xs">buildFileAnchorPayload</code>,{" "}
             <code className="font-mono text-xs">buildChunkAnchorPayload</code>, and{" "}
             <code className="font-mono text-xs">parseAnchorPayload</code>: the
             versioned JSON payloads written identically on every family.
           </li>
           <li>
-            <span className="font-medium text-foreground">Orchestration helpers</span> —{" "}
+            <span className="font-medium text-foreground">Orchestration helpers</span>,{" "}
             <code className="font-mono text-xs">buildChunkedAnchorPayloads</code>,{" "}
             <code className="font-mono text-xs">assertPayloadFits</code>,{" "}
             <code className="font-mono text-xs">batchByBytes</code> /{" "}
             <code className="font-mono text-xs">batchByCount</code>, and{" "}
-            <code className="font-mono text-xs">runSequentialChunkedAnchor</code> —
+            <code className="font-mono text-xs">runSequentialChunkedAnchor</code>,
             the shared machinery behind every family client.
           </li>
         </ul>
@@ -472,14 +472,14 @@ const DocsPage = () => (
       {/* ------------------------------------------------------------ */}
       <section id="families" className="scroll-mt-24 space-y-6">
         <SectionHeading id="families-heading">
-          Family clients — <span className="font-mono">@fileonchain/sdk-*</span>
+          Family clients, <span className="font-mono">@fileonchain/sdk-*</span>
         </SectionHeading>
         <p className="max-w-[70ch] text-sm leading-relaxed text-muted md:text-base">
           One anchor client per chain family, all published standalone and
           re-exported by the umbrella. Nine of the twelve are fully
           dependency-free: the SDK owns payload building, ordering, batching,
           and size validation, while a minimal structural signer interface owns
-          transport — adapt an injected wallet in the browser or the chain&apos;s
+          transport, adapt an injected wallet in the browser or the chain&apos;s
           own SDK on a server.
         </p>
 
@@ -537,7 +537,7 @@ const DocsPage = () => (
           Every package is also importable as{" "}
           <code className="font-mono text-xs">@fileonchain/sdk/&lt;family&gt;</code>.
           Besides <code className="font-mono text-xs">anchorChunkedFile</code>, each
-          exposes a file-level entrypoint —{" "}
+          exposes a file-level entrypoint,{" "}
           <code className="font-mono text-xs">anchorCID</code> on the contract
           families,{" "}
           <code className="font-mono text-xs">anchorCIDWithRemark</code> /{" "}
@@ -550,22 +550,22 @@ const DocsPage = () => (
 
         <div className="space-y-4">
           <h3 className="text-lg font-semibold text-foreground">
-            EVM — contract calls with viem
+            EVM, contract calls with viem
           </h3>
           <CodeBlock title="evm.ts" code={EVM_SNIPPET} />
 
           <h3 className="text-lg font-semibold text-foreground">
-            Substrate — remarks with @polkadot/api
+            Substrate, remarks with @polkadot/api
           </h3>
           <CodeBlock title="substrate.ts" code={SUBSTRATE_SNIPPET} />
 
           <h3 className="text-lg font-semibold text-foreground">
-            Solana — SPL Memo with @solana/web3.js
+            Solana, SPL Memo with @solana/web3.js
           </h3>
           <CodeBlock title="solana.ts" code={SOLANA_SNIPPET} />
 
           <h3 className="text-lg font-semibold text-foreground">
-            The dependency-free nine — bring a signer
+            The dependency-free nine, bring a signer
           </h3>
           <p className="max-w-[70ch] text-sm leading-relaxed text-muted md:text-base">
             Aptos, Cosmos, Sui, Starknet, NEAR, TRON, Cardano, TON, and Hedera
@@ -582,7 +582,7 @@ const DocsPage = () => (
       <section id="api" className="scroll-mt-24 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <SectionHeading id="api-heading">
-            <span className="font-mono">@fileonchain/api</span> — hosted anchoring
+            <span className="font-mono">@fileonchain/api</span>, hosted anchoring
           </SectionHeading>
           <PackageLink dir="api" />
         </div>
@@ -590,7 +590,7 @@ const DocsPage = () => (
           A zero-dependency typed client for the hosted{" "}
           <code className="font-mono text-xs">/api/v1/*</code> endpoints.
           FileOnChain&apos;s workers sign and send the transactions, paid with
-          account credits — useful when you don&apos;t want wallets or chain SDKs
+          account credits, useful when you don&apos;t want wallets or chain SDKs
           anywhere near your code. Create an API key under{" "}
           <Link
             href="/dashboard/keys"
@@ -614,7 +614,7 @@ const DocsPage = () => (
       <section id="mcp" className="scroll-mt-24 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <SectionHeading id="mcp-heading">
-            <span className="font-mono">@fileonchain/mcp</span> — for AI agents
+            <span className="font-mono">@fileonchain/mcp</span>, for AI agents
           </SectionHeading>
           <PackageLink dir="mcp" />
         </div>
@@ -630,7 +630,7 @@ const DocsPage = () => (
           <code className="font-mono text-xs">anchor_cid</code>,{" "}
           <code className="font-mono text-xs">get_anchor_job</code>,{" "}
           <code className="font-mono text-xs">get_credits</code>) spend account
-          credits through the hosted API — the server never holds private keys.
+          credits through the hosted API, the server never holds private keys.
         </p>
         <CodeBlock title="mcp-config.json" language="json" code={MCP_CONFIG_SNIPPET} />
         <p className="max-w-[70ch] text-sm leading-relaxed text-muted md:text-base">
@@ -662,10 +662,10 @@ const DocsPage = () => (
           Host an envelope at any public URL and two links follow from it. The
           report page runs every check in the reader&apos;s browser; the badge
           is an SVG whose colour and text are the offline verifier&apos;s status
-          for the envelope at that URL — <code className="font-mono text-xs">valid</code>,{" "}
+          for the envelope at that URL, <code className="font-mono text-xs">valid</code>,{" "}
           <code className="font-mono text-xs">valid, warnings</code>,{" "}
           <code className="font-mono text-xs">incomplete</code>, or{" "}
-          <code className="font-mono text-xs">invalid</code> — and grey{" "}
+          <code className="font-mono text-xs">invalid</code>, and grey{" "}
           <code className="font-mono text-xs">unreachable</code> /{" "}
           <code className="font-mono text-xs">unknown</code> when it could not
           run. Neither ever says &ldquo;verified&rdquo;.
@@ -693,7 +693,7 @@ const DocsPage = () => (
           and the manifest to the release, and appends the badge to the notes.
           Without a signing key the envelope proves integrity and time only;
           with an ed25519 seed the workflow signs both the artifact and the
-          envelope. Status: starter — it runs on this repository&apos;s own
+          envelope. Status: starter, it runs on this repository&apos;s own
           releases and installs the SDK from the monorepo because the packages
           are not on npm yet.
         </p>
@@ -711,7 +711,7 @@ const DocsPage = () => (
               <code className="font-mono text-xs">
                 {'{ p: "fileonchain", v: 1, op: "anchor" | "chunk", … }'}
               </code>
-              ) — whether they land in a contract call, a remark, a memo, or a
+              ), whether they land in a contract call, a remark, a memo, or a
               consensus message. Any indexer can read anchors back with{" "}
               <code className="font-mono text-xs">parseAnchorPayload</code>,
               regardless of chain.
@@ -722,11 +722,11 @@ const DocsPage = () => (
             <CardDescription className="mt-2 leading-relaxed">
               Every <code className="font-mono text-xs">anchorChunkedFile</code>{" "}
               resolves to the same{" "}
-              <code className="font-mono text-xs">ChunkedAnchorReceipt</code> —{" "}
+              <code className="font-mono text-xs">ChunkedAnchorReceipt</code>,{" "}
               <code className="font-mono text-xs">txHashes</code> for every
               transaction sent and{" "}
               <code className="font-mono text-xs">txHash</code> for the file-level
-              anchor — and reports the same{" "}
+              anchor, and reports the same{" "}
               <code className="font-mono text-xs">AnchorProgress</code> stages, so
               one progress UI covers all twelve families.
             </CardDescription>
@@ -735,11 +735,11 @@ const DocsPage = () => (
             <CardTitle>On-chain storage</CardTitle>
             <CardDescription className="mt-2 leading-relaxed">
               Every <code className="font-mono text-xs">anchorChunkedFile</code>{" "}
-              accepts <code className="font-mono text-xs">includeData</code> —
+              accepts <code className="font-mono text-xs">includeData</code>,
               chunk bytes ride inside the anchor payloads (base64{" "}
               <code className="font-mono text-xs">d</code> field), turning the
               chain into the file&apos;s home. Chunk sizes must fit each
-              chain&apos;s per-transaction budget —{" "}
+              chain&apos;s per-transaction budget,{" "}
               <code className="font-mono text-xs">getChunkDataBudget(chain)</code>{" "}
               / <code className="font-mono text-xs">isStorageCapable(chain)</code>.
               Anchors on other chains point at the stored copy via a{" "}
@@ -768,7 +768,7 @@ const DocsPage = () => (
     {/* Footer note */}
     <section className="mt-16 rounded-2xl border border-dashed border-border bg-surface/60 p-5 text-sm text-muted">
       <p>
-        Each package ships its own README with the full API surface —{" "}
+        Each package ships its own README with the full API surface,{" "}
         <a
           href={GITHUB_PACKAGES}
           target="_blank"

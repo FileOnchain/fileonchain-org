@@ -23,7 +23,7 @@ export const TreasuryAddressCard = ({ chain, address }: TreasuryAddressCardProps
     <Card variant="outlined">
       <CardHeader>
         <div className="flex items-center justify-between gap-2">
-          <CardTitle>Treasury</CardTitle>
+          <CardTitle as="h2">Treasury</CardTitle>
           <ChainBadge
             chainId={chain.id}
             chainName={chain.name}

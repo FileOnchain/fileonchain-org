@@ -36,10 +36,8 @@ export const CloudShell = ({
             </p>
           </div>
           <p className="mt-1 max-w-[60ch] text-xs text-muted">
-            This surface is wired behind{" "}
-            <code className="font-mono text-[11px]">FILEONCHAIN_CLOUD_EVIDENCE_ENABLED</code>
-            . The backend, schema, and pages ship in this build; the route
-            and UI are not reachable for users until the flag is flipped on.
+            This surface is coming to Cloud. The backend, schema, and pages are
+            built; the route and UI are not open to users yet.
           </p>
         </div>
       </Card>

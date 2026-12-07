@@ -67,7 +67,7 @@ export const ShareEvidence = ({ json, sourceUrl, status }: ShareEvidenceProps) =
       <Card className="p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm font-semibold text-foreground">Share this report</h3>
+            <h2 className="text-sm font-semibold text-foreground">Share this report</h2>
             <p className="mt-0.5 text-xs text-muted">
               Anyone opening the link reproduces the verification in their own browser. The
               badge re-checks the envelope at its URL each time it is fetched.
@@ -98,7 +98,7 @@ export const ShareEvidence = ({ json, sourceUrl, status }: ShareEvidenceProps) =
     <Card className="p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-foreground">Share this report</h3>
+          <h2 className="text-sm font-semibold text-foreground">Share this report</h2>
           <p className="mt-0.5 text-xs text-muted">
             The link carries the envelope itself; whoever opens it runs the same checks locally.
             Host the envelope at a public URL to get a status badge as well.

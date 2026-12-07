@@ -80,7 +80,7 @@ export default async function CloudVerifyListPage() {
         <EmptyState
           icon={<FiBox size={20} />}
           title="Hosted verification is in development"
-          description="The backend, schema, and pages ship in this build. The routes and UI are not reachable for users until FILEONCHAIN_CLOUD_EVIDENCE_ENABLED is set."
+          description="The backend, schema, and pages ship in this build. The routes and UI are not open to users yet: coming to Cloud."
         />
       ) : userOrgIds.length === 0 ? (
         <EmptyState

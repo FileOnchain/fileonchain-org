@@ -44,7 +44,7 @@ export const DonationChainTotalsStrip = ({ totals }: DonationChainTotalsStripPro
             <Card key={row.chainId} variant="outlined">
               <CardHeader>
                 <div className="flex items-center justify-between gap-2">
-                  <CardTitle>{row.chainName}</CardTitle>
+                  <CardTitle as="h2">{row.chainName}</CardTitle>
                   <ChainBadge
                     chainId={row.chainId as never}
                     chainName={row.chainName}

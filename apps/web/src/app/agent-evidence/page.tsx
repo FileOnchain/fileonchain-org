@@ -25,30 +25,30 @@ export const metadata: Metadata = pageMetadata({
 const SEALED_THINGS = [
   {
     title: "Agent runs",
-    claim: "runId · agentId — required",
+    claim: "runId · agentId, required",
     body: "Every envelope under the Agent Evidence Profile names the run and the agent that produced it, with optional session, parent run, organization, environment, timing, and completion status.",
   },
   {
     title: "Output artifacts",
     claim: "subject digests",
-    body: "The envelope's subject is the thing itself — a report, generated code, a decision record — bound by SHA-256. Model metadata travels as digests: config digest, prompt digest, template id.",
+    body: "The envelope's subject is the thing itself, a report, generated code, a decision record, bound by SHA-256. Model metadata travels as digests: config digest, prompt digest, template id.",
   },
   {
     title: "Tool call activity",
-    claim: "toolCalls[] — input/output digests",
-    body: "Each tool call records its name, version, status, and SHA-256 digests of its input and output — plus an optional reference to the external trace (OpenTelemetry span, Langfuse trace) it came from.",
+    claim: "toolCalls[], input/output digests",
+    body: "Each tool call records its name, version, status, and SHA-256 digests of its input and output, plus an optional reference to the external trace (OpenTelemetry span, Langfuse trace) it came from.",
   },
   {
     title: "Approvals & policy",
     claim: "approvals[] · policy",
-    body: "Human reviews, policy gates, and sign-offs record who approved what (by digest), under which policy, and — when backed by a cryptographic signature — point at the artifact signature that proves it.",
+    body: "Human reviews, policy gates, and sign-offs record who approved what (by digest), under which policy, and, when backed by a cryptographic signature, point at the artifact signature that proves it.",
   },
 ] as const;
 
 const CLOUD_FEATURES = [
   {
     title: "Managed anchoring with credits",
-    body: "POST an artifact hash to the hosted API with a fok_ key; a funded worker settles it on the network you chose and returns the receipts. Pay with account credits — no wallets or gas handling in your agent.",
+    body: "POST an artifact hash to the hosted API with a fok_ key; a funded worker settles it on the network you chose and returns the receipts. Pay with account credits, no wallets or gas handling in your agent.",
     status: "Available",
     live: true,
   },
@@ -66,7 +66,7 @@ const CLOUD_FEATURES = [
   },
   {
     title: "Hosted verification pages",
-    body: "Shareable per-envelope verification pages for counterparties who won't run a CLI. The local verifier remains the ground truth — hosted pages are a convenience, never a requirement.",
+    body: "Shareable per-envelope verification pages for counterparties who won't run a CLI. The local verifier remains the ground truth, hosted pages are a convenience, never a requirement.",
     status: "Planned",
     live: false,
   },
@@ -92,7 +92,7 @@ const envelope = await sealAgentRun({
 // → one portable evidence envelope: anchor it, then hand it over.`;
 
 /**
- * /agent-evidence — the commercial use-case page: tamper-evident audit
+ * /agent-evidence, the commercial use-case page: tamper-evident audit
  * trails for AI agents, built on the Agent Evidence Profile of the open
  * FileOnChain Evidence Protocol. Server component: static prose + code.
  */
@@ -103,7 +103,7 @@ const AgentEvidencePage = () => (
       index="02"
       kicker="Agent Evidence"
       title="Tamper-evident audit trails for AI agents"
-      lede="The Agent Evidence Profile seals what an agent did — the run, its outputs, its tool calls, its approvals — into one portable evidence envelope. Hash-only by default, signed by the keys involved, settled on public systems, and verifiable by anyone with the open local verifier."
+      lede="The Agent Evidence Profile seals what an agent did, the run, its outputs, its tool calls, its approvals, into one portable evidence envelope. Hash-only by default, signed by the keys involved, settled on public systems, and verifiable by anyone with the open local verifier."
       actions={
         <div className="flex flex-wrap gap-2">
           <ButtonLink
@@ -130,7 +130,7 @@ const AgentEvidencePage = () => (
       <h2 className="text-lg font-semibold">What gets sealed</h2>
       <p className="mt-1 max-w-[70ch] text-sm text-muted">
         The profile maps agent activity to namespaced claims under{" "}
-        <code className="font-mono text-xs">org.fileonchain.agent</code> —{" "}
+        <code className="font-mono text-xs">org.fileonchain.agent</code>,{" "}
         <code className="font-mono text-xs">runId</code> and{" "}
         <code className="font-mono text-xs">agentId</code> are required; everything else is
         opt-in and digest-based.
@@ -157,7 +157,7 @@ const AgentEvidencePage = () => (
           <span className="font-medium text-foreground">never required</span>. The profile
           references and hashes: a prompt travels as its SHA-256 digest, a tool output as its
           digest, an observability trace as a reference plus a digest. What leaves your
-          infrastructure is evidence <em>about</em> the run — not the run&apos;s content.
+          infrastructure is evidence <em>about</em> the run, not the run&apos;s content.
           Anyone who later holds the real bytes can recompute the digests and prove they match;
           anyone who doesn&apos;t sees nothing sensitive. Storing bytes (on a storage system or
           an external URI you host) is an explicit, per-artifact opt-in.
@@ -205,7 +205,7 @@ const AgentEvidencePage = () => (
           Agent sessions produce many small artifacts, and one settlement transaction each would
           be wasteful. A <span className="font-medium text-foreground">signed manifest</span>{" "}
           lists a session&apos;s artifacts, a Merkle tree over their digests reduces the batch to
-          one root, and a single transaction settles the root — while each artifact&apos;s
+          one root, and a single transaction settles the root, while each artifact&apos;s
           envelope carries its own inclusion proof back to it. Anchoring a manifest per session
           is the recommended default for agent workloads.
         </p>
@@ -214,17 +214,15 @@ const AgentEvidencePage = () => (
 
     {/* Cloud ------------------------------------------------------------ */}
     <section className="mt-10">
-      <h2 className="text-lg font-semibold">FileOnChain Cloud — the convenient way to run it</h2>
+      <h2 className="text-lg font-semibold">FileOnChain Cloud, the convenient way to run it</h2>
       <p className="mt-1 max-w-[70ch] text-sm text-muted">
         Everything above works self-managed: your keys, your RPC endpoints, the open-source SDK.
-        The hosted product removes the operational work — honestly labeled by what&apos;s live
+        The hosted product removes the operational work, honestly labeled by what&apos;s live
         today.
       </p>
       <p className="mt-3 max-w-[70ch] text-xs text-muted">
-        The <Badge variant="warning" size="sm">Planned</Badge> entries below are wired and gated
-        behind <code className="font-mono text-[11px]">FILEONCHAIN_CLOUD_EVIDENCE_ENABLED</code>;
-        the schema, routes, services, and pages ship in this build but the surfaces are not
-        reachable for users until the flag is on. See{" "}
+        The <Badge variant="warning" size="sm">Planned</Badge> entries below are built but not open
+        to users yet: they are coming to Cloud. See{" "}
         <Link href="/cloud" className="text-primary underline underline-offset-2">
           the Cloud landing
         </Link>{" "}
@@ -250,7 +248,7 @@ const AgentEvidencePage = () => (
       <h2 className="text-lg font-semibold">Portable export, independent verification</h2>
       <Card className="mt-4 p-5">
         <p className="text-sm leading-relaxed text-muted">
-          The output is always a file — an evidence envelope you can export, archive, or hand to
+          The output is always a file, an evidence envelope you can export, archive, or hand to
           an auditor, a customer, or a regulator. They verify it without a FileOnChain account:
           paste it into the{" "}
           <Link href="/verify" className="text-primary underline underline-offset-2">
@@ -258,8 +256,8 @@ const AgentEvidencePage = () => (
           </Link>{" "}
           or run{" "}
           <code className="font-mono text-xs">fileonchain verify evidence.json</code> locally.
-          The checks — subject integrity, artifact and envelope signatures, receipts, key status
-          — are defined by the{" "}
+          The checks, subject integrity, artifact and envelope signatures, receipts, key status
+         , are defined by the{" "}
           <Link href="/protocol" className="text-primary underline underline-offset-2">
             open protocol
           </Link>

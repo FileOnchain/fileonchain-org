@@ -3,6 +3,7 @@
 import * as React from "react";
 import { motion } from "motion/react";
 import Image from "next/image";
+import Link from "next/link";
 import { FiCheck } from "react-icons/fi";
 import {
   CHAIN_FAMILIES,
@@ -19,11 +20,11 @@ import { ChainStatusBadge } from "@/components/chain/ChainStatusBadge";
 import ScrollReveal from "@/components/ScrollReveal";
 
 /**
- * ChainsGrid — editorial grid of every registered network, grouped by
+ * ChainsGrid, editorial grid of every registered network, grouped by
  * runtime (`CHAIN_FAMILIES`). Each tile shows the icon, full name,
  * rollout status, native currency, and whether it's a testnet. The
  * active chain gets a highlighted ring. Clicking a tile sets it as the
- * active chain — this keeps the explorer / wallet / upload flow in sync.
+ * active chain, this keeps the explorer / wallet / upload flow in sync.
  *
  * The heading counts only networks open for anchoring (`status:
  * "active"`); roadmap adapters are listed with their badge but never
@@ -45,7 +46,7 @@ interface ChainTileProps {
 const ChainTile = ({ chain, active, onSelect }: ChainTileProps) => {
   const iconSrc = chain.icon;
   // Planned/deprecated chains show their status but can't become the
-  // active chain — the active chain feeds the upload flow.
+  // active chain, the active chain feeds the upload flow.
   const selectable = chain.status === "active";
   return (
     <motion.button
@@ -117,7 +118,11 @@ const ChainsGrid = () => {
             {liveRuntimes} {liveRuntimes === 1 ? "runtime" : "runtimes"}.
             {roadmapCount > 0 && (
               <span className="block text-base font-medium text-muted md:text-lg">
-                {roadmapCount} more on the roadmap.
+                {roadmapCount} more on the{" "}
+                <Link href="/integrations" className="underline underline-offset-2 hover:text-foreground">
+                  roadmap
+                </Link>
+                .
               </span>
             )}
           </h2>
@@ -132,7 +137,11 @@ const ChainsGrid = () => {
 
       <div className="space-y-6">
         {RUNTIMES.map((runtime: Runtime) => {
-          const chains = visibleChains.filter((c) => c.family === runtime);
+          const familyChains = visibleChains.filter((c) => c.family === runtime);
+          // Roadmap adapters collapse into one muted line per runtime so
+          // the live networks keep the space.
+          const chains = familyChains.filter((c) => c.status !== "planned");
+          const plannedCount = familyChains.length - chains.length;
           return (
             <motion.section
               key={runtime}
@@ -151,12 +160,14 @@ const ChainsGrid = () => {
                   {CHAIN_FAMILY_LABELS[runtime]}
                 </span>
                 <span className="font-mono text-[10px] text-muted">
-                  {chains.length} {chains.length === 1 ? "chain" : "chains"}
+                  {chains.length} live
+                  {plannedCount > 0 && ` · +${plannedCount} on the roadmap`}
                 </span>
               </div>
               <p className="mb-3 text-[11px] text-muted/90">
                 {CHAIN_FAMILY_TAGLINES[runtime]}
               </p>
+              {chains.length > 0 && (
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                 {chains.map((chain) => (
                   <ChainTile
@@ -167,6 +178,7 @@ const ChainsGrid = () => {
                   />
                 ))}
               </div>
+              )}
             </motion.section>
           );
         })}

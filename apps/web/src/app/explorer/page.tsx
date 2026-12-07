@@ -94,7 +94,7 @@ export default async function ExplorerPage({ searchParams }: PageProps) {
       {/* Header ----------------------------------------------- */}
       <section className="space-y-6">
         <PageHeader
-          index="02"
+          index="14"
           kicker="Cross-chain indexer"
           title="Every anchor, on every chain."
           lede="Every CID that has been publicly anchored on FileOnChain. Search a CID to see which chains committed it, the on-chain tx hash, block number, and submitter. Or browse recent anchors below."

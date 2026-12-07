@@ -77,7 +77,7 @@ interface RecentAnchorEvent {
 }
 
 /**
- * Hero — top-of-page pitch block.
+ * Hero, top-of-page pitch block.
  *
  * One slogan for both audiences: someone who wants a file onchain and a
  * team that needs tamper-evident evidence of an agent run are doing the
@@ -98,7 +98,7 @@ interface RecentAnchorEvent {
  *   7. Right side: animated ChunkFlowVisual SVG
  */
 const Hero = ({
-  // "Networks live" means open for anchoring — roadmap adapters don't count.
+  // "Networks live" means open for anchoring, roadmap adapters don't count.
   chainCount = ACTIVE_CHAINS.length,
 }: HeroProps) => {
   const { events: tickerEvents, stats } = useRecentAnchorFeed();
@@ -126,7 +126,7 @@ const Hero = ({
             <span>Open evidence protocol · local verifier · hash-only by default</span>
           </motion.div>
 
-          {/* Headline — word-by-word reveal, no italic, no gradient */}
+          {/* Headline, word-by-word reveal, no italic, no gradient */}
           <WordReveal
             as="h1"
             text={`Seal any file or agent run.\nAnyone can verify it.`}
@@ -156,7 +156,7 @@ const Hero = ({
             default only the hash leaves your machine.
           </motion.p>
 
-          {/* CTAs — magnetic primary + ghost outline */}
+          {/* CTAs, magnetic primary + ghost outline */}
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -187,7 +187,7 @@ const Hero = ({
             </Link>
           </motion.div>
 
-          {/* Live ledger ticker — real indexed anchors only; hidden while
+          {/* Live ledger ticker, real indexed anchors only; hidden while
               the feed loads or when the indexer has no rows. */}
           {tickerEvents.length > 0 && (
             <motion.div
@@ -200,7 +200,7 @@ const Hero = ({
             </motion.div>
           )}
 
-          {/* Animated stat counter row — each value compact-formatted so wide */}
+          {/* Animated stat counter row, each value compact-formatted so wide */}
           {/* numbers never collide with neighbours. */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
