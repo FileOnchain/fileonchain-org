@@ -59,7 +59,7 @@ export default async function CloudProjectsPage({ searchParams }: PageProps) {
         <EmptyState
           icon={<FiFolder size={20} />}
           title="Cloud evidence surface is not enabled"
-          description="Set FILEONCHAIN_CLOUD_EVIDENCE_ENABLED=1 in addition to FILEONCHAIN_CLOUD_TENANCY_ENABLED to open projects."
+          description="Projects are coming to Cloud. The backend is built; the UI is not open to users yet."
         />
       ) : !enabled ? (
         <EmptyState

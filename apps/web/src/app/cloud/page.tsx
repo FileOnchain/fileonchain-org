@@ -145,12 +145,11 @@ export default function CloudPage() {
 
       <section className="mt-10">
         <h2 className="text-lg font-semibold">
-          Wired behind{" "}
-          <code className="font-mono text-sm">FILEONCHAIN_CLOUD_EVIDENCE_ENABLED</code>
+          Coming to Cloud
         </h2>
         <p className="mt-1 max-w-[70ch] text-sm text-muted">
           The backend, schema, and pages ship in this build. The routes and UI
-          are not reachable for users until the flag is flipped on. Listed
+          are not open to users yet. Listed
           here so they are not mistaken for current ones.
         </p>
         <div className="mt-4 grid gap-4 md:grid-cols-2">

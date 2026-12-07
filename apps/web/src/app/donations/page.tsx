@@ -75,7 +75,7 @@ export default async function DonationsPage() {
 
       <Card className="mb-8" variant="outlined">
         <CardHeader>
-          <CardTitle>Donations by chain</CardTitle>
+          <CardTitle as="h2">Donations by chain</CardTitle>
           <CardDescription>
             Cumulative PerChain donations across every provisioned EVM chain.
           </CardDescription>
@@ -86,7 +86,7 @@ export default async function DonationsPage() {
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Recent donations</CardTitle>
+            <CardTitle as="h2">Recent donations</CardTitle>
             <CardDescription>Most recent first.</CardDescription>
           </CardHeader>
           <DonationsFeed />
@@ -95,7 +95,7 @@ export default async function DonationsPage() {
         <div className="space-y-4">
           <Card variant="outlined">
             <CardHeader>
-              <CardTitle>How donations work</CardTitle>
+              <CardTitle as="h2">How donations work</CardTitle>
             </CardHeader>
             <ol className="space-y-3">
               {HOW_IT_WORKS_STEPS.map((step, i) => (

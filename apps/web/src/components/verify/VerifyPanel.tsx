@@ -377,7 +377,7 @@ const VerifyPanel = () => {
           const checks = checksFor(section.groups);
           return (
             <Card key={section.title} className="p-4">
-              <h3 className="text-sm font-semibold text-foreground">{section.title}</h3>
+              <h2 className="text-sm font-semibold text-foreground">{section.title}</h2>
               <p className="mt-0.5 text-xs text-muted">{section.caption}</p>
               {checks.length > 0 ? (
                 <ul className="mt-3 space-y-2">

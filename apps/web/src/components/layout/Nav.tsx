@@ -46,7 +46,7 @@ const Nav = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-surface/70 backdrop-blur-md supports-[backdrop-filter]:bg-surface/60">
+    <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-md supports-[backdrop-filter]:bg-surface/92">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 md:gap-6 md:px-6">
         <Link href="/" className="group flex items-center gap-2 shrink-0" aria-label="FileOnChain home">
           <Image

@@ -59,7 +59,7 @@ export default async function HostedVerifyPage({
           index="03.2"
           kicker="Cloud · Hosted verification"
           title="Hosted verification is in development"
-          lede="The backend, schema, and pages ship in this build. The routes and UI are not reachable for users until FILEONCHAIN_CLOUD_EVIDENCE_ENABLED is set."
+          lede="The backend, schema, and pages ship in this build. The routes and UI are not open to users yet: coming to Cloud."
           actions={<PlannedBadge />}
         />
         <EmptyState

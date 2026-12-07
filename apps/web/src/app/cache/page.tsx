@@ -68,7 +68,7 @@ export default function CachePage() {
     <PageShell size="wide" padding="lg" atmosphere>
       <PageHeader
         className="mb-8"
-        index="03"
+        index="15"
         kicker="Private cache"
         title="Private, encrypted storage."
         lede="Encrypt files client-side with AES-GCM, anchor a CID onchain, and grant address-based access. Funds go to the FileOnChain treasury."

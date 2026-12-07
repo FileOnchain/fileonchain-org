@@ -56,10 +56,15 @@ export const CardHeader = ({ className, children, ...rest }: React.HTMLAttribute
   </div>
 );
 
-export const CardTitle = ({ className, children, ...rest }: React.HTMLAttributes<HTMLHeadingElement>) => (
-  <h3 className={cn("text-base font-semibold text-foreground", className)} {...rest}>
+export const CardTitle = ({
+  className,
+  children,
+  as: Tag = "h3",
+  ...rest
+}: React.HTMLAttributes<HTMLHeadingElement> & { as?: "h2" | "h3" }) => (
+  <Tag className={cn("text-base font-semibold text-foreground", className)} {...rest}>
     {children}
-  </h3>
+  </Tag>
 );
 
 export const CardDescription = ({

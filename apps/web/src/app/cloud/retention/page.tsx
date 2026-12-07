@@ -60,7 +60,7 @@ export default async function CloudRetentionPage({ searchParams }: PageProps) {
         <EmptyState
           icon={<FiClock size={20} />}
           title="Retention policy is in development"
-          description="The backend, schema, editor, and sweep ship in this build. The UI is not reachable for users until FILEONCHAIN_CLOUD_EVIDENCE_ENABLED is set."
+          description="The backend, schema, editor, and sweep ship in this build. The UI is not open to users yet: coming to Cloud."
         />
       ) : orgs.length === 0 ? (
         <EmptyState

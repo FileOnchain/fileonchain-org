@@ -88,7 +88,7 @@ export const CachePricingTable = ({ onChoose }: CachePricingTableProps) => {
       {CACHE_PRICING.map((tier) => (
         <Card key={tier.tier} variant={tier.tier === "Permanent" ? "elevated" : "default"}>
           <div className="flex items-start justify-between mb-2">
-            <h3 className="text-lg font-semibold text-foreground">{tier.label}</h3>
+            <h2 className="text-lg font-semibold text-foreground">{tier.label}</h2>
             {tier.tier === "Permanent" && (
               <Badge variant="accent" size="sm">
                 Best value
