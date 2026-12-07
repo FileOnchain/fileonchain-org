@@ -86,6 +86,7 @@ const IntegrationsPage = () => (
   <PageShell size="wide" padding="lg" atmosphere>
     <PageHeader
       className="mb-8"
+      figure="status"
       index="10"
       kicker="Integrations"
       title="Every system, with its real status"

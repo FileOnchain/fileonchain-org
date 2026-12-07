@@ -94,6 +94,7 @@ export default async function ExplorerPage({ searchParams }: PageProps) {
       {/* Header ----------------------------------------------- */}
       <section className="space-y-6">
         <PageHeader
+          figure="index"
           index="14"
           kicker="Cross-chain indexer"
           title="Every anchor, on every chain."
