@@ -5,8 +5,8 @@ import { motion } from "motion/react";
 
 /**
  * ChunkFlowVisual — editorial diagram that shows the FileOnChain pipeline:
- *   File → split into 64 KiB chunks → each anchor carries cid + the bytes
- *   themselves (the `d` field) → written into the chain's ledger.
+ *   File → split into 64 KiB chunks → each anchor carries the cid (and, when the
+ *   user opts into on-chain storage, the bytes via the `d` field) → written into the chain's ledger.
  *
  * The sample math is honest: a 184 KB photo splits into exactly the three
  * 64 KiB chunks drawn. Pure SVG, scales to its container, animated with
@@ -78,10 +78,10 @@ const ChunkNode = ({ x, y, index, cid, delay = 0 }: ChunkNodeProps) => (
     >
       {cid.slice(0, 10)}…{cid.slice(-4)}
     </text>
-    {/* The chunk's own bytes ride along in the anchor — the `d` field.
-        Drawn as a base64 strip: 64 KiB of real data, not just a hash. */}
+    {/* Opt-in on-chain storage: the chunk's bytes ride along in the
+        anchor's `d` field. Off by default (evidence-only). */}
     <text x={x + 46} y={y - 4} fontSize={8} fill="var(--accent)" fontFamily={MONO}>
-      d: 64 KiB
+      d: 64 KiB (opt-in)
     </text>
     {[
       { yOff: 2, w: 36 },
@@ -111,7 +111,7 @@ const ChunkFlowVisual = () => {
         xmlns="http://www.w3.org/2000/svg"
         className="w-full h-auto"
         role="img"
-        aria-label="How FileOnChain works: a file is split into 64 KiB chunks, each anchor carries the chunk's CID and its bytes, and the chain's ledger stores the file itself."
+        aria-label="How FileOnChain works: a file is split into 64 KiB chunks, each anchor carries the chunk's CID, with the bytes stored on-chain only if you opt in."
       >
         <defs>
           <linearGradient id="flowGrad" x1="0" y1="0" x2="1" y2="0">
@@ -284,7 +284,7 @@ const ChunkFlowVisual = () => {
             fill="var(--foreground)"
             fontFamily="var(--font-sans)"
           >
-            <tspan fontStyle="italic" fontFamily="var(--font-display)">Three chunks</tspan>, one chain — bytes included.
+            <tspan fontStyle="italic" fontFamily="var(--font-display)">Three chunks</tspan>, one chain. Hash by default, bytes optional.
           </text>
           <text
             x={16}
@@ -293,7 +293,7 @@ const ChunkFlowVisual = () => {
             fill="var(--muted)"
             fontFamily="var(--font-sans)"
           >
-            Each anchor carries its chunk&apos;s data, so the chain itself holds the file.
+            Each anchor carries a CID; opt in to store the chunk bytes on-chain too.
           </text>
         </motion.g>
 
@@ -303,7 +303,7 @@ const ChunkFlowVisual = () => {
           animate={{ opacity: 0.85, rotate: -8 }}
           transition={{ duration: 0.6, delay: 1.6 }}
         >
-          <g transform="translate(408, 240)">
+          <g transform="translate(408, 270)">
             <rect
               x={-64}
               y={-12}
@@ -325,7 +325,7 @@ const ChunkFlowVisual = () => {
               fill="var(--accent)"
               fontFamily="var(--font-sans)"
             >
-              STORED ON-CHAIN
+              ANCHORED
             </text>
           </g>
         </motion.g>

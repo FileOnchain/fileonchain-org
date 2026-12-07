@@ -30,7 +30,7 @@ const Stat = ({ label, value, hint }: { label: string; value: string | number; h
     <span className="truncate text-[11px] font-medium uppercase tracking-wider text-muted">
       {label}
     </span>
-    {hint && <span className="truncate text-[10px] text-muted/70">{hint}</span>}
+    {hint && <span className="truncate text-[10px] text-muted">{hint}</span>}
     <span aria-hidden className="mt-2 h-px w-10 bg-primary/40" />
   </div>
 );

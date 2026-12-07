@@ -1043,7 +1043,7 @@ const DetailStat = ({ label, value, hint, mono = false }: DetailStatProps) => (
     >
       {value}
     </span>
-    {hint && <span className="truncate text-[10px] text-muted/80">{hint}</span>}
+    {hint && <span className="truncate text-[10px] text-muted">{hint}</span>}
   </div>
 );
 

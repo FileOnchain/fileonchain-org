@@ -138,9 +138,9 @@ const RecentAnchorsTable = ({ rows }: RecentAnchorsTableProps) => {
                         {uniqueSubmitters.size} submitters
                       </span>
                     )}
-                    <span className="mx-1.5 text-muted/60">·</span>
+                    <span className="mx-1.5 text-muted">·</span>
                     {totalAnchors} anchor{totalAnchors === 1 ? "" : "s"}
-                    <span className="mx-1.5 text-muted/60">·</span>
+                    <span className="mx-1.5 text-muted">·</span>
                     {chainCount} chain{chainCount === 1 ? "" : "s"}
                   </p>
                 </div>
@@ -195,7 +195,7 @@ const RecentAnchorsTable = ({ rows }: RecentAnchorsTableProps) => {
                   >
                     {truncateCID(latest.txHash, 8, 6)}
                   </Link>
-                  <span className="mx-1.5 text-muted/60">·</span>
+                  <span className="mx-1.5 text-muted">·</span>
                   <span title={formatTimestamp(latest.timestamp)}>
                     block {latest.blockNumber.toLocaleString()}
                   </span>

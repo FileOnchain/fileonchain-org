@@ -53,7 +53,7 @@ const Segment = ({ label, children }: { label: string; children: React.ReactNode
 );
 
 const SegmentArrow = () => (
-  <span aria-hidden className="hidden self-end pb-0.5 font-mono text-xs text-muted/60 sm:block">
+  <span aria-hidden className="hidden self-end pb-0.5 font-mono text-xs text-muted sm:block">
     →
   </span>
 );
