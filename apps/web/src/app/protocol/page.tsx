@@ -118,6 +118,7 @@ const ProtocolPage = () => (
     <JsonLd data={protocolJsonLd} />
     <PageHeader
       className="mb-8"
+      figure="envelope"
       index="07"
       kicker="Protocol"
       title="A neutral protocol, one portable envelope"

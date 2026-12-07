@@ -104,6 +104,7 @@ export default function VerifyPage() {
       <JsonLd data={verifierJsonLd} />
       <PageHeader
         className="mb-8"
+        figure="receipt"
         index="09"
         kicker="Verify"
         title="Verify an evidence package"

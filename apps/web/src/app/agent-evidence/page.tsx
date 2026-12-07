@@ -100,6 +100,7 @@ const AgentEvidencePage = () => (
   <PageShell size="wide" padding="lg" atmosphere>
     <PageHeader
       className="mb-8"
+      figure="agent"
       index="02"
       kicker="Agent Evidence"
       title="Tamper-evident audit trails for AI agents"
