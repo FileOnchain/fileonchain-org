@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/cn";
+import { PageFigure, type PageFigureVariant } from "@/components/layout/PageFigure";
 
 interface PageHeaderProps {
   /** Editorial index for the page, e.g. "02": the numbered-section motif shared by interior routes. */
@@ -10,6 +11,8 @@ interface PageHeaderProps {
   lede?: React.ReactNode;
   /** Right-aligned slot for the page's primary action(s). */
   actions?: React.ReactNode;
+  /** Optional annotated FIG plate at the right on lg+, like the home hero. */
+  figure?: PageFigureVariant;
   className?: string;
 }
 
@@ -31,6 +34,7 @@ export const PageHeader = ({
   title,
   lede,
   actions,
+  figure,
   className,
 }: PageHeaderProps) => (
   <header className={cn("w-full", className)}>
@@ -48,7 +52,7 @@ export const PageHeader = ({
       <span aria-hidden className="hairline min-w-8 flex-1 opacity-60" />
     </div>
 
-    <div className="mt-5 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <div className={cn("mt-5 flex flex-col gap-6 md:flex-row md:justify-between", figure ? "lg:items-center" : "md:items-end")}>
       <div className="max-w-2xl space-y-3">
         <h1
           className="text-balance text-4xl font-bold leading-[1.02] tracking-tight text-foreground md:text-5xl animate-fade-up motion-reduce:animate-none"
@@ -65,6 +69,7 @@ export const PageHeader = ({
           </p>
         )}
       </div>
+      {figure && <PageFigure variant={figure} />}
       {actions && (
         <div
           className="flex shrink-0 flex-wrap items-center gap-2 animate-fade-up motion-reduce:animate-none"
