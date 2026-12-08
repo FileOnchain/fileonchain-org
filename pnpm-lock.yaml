@@ -332,13 +332,13 @@ importers:
         version: 3.2.1(typescript@7.0.2)
       '@ton/core':
         specifier: ^0.63.1
-        version: 0.63.1(@ton/crypto@3.3.0)
+        version: 0.63.1(@ton/crypto@4.0.0)
       '@ton/crypto':
-        specifier: ^3.3.0
-        version: 3.3.0
+        specifier: ^4.0.0
+        version: 4.0.0
       '@ton/ton':
         specifier: ^16.3.0
-        version: 16.3.0(@ton/core@0.63.1(@ton/crypto@3.3.0))(@ton/crypto@3.3.0)(debug@4.4.1(supports-color@8.1.1))(supports-color@8.1.1)
+        version: 16.3.0(@ton/core@0.63.1(@ton/crypto@4.0.0))(@ton/crypto@4.0.0)(debug@4.4.1(supports-color@8.1.1))(supports-color@8.1.1)
       '@tonconnect/sdk':
         specifier: ^5.0.0
         version: 5.1.2
@@ -4427,8 +4427,8 @@ packages:
   '@ton/crypto-primitives@2.1.0':
     resolution: {integrity: sha512-PQesoyPgqyI6vzYtCXw4/ZzevePc4VGcJtFwf08v10OevVJHVfW238KBdpj1kEDQkxWLeuNHEpTECNFKnP6tow==}
 
-  '@ton/crypto@3.3.0':
-    resolution: {integrity: sha512-/A6CYGgA/H36OZ9BbTaGerKtzWp50rg67ZCH2oIjV1NcrBaCK9Z343M+CxedvM7Haf3f/Ee9EhxyeTp0GKMUpA==}
+  '@ton/crypto@4.0.0':
+    resolution: {integrity: sha512-E5XUEyQoqmklatDLow8R4i9sIlbZuLbwP+rMlENAvl8wGYLthVO9kzWpehtT+pacE7dUVURNYB06gNqfo+urig==}
 
   '@ton/ton@16.3.0':
     resolution: {integrity: sha512-iafYCLYVD2+ZrqbnJA7CvuZ13hUVQSmmOAxx8Ozo2pgl0HHjj004hdoHzrdE0XCHdj7AOZB3zcZaHBVJxQOh9Q==}
@@ -13626,24 +13626,26 @@ snapshots:
       postcss: 8.5.34
       tailwindcss: 4.3.5
 
-  '@ton/core@0.63.1(@ton/crypto@3.3.0)':
+  '@ton/core@0.63.1(@ton/crypto@4.0.0)':
     dependencies:
-      '@ton/crypto': 3.3.0
+      '@ton/crypto': 4.0.0
 
   '@ton/crypto-primitives@2.1.0':
     dependencies:
       jssha: 3.2.0
 
-  '@ton/crypto@3.3.0':
+  '@ton/crypto@4.0.0':
     dependencies:
       '@ton/crypto-primitives': 2.1.0
       jssha: 3.2.0
       tweetnacl: 1.0.3
+    optionalDependencies:
+      '@noble/post-quantum': 0.7.1
 
-  '@ton/ton@16.3.0(@ton/core@0.63.1(@ton/crypto@3.3.0))(@ton/crypto@3.3.0)(debug@4.4.1(supports-color@8.1.1))(supports-color@8.1.1)':
+  '@ton/ton@16.3.0(@ton/core@0.63.1(@ton/crypto@4.0.0))(@ton/crypto@4.0.0)(debug@4.4.1(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
-      '@ton/core': 0.63.1(@ton/crypto@3.3.0)
-      '@ton/crypto': 3.3.0
+      '@ton/core': 0.63.1(@ton/crypto@4.0.0)
+      '@ton/crypto': 4.0.0
       axios: 1.18.1(debug@4.4.1(supports-color@8.1.1))(supports-color@8.1.1)
       dataloader: 2.2.3
       zod: 3.25.76
