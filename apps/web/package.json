@@ -31,7 +31,7 @@
     "@meshsdk/core": "^2.0.0",
     "@mysten/sui": "^3.0.0",
     "@neondatabase/serverless": "^1.1.0",
-    "@next/third-parties": "16.5.0",
+    "@next/third-parties": "16.5.1",
     "@noble/curves": "^2.2.0",
     "@noble/ed25519": "^3.1.0",
     "@noble/hashes": "^2.2.0",
