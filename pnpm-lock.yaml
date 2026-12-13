@@ -290,7 +290,7 @@ importers:
         version: 2.5.0
       '@openrouter/sdk':
         specifier: ^1.0.0
-        version: 1.5.216
+        version: 1.5.217
       '@polkadot/api':
         specifier: 17.0.2
         version: 17.0.2
@@ -2456,8 +2456,8 @@ packages:
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
 
-  '@openrouter/sdk@1.5.216':
-    resolution: {integrity: sha512-cRq0IgTgPuNc7t7jYwXCj2jhFWQZ3sx1qKVBu5GBnqI4gL1eUgP3E186GOLES6WjhUcaCft1N2+hPmnFWj3qog==}
+  '@openrouter/sdk@1.5.217':
+    resolution: {integrity: sha512-5WOklLCvQCwKTQCyOZMlwcnmwp3WwNELoAZSmCzm7V78wN0B/GUjs1ZqS7IHAdPdKvenaLhQsN2lbpt4QMoS4A==}
 
   '@oxc-project/types@0.161.0':
     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
@@ -11046,7 +11046,7 @@ snapshots:
 
   '@nolyfill/is-core-module@1.0.39': {}
 
-  '@openrouter/sdk@1.5.216':
+  '@openrouter/sdk@1.5.217':
     dependencies:
       zod: 4.6.7
 
