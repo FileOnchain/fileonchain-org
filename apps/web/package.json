@@ -70,7 +70,7 @@
     "react-icons": "^5.3.0",
     "server-only": "^0.0.1",
     "shiki": "^4.4.3",
-    "starknet": "^10.0.2",
+    "starknet": "^11.0.0",
     "tailwind-merge": "^3.6.0",
     "viem": "^2.53.1",
     "ws": "^8.21.0",
