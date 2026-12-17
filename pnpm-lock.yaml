@@ -362,7 +362,7 @@ importers:
         version: 1.11.13
       motion:
         specifier: ^15.0.0
-        version: 15.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       multiformats:
         specifier: ^14.0.0
         version: 14.0.8
@@ -6314,8 +6314,8 @@ packages:
   fraction.js@4.0.1:
     resolution: {integrity: sha512-NQYzZw8MUsxSZFQo6E8tKOlmSd/BlDTNOR4puXFSHSwFwNaIlmbortQy5PDN/KnVQ4xWG2NtN0J0hjPw7eE06A==}
 
-  framer-motion@15.0.2:
-    resolution: {integrity: sha512-/yY8W6Fkgno4UreORp3I/DzVa2IBCjMWEZ4/c0QdYApKpsBaVY1eRRVbLMh1DviJsZvl/hCDCkrjMGXec2dgsw==}
+  framer-motion@15.0.3:
+    resolution: {integrity: sha512-JTZdDOaGU8bSoBSuZfgd6ChDjS69q3ikNblzl0BCzYAT54thl14AO3/l8vzJDZljazP1/Kf7AviquG89TkpJVA==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
@@ -7358,8 +7358,8 @@ packages:
     resolution: {integrity: sha512-qxBgB7Qa2sEQgHFjj0dSigq7fX4k6Saisd5Nelwp2q8mlbAFh5dHV9JTTlF8viYJLSSWgMCZFUom8PJcMNBoJw==}
     engines: {node: '>= 8'}
 
-  motion-dom@15.0.2:
-    resolution: {integrity: sha512-fFpgpfgrANJ7Xp+MY7USe//PCHPXMsWOq7udKFP0qhNLsv8+r/vTm3qTMQZL5NWKNtxBltDUNvIA2UZMFCql9g==}
+  motion-dom@15.0.3:
+    resolution: {integrity: sha512-eqM+FHP/Xs49ZkeDbb6FTUeq/XETWiUgKESk5eMRhPYU2F0rg9plGEjMDw9q6+5GNSHjtl8VeOVJdCfHF5qsRQ==}
 
   motion-utils@15.0.0:
     resolution: {integrity: sha512-n1UOgSR8ec3XouH9/QG9JCPYgnzzETEAYtbb1CzMHgm2n2hz+udAY30PzyecDOsSBd8Mh7ZdOq3VwyqQieAnFg==}
@@ -7367,8 +7367,8 @@ packages:
   motion@10.16.2:
     resolution: {integrity: sha512-p+PurYqfUdcJZvtnmAqu5fJgV2kR0uLFQuBKtLeFVTrYEVllI99tiOTSefVNYuip9ELTEkepIIDftNdze76NAQ==}
 
-  motion@15.0.2:
-    resolution: {integrity: sha512-rMvRwalAK0f36b/6QJKeGQIPTJrkqt54+Nf2bXsxouavWMt7T+bRvWe7k43do1S+GXYWINNHkOuAUGRNXF5fhg==}
+  motion@15.0.3:
+    resolution: {integrity: sha512-TNEN/ALprlMM/uhPSZyTnf3volbuE383YZ2U54Vs46KMahPt6nUu6uE5/d/S3IkGgkFiF4Eo/x4bbgjP/8JBgQ==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
@@ -16144,9 +16144,9 @@ snapshots:
 
   fraction.js@4.0.1: {}
 
-  framer-motion@15.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  framer-motion@15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
-      motion-dom: 15.0.2
+      motion-dom: 15.0.3
       motion-utils: 15.0.0
     optionalDependencies:
       react: 19.3.1
@@ -17275,7 +17275,7 @@ snapshots:
 
   mock-socket@9.3.1: {}
 
-  motion-dom@15.0.2:
+  motion-dom@15.0.3:
     dependencies:
       motion-utils: 15.0.0
 
@@ -17290,9 +17290,9 @@ snapshots:
       '@motionone/utils': 10.18.0
       '@motionone/vue': 10.16.4
 
-  motion@15.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  motion@15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
-      framer-motion: 15.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      framer-motion: 15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     optionalDependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
