@@ -227,7 +227,7 @@ importers:
         version: 4.23.16
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
 
   apps/web:
     dependencies:
@@ -260,7 +260,7 @@ importers:
         version: link:../../packages/verify
       '@hashgraph/hedera-wallet-connect':
         specifier: ^2.1.3
-        version: 2.1.3(@hiero-ledger/proto@2.32.1)(@hiero-ledger/sdk@2.79.0(bn.js@5.2.3)(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(supports-color@8.1.1))(@reown/appkit-controllers@2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7))(@reown/appkit@2.0.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7))(@reown/walletkit@1.7.0(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(typescript@7.0.2)(zod@4.6.7))(@walletconnect/modal@2.7.0(@types/react@19.3.4)(react@19.3.1))(ethers@6.17.0)
+        version: 2.1.3(@hiero-ledger/proto@2.32.1)(@hiero-ledger/sdk@2.79.0(bn.js@5.2.3)(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(supports-color@8.1.1))(@reown/appkit-controllers@2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7))(@reown/appkit@2.0.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7))(@reown/walletkit@1.7.0(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(typescript@7.1.2)(zod@4.6.7))(@walletconnect/modal@2.7.0(@types/react@19.3.4)(react@19.3.1))(ethers@6.17.0)
       '@hashgraph/sdk':
         specifier: ^2.81.0
         version: 2.81.0(bn.js@5.2.3)(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(supports-color@8.1.1)
@@ -272,7 +272,7 @@ importers:
         version: 2.0.1(@bufbuild/protobuf@1.10.1)(@harmoniclabs/bytestring@1.0.0)(@harmoniclabs/crypto@0.3.1)(debug@4.4.1(supports-color@8.1.1))(supports-color@8.1.1)
       '@mysten/sui':
         specifier: ^3.0.0
-        version: 3.1.2(typescript@7.0.2)
+        version: 3.1.2(typescript@7.1.2)
       '@neondatabase/serverless':
         specifier: ^1.1.0
         version: 1.2.2
@@ -320,16 +320,16 @@ importers:
         version: 1.5.1(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@reown/appkit':
         specifier: ^2.0.0
-        version: 2.0.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)
+        version: 2.0.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)
       '@reown/appkit-controllers':
         specifier: ^2.0.0
-        version: 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)
+        version: 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)
       '@reown/walletkit':
         specifier: ^1.2.8
-        version: 1.7.0(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(typescript@7.0.2)(zod@4.6.7)
+        version: 1.7.0(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(typescript@7.1.2)(zod@4.6.7)
       '@solana/web3.js':
         specifier: ^3.0.0
-        version: 3.2.1(typescript@7.0.2)
+        version: 3.2.1(typescript@7.1.2)
       '@ton/core':
         specifier: ^0.63.1
         version: 0.63.1(@ton/crypto@4.0.2)
@@ -395,13 +395,13 @@ importers:
         version: 4.6.1
       starknet:
         specifier: ^11.0.0
-        version: 11.14.2(typescript@7.0.2)(zod@4.6.7)
+        version: 11.14.2(typescript@7.1.2)(zod@4.6.7)
       tailwind-merge:
         specifier: ^3.6.0
         version: 3.7.3
       viem:
         specifier: ^2.53.1
-        version: 2.58.14(typescript@7.0.2)(zod@4.6.7)
+        version: 2.58.14(typescript@7.1.2)(zod@4.6.7)
       ws:
         specifier: ^8.21.0
         version: 8.23.3
@@ -432,7 +432,7 @@ importers:
         version: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       eslint-config-next:
         specifier: 16.5.3
-        version: 16.5.3(@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2)
+        version: 16.5.3(@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2)
       postcss:
         specifier: ^8
         version: 8.5.35
@@ -441,7 +441,7 @@ importers:
         version: 4.3.5
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
       vitest:
         specifier: ^5.0.0
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.16)(yaml@2.9.0))
@@ -460,10 +460,10 @@ importers:
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
 
   packages/api:
     dependencies:
@@ -479,10 +479,10 @@ importers:
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
 
   packages/mcp:
     dependencies:
@@ -507,10 +507,10 @@ importers:
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
 
   packages/protocol:
     devDependencies:
@@ -519,10 +519,10 @@ importers:
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
       vitest:
         specifier: ^5.0.0
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.16)(yaml@2.9.0))
@@ -583,19 +583,19 @@ importers:
         version: 17.0.2
       '@solana/web3.js':
         specifier: ^3.0.0
-        version: 3.2.1(typescript@7.0.2)
+        version: 3.2.1(typescript@7.1.2)
       '@types/node':
         specifier: ^26.0.0
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
       viem:
         specifier: ^2.53.1
-        version: 2.58.14(typescript@7.0.2)(zod@4.6.7)
+        version: 2.58.14(typescript@7.1.2)(zod@4.6.7)
 
   packages/sdk-aptos:
     dependencies:
@@ -608,10 +608,10 @@ importers:
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
 
   packages/sdk-cardano:
     dependencies:
@@ -624,10 +624,10 @@ importers:
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
 
   packages/sdk-cosmos:
     dependencies:
@@ -640,10 +640,10 @@ importers:
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
 
   packages/sdk-evm:
     dependencies:
@@ -656,13 +656,13 @@ importers:
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
       viem:
         specifier: ^2.53.1
-        version: 2.58.14(typescript@7.0.2)(zod@4.6.7)
+        version: 2.58.14(typescript@7.1.2)(zod@4.6.7)
 
   packages/sdk-hedera:
     dependencies:
@@ -675,10 +675,10 @@ importers:
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
 
   packages/sdk-near:
     dependencies:
@@ -691,10 +691,10 @@ importers:
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
 
   packages/sdk-solana:
     dependencies:
@@ -704,16 +704,16 @@ importers:
     devDependencies:
       '@solana/web3.js':
         specifier: ^3.0.0
-        version: 3.2.1(typescript@7.0.2)
+        version: 3.2.1(typescript@7.1.2)
       '@types/node':
         specifier: ^26.0.0
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
 
   packages/sdk-starknet:
     dependencies:
@@ -726,10 +726,10 @@ importers:
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
 
   packages/sdk-substrate:
     dependencies:
@@ -745,10 +745,10 @@ importers:
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
 
   packages/sdk-sui:
     dependencies:
@@ -761,10 +761,10 @@ importers:
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
 
   packages/sdk-ton:
     dependencies:
@@ -777,10 +777,10 @@ importers:
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
 
   packages/sdk-tron:
     dependencies:
@@ -793,10 +793,10 @@ importers:
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
 
   packages/utils:
     devDependencies:
@@ -805,10 +805,10 @@ importers:
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
 
   packages/verify:
     dependencies:
@@ -826,7 +826,7 @@ importers:
         version: 2.5.1
       viem:
         specifier: ^2.53.1
-        version: 2.58.14(typescript@7.0.2)(zod@4.6.7)
+        version: 2.58.14(typescript@7.1.2)(zod@4.6.7)
     devDependencies:
       '@fileonchain/sdk':
         specifier: workspace:^
@@ -836,10 +836,10 @@ importers:
         version: 26.6.12
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0)
+        version: 9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0)
       typescript:
         specifier: ^7.0.0
-        version: 7.0.2
+        version: 7.1.2
       vitest:
         specifier: ^5.0.0
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.16)(yaml@2.9.0))
@@ -4598,122 +4598,128 @@ packages:
     resolution: {integrity: sha512-fkv8dHRDqfGtTHuJeebdrQ7cX6Ad4WAS00rgHh9UGvMycF1mjBfsxry1XsLIFhWZ6Judlh6UdzK+TYlbpCXgnA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@typescript/typescript-aix-ppc64@7.0.2':
-    resolution: {integrity: sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==}
+  '@typescript/typescript-aix-ppc64@7.1.2':
+    resolution: {integrity: sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==}
     engines: {node: '>=16.20.0'}
     cpu: [ppc64]
     os: [aix]
 
-  '@typescript/typescript-darwin-arm64@7.0.2':
-    resolution: {integrity: sha512-gowzar9MwS/aRWp6f3a4KUqzRjAZjOsmGNCM6LcTgXum+dBfgsBVMN+AgvOCCbguXyick6LJhpBszxMebJ8syA==}
+  '@typescript/typescript-android-arm64@7.1.2':
+    resolution: {integrity: sha512-n2PyVOnlJtU4vqVxi2U3DknIcKjuGwGgXBiOjo3UOmF2isK3a14iZGTeNBjUZSGcmaU2t8OBuEXOtq3oPv5Iqw==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [android]
+
+  '@typescript/typescript-darwin-arm64@7.1.2':
+    resolution: {integrity: sha512-ROVgh8dtipoZEPF/9iT0KXjmSYYqEvJkE0lZ04hCOXuJM7aaZk/cqorkjTTxTg5flNNmgTkinIMKLso7xsqQAA==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@typescript/typescript-darwin-x64@7.0.2':
-    resolution: {integrity: sha512-SZ9xZInqApNlNGc9s0W1VSsktYSOe9cFqNOIqmN1Gs8SmkjKZYFt017G4VwPxASInODuAdbTW7sXiFUf893RgA==}
+  '@typescript/typescript-darwin-x64@7.1.2':
+    resolution: {integrity: sha512-M6lYqP/RRk/R7qhC1/1w529Ta9j+xPmPC07VVqJffPRDcSeV6gapFu3z6kpjv8pt5D3ukjjonG7OZ+6laa4A9Q==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [darwin]
 
-  '@typescript/typescript-freebsd-arm64@7.0.2':
-    resolution: {integrity: sha512-W5NH4y/J0plIIS5b2xvTEkU7JFxyqdMAOgf+Ilhl0vHQXKO5dZoxd+C/jEtq56c4F3wk71RB4BMRQ2XdI+bwYQ==}
+  '@typescript/typescript-freebsd-arm64@7.1.2':
+    resolution: {integrity: sha512-HwXqnoIqGZw5Tqkg6rErOfs2LSsvQDJ1+QwoPVVVlS5UI9mUIc0/h+yAO6guvSn4gg9RqfcvxP2kcIIV4CxGGw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [freebsd]
 
-  '@typescript/typescript-freebsd-x64@7.0.2':
-    resolution: {integrity: sha512-UMGDx5sTpzNw3WiPebH7l90IWfJggEd+egHt/q6p7/Cm3zqoV7VxkGXt+3DxPIw8CcmvAB0j3sVVfbhX+M4Tpw==}
+  '@typescript/typescript-freebsd-x64@7.1.2':
+    resolution: {integrity: sha512-rrb0b6dPAgqvLCu6/dz7+urwmnikpWlbo7f75GjZTL1yZzM0KTiDH3o+2uKorWW0U2+EoUHnzDxMKKWOFXB/0A==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [freebsd]
 
-  '@typescript/typescript-linux-arm64@7.0.2':
-    resolution: {integrity: sha512-Qh4eU4/y3yDjnfjjyPYihMj5/ODIlmt+Bzu17OI+fiSRDW57QmU5SiN63exPRNJPKUzcc1INa1NXdrJ+MqHjUQ==}
+  '@typescript/typescript-linux-arm64@7.1.2':
+    resolution: {integrity: sha512-zq0kYEeJC23DfgGqh8muxOJEAhNxbWpsHpjz1iSex7sO7mX5tGZsLPmIGQO7IkJPQYNLxSQRX4FHpvH094uT1w==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [linux]
 
-  '@typescript/typescript-linux-arm@7.0.2':
-    resolution: {integrity: sha512-gffT3xPz9sR7j/YJExkyPntrI0P2EP9XbOyWzth2/Gs0RstK+90RBcO0ncXoXy/beYll1SXw846Nf2zdnEz0QQ==}
+  '@typescript/typescript-linux-arm@7.1.2':
+    resolution: {integrity: sha512-FyanH4+/SarhqHEKDgTEObfKxoIWAlyMCwU37gAoZY9S3Fz6IOttqXQzL4QWac2hGZglbLw8RWyNiDcU9gGO0Q==}
     engines: {node: '>=16.20.0'}
     cpu: [arm]
     os: [linux]
 
-  '@typescript/typescript-linux-loong64@7.0.2':
-    resolution: {integrity: sha512-uEHck9i8hoAzXPiYRib1O7miOnz23SxIeVl6F4LXox+qov1K35jHcEW6VHKvZI+pyvl7fZEP4MCU5LYvIq1GuQ==}
+  '@typescript/typescript-linux-loong64@7.1.2':
+    resolution: {integrity: sha512-0KSGwfqibTsLMvWZ7Y7jqZNeGYLpi8ckcbW9Ucm9/nuyIrbo305TcQcpDw0Cr+Mq5+LNnCLyYBjAsqtOb9q13w==}
     engines: {node: '>=16.20.0'}
     cpu: [loong64]
     os: [linux]
 
-  '@typescript/typescript-linux-mips64el@7.0.2':
-    resolution: {integrity: sha512-R4KvAMnE43W5Qeqb0Ly56O3mWMWIAgsMyz36DCaycd5nbg/9kzm0liw3JocfRqyJY0KPmzFjbswozXyW0DnIYA==}
+  '@typescript/typescript-linux-mips64el@7.1.2':
+    resolution: {integrity: sha512-XOOBsphHfdsTli6N7YE7NjkEVimdEABnlM1uebgI7nkmPJfJNjWcx9+y90UnKL/vY6w84XriVtClZySTb4VUTQ==}
     engines: {node: '>=16.20.0'}
     cpu: [mips64el]
     os: [linux]
 
-  '@typescript/typescript-linux-ppc64@7.0.2':
-    resolution: {integrity: sha512-DORx5b3sd/4S7eayxm4FQv+A7CrkUIGRaHiwI8oiHTAI1fAPWhF4J0vAlkC8biAlHSVVwxMQ3tjZ2/DVbnQiiA==}
+  '@typescript/typescript-linux-ppc64@7.1.2':
+    resolution: {integrity: sha512-39qp4v0NxL4XMmTpFks6IMSgsDmJnXKXCF7X/QQav3saRdETDIqd2CVN+z3zr/h9xywlwSt3/d+Wf7lmcn3Yow==}
     engines: {node: '>=16.20.0'}
     cpu: [ppc64]
     os: [linux]
 
-  '@typescript/typescript-linux-riscv64@7.0.2':
-    resolution: {integrity: sha512-wf0jqEDOjrPRnKwYRyyJDRo11KMbvMFrU+q4zqKyChODBzvlkbhNQfKvLxQCcwTpdDaXSHZTVuh0JoCrKCUMHQ==}
+  '@typescript/typescript-linux-riscv64@7.1.2':
+    resolution: {integrity: sha512-DLoZiLLG20x0PijSJ6dNzxrrzyTNRSzxg5tJQitP1kUp7noNuaZgVR2LGBnv0/wZQzvTNJZZ1JY5Accsu5GLXQ==}
     engines: {node: '>=16.20.0'}
     cpu: [riscv64]
     os: [linux]
 
-  '@typescript/typescript-linux-s390x@7.0.2':
-    resolution: {integrity: sha512-IkwJc3L7yhytWd/ewjyxNDfOmswCm9GWMJT/ue/dU4aZNbwZeYAetq42VyLmsmSjvoX7z74X6ZaYCtzAr0EuGw==}
+  '@typescript/typescript-linux-s390x@7.1.2':
+    resolution: {integrity: sha512-QM2qw0r6ipAknjGP+MAudLz8A6AWOy+Omy0MI7sFGRfP4XqcHOStZLS4IQa24wyfB6IilEo0jBnEcBpmIcRwyQ==}
     engines: {node: '>=16.20.0'}
     cpu: [s390x]
     os: [linux]
 
-  '@typescript/typescript-linux-x64@7.0.2':
-    resolution: {integrity: sha512-EYdf2cNg7rgCWJnxCdJ+F3V39O8ihb37eHAu1LK8oAFizgTQbPOK7zHHXbPt8rX24COqODXeI3sIf0fCXG7H/A==}
+  '@typescript/typescript-linux-x64@7.1.2':
+    resolution: {integrity: sha512-LSv/JtN5OWFCbptROBUlqgGaYF1f7oF8jDCvrZiGIUQJZZEfCWI6QPVzV3L/o8at0PavPSzrjVhfUPdpJvg0cg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [linux]
 
-  '@typescript/typescript-netbsd-arm64@7.0.2':
-    resolution: {integrity: sha512-+polYF4MF04aPpO5FTkHran9yUQDSXqy5GiSDKpsll5jy3l3+g9QLhpf39T+ePtefhXLOGrLl0QIjkQP6VnelA==}
+  '@typescript/typescript-netbsd-arm64@7.1.2':
+    resolution: {integrity: sha512-SIdelBM3Ez7gnKRKX7E+G3amRZxOfFOXNBG1+ctQ2o1WwXu1xv9vFUJZMNtEphmAA+X/kn1qMICra3Ere6xnBw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [netbsd]
 
-  '@typescript/typescript-netbsd-x64@7.0.2':
-    resolution: {integrity: sha512-8YIT0EHM/3dq10ZOVF/A7pc/YSMtbcecct4rWtexrnSCHOPcpC2KTLXfTCR6vDpnSiY12heNb1GiN/wu+T/FyA==}
+  '@typescript/typescript-netbsd-x64@7.1.2':
+    resolution: {integrity: sha512-2ARc0RcV2C4ZMk5IGY2F7CwxQG109haDqKhW/ipjcqwcpirBA6Hsco80Fd1BEmEsEZZxRCNRsOTYDmry4hmvjg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [netbsd]
 
-  '@typescript/typescript-openbsd-arm64@7.0.2':
-    resolution: {integrity: sha512-APT8+ClYnuYm1u9+kgGXoMj2VzWzcymwh2gNSQVySHfkRDGOTVkoWLjCmOQSaO+PoqQ57B0flRp9SA+7GnnkzQ==}
+  '@typescript/typescript-openbsd-arm64@7.1.2':
+    resolution: {integrity: sha512-7jGJg4ONS55EDZ1XM9NjAh8KMzs12d8Z5D9fNmXZCENUV9w9DsbTi6+tuJkZz+duv/2qwG4DN/uAjl/Hjld/mw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [openbsd]
 
-  '@typescript/typescript-openbsd-x64@7.0.2':
-    resolution: {integrity: sha512-yX7s+Q0Dln0Dt9tEzZsAjXXR/+ytBM7AlglaqyeMPxQszJ1JhlJdZ6jLA+IzldHtflX81em7lDao1xXu+aRRkg==}
+  '@typescript/typescript-openbsd-x64@7.1.2':
+    resolution: {integrity: sha512-9eVxgWWbFYKitj1QdWooGuGtkRi9/G0voRkavzDSofnCeKk66fGTRnpl77JoeQvrQURQu2NdbE6W+1giO6Mpnw==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [openbsd]
 
-  '@typescript/typescript-sunos-x64@7.0.2':
-    resolution: {integrity: sha512-dLJDGaLZ1D4HPQn62u1n8mBDkJREwMsAkCdkwd4Ieqw+x3TUyTsqY0YiBCtE6H6OzzgGk3iuZ3vFWRS+E8/d1g==}
+  '@typescript/typescript-sunos-x64@7.1.2':
+    resolution: {integrity: sha512-o38jupUDH8Q+JE1i8CKZU4Qo54LTmpwXec0zajQ9L/hxSR/C/9NRYWa1oTM5KOBIAiPKThx5zCWNs0UNEfIeLg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [sunos]
 
-  '@typescript/typescript-win32-arm64@7.0.2':
-    resolution: {integrity: sha512-Gyl1Vy6OsWesLzmq+EP0Fb7b4Nid5232AvcA2SFcdYreldpNtYFFofPjnt62y9hQy7VTaZp65ICJjuAQRaVcIQ==}
+  '@typescript/typescript-win32-arm64@7.1.2':
+    resolution: {integrity: sha512-rX04yghyJ/j+MHeTZ4tF+UEGxJd5ou3vN8/MhEP1HyiGwxDx+di6AWv7jfQppBW5L31d9eIraIgkI64SDwYiFA==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [win32]
 
-  '@typescript/typescript-win32-x64@7.0.2':
-    resolution: {integrity: sha512-0BQ3HkAHHlKLSp1qRvf3SUhGpGsDuhB/jgFw75guyqbxJqEaS0Cw/VFO8i2nHglJUzQCRtMMR/IBAKE3ETMC4g==}
+  '@typescript/typescript-win32-x64@7.1.2':
+    resolution: {integrity: sha512-SNVdGaIOq1Ju3DwgbFp6ZgO3mLjR2Glav8VZkTVcfl3yrVVnU5XXKHLHzSNuuQzh/eB72A/+ekqeJ3vr8ofvgQ==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
@@ -8647,8 +8653,8 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
-  typescript@7.0.2:
-    resolution: {integrity: sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==}
+  typescript@7.1.2:
+    resolution: {integrity: sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==}
     engines: {node: '>=16.20.0'}
     hasBin: true
 
@@ -9238,11 +9244,11 @@ snapshots:
     optionalDependencies:
       graphql: 17.0.2
 
-  '@0no-co/graphqlsp@1.17.4(graphql@17.0.2)(typescript@7.0.2)':
+  '@0no-co/graphqlsp@1.17.4(graphql@17.0.2)(typescript@7.1.2)':
     dependencies:
-      '@gql.tada/internal': 1.2.2(graphql@17.0.2)(typescript@7.0.2)
+      '@gql.tada/internal': 1.2.2(graphql@17.0.2)(typescript@7.1.2)
       graphql: 17.0.2
-      typescript: 7.0.2
+      typescript: 7.1.2
 
   '@adraffy/ens-normalize@1.11.1': {}
 
@@ -9413,16 +9419,16 @@ snapshots:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@base-org/account@2.4.0(@types/react@19.3.4)(@x402/core@2.27.0)(@x402/evm@2.27.0(typescript@7.0.2))(@x402/extensions@2.27.0(ethers@6.17.0)(typescript@7.0.2))(@x402/svm@2.27.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2)))(debug@4.4.1(supports-color@8.1.1))(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)':
+  '@base-org/account@2.4.0(@types/react@19.3.4)(@x402/core@2.27.0)(@x402/evm@2.27.0(typescript@7.1.2))(@x402/extensions@2.27.0(ethers@6.17.0)(typescript@7.1.2))(@x402/svm@2.27.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2)))(debug@4.4.1(supports-color@8.1.1))(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
-      '@coinbase/cdp-sdk': 1.54.0(@x402/core@2.27.0)(@x402/evm@2.27.0(typescript@7.0.2))(@x402/extensions@2.27.0(ethers@6.17.0)(typescript@7.0.2))(@x402/svm@2.27.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2)))(debug@4.4.1(supports-color@8.1.1))(typescript@7.0.2)
+      '@coinbase/cdp-sdk': 1.54.0(@x402/core@2.27.0)(@x402/evm@2.27.0(typescript@7.1.2))(@x402/extensions@2.27.0(ethers@6.17.0)(typescript@7.1.2))(@x402/svm@2.27.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2)))(debug@4.4.1(supports-color@8.1.1))(typescript@7.1.2)
       '@noble/hashes': 1.4.0
       clsx: 1.2.1
       eventemitter3: 5.0.1
       idb-keyval: 6.2.1
-      ox: 0.6.9(typescript@7.0.2)(zod@4.6.7)
+      ox: 0.6.9(typescript@7.1.2)(zod@4.6.7)
       preact: 10.24.2
-      viem: 2.58.14(typescript@7.0.2)(zod@4.6.7)
+      viem: 2.58.14(typescript@7.1.2)(zod@4.6.7)
       zustand: 5.0.3(@types/react@19.3.4)(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
@@ -9560,25 +9566,25 @@ snapshots:
     dependencies:
       '@chainsafe/is-ip': 2.1.0
 
-  '@coinbase/cdp-sdk@1.54.0(@x402/core@2.27.0)(@x402/evm@2.27.0(typescript@7.0.2))(@x402/extensions@2.27.0(ethers@6.17.0)(typescript@7.0.2))(@x402/svm@2.27.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2)))(debug@4.4.1(supports-color@8.1.1))(typescript@7.0.2)':
+  '@coinbase/cdp-sdk@1.54.0(@x402/core@2.27.0)(@x402/evm@2.27.0(typescript@7.1.2))(@x402/extensions@2.27.0(ethers@6.17.0)(typescript@7.1.2))(@x402/svm@2.27.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2)))(debug@4.4.1(supports-color@8.1.1))(typescript@7.1.2)':
     dependencies:
-      '@solana-program/system': 0.10.0(@solana/kit@5.5.1(typescript@7.0.2))
-      '@solana-program/token': 0.9.0(@solana/kit@5.5.1(typescript@7.0.2))
-      '@solana/kit': 5.5.1(typescript@7.0.2)
-      abitype: 1.0.6(typescript@7.0.2)(zod@3.25.76)
+      '@solana-program/system': 0.10.0(@solana/kit@5.5.1(typescript@7.1.2))
+      '@solana-program/token': 0.9.0(@solana/kit@5.5.1(typescript@7.1.2))
+      '@solana/kit': 5.5.1(typescript@7.1.2)
+      abitype: 1.0.6(typescript@7.1.2)(zod@3.25.76)
       axios: 1.16.0(debug@4.4.1(supports-color@8.1.1))
       axios-retry: 4.5.0(axios@1.16.0(debug@4.4.1(supports-color@8.1.1)))
       bs58: 6.0.0
       jose: 6.2.8
       md5: 2.3.0
       uncrypto: 0.1.3
-      viem: 2.58.14(typescript@7.0.2)(zod@3.25.76)
+      viem: 2.58.14(typescript@7.1.2)(zod@3.25.76)
       zod: 3.25.76
     optionalDependencies:
       '@x402/core': 2.27.0
-      '@x402/evm': 2.27.0(typescript@7.0.2)
-      '@x402/extensions': 2.27.0(ethers@6.17.0)(typescript@7.0.2)
-      '@x402/svm': 2.27.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))
+      '@x402/evm': 2.27.0(typescript@7.1.2)
+      '@x402/extensions': 2.27.0(ethers@6.17.0)(typescript@7.1.2)
+      '@x402/svm': 2.27.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -9589,15 +9595,15 @@ snapshots:
       - utf-8-validate
     optional: true
 
-  '@coinbase/wallet-sdk@4.3.6(@types/react@19.3.4)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)':
+  '@coinbase/wallet-sdk@4.3.6(@types/react@19.3.4)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
       '@noble/hashes': 1.4.0
       clsx: 1.2.1
       eventemitter3: 5.0.1
       idb-keyval: 6.2.1
-      ox: 0.6.9(typescript@7.0.2)(zod@4.6.7)
+      ox: 0.6.9(typescript@7.1.2)(zod@4.6.7)
       preact: 10.24.2
-      viem: 2.58.14(typescript@7.0.2)(zod@4.6.7)
+      viem: 2.58.14(typescript@7.1.2)(zod@4.6.7)
       zustand: 5.0.3(@types/react@19.3.4)(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
@@ -10152,18 +10158,18 @@ snapshots:
 
   '@foxglove/crc@0.0.3': {}
 
-  '@gql.tada/cli-utils@1.9.3(@0no-co/graphqlsp@1.17.4(graphql@17.0.2)(typescript@7.0.2))(graphql@17.0.2)(typescript@7.0.2)':
+  '@gql.tada/cli-utils@1.9.3(@0no-co/graphqlsp@1.17.4(graphql@17.0.2)(typescript@7.1.2))(graphql@17.0.2)(typescript@7.1.2)':
     dependencies:
-      '@0no-co/graphqlsp': 1.17.4(graphql@17.0.2)(typescript@7.0.2)
-      '@gql.tada/internal': 1.2.2(graphql@17.0.2)(typescript@7.0.2)
+      '@0no-co/graphqlsp': 1.17.4(graphql@17.0.2)(typescript@7.1.2)
+      '@gql.tada/internal': 1.2.2(graphql@17.0.2)(typescript@7.1.2)
       graphql: 17.0.2
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@gql.tada/internal@1.2.2(graphql@17.0.2)(typescript@7.0.2)':
+  '@gql.tada/internal@1.2.2(graphql@17.0.2)(typescript@7.1.2)':
     dependencies:
       '@0no-co/graphql.web': 1.3.3(graphql@17.0.2)
       graphql: 17.0.2
-      typescript: 7.0.2
+      typescript: 7.1.2
 
   '@graphql-typed-document-node/core@3.2.0(graphql@17.0.2)':
     dependencies:
@@ -10257,13 +10263,13 @@ snapshots:
       - react-native
       - supports-color
 
-  '@hashgraph/hedera-wallet-connect@2.1.3(@hiero-ledger/proto@2.32.1)(@hiero-ledger/sdk@2.79.0(bn.js@5.2.3)(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(supports-color@8.1.1))(@reown/appkit-controllers@2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7))(@reown/appkit@2.0.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7))(@reown/walletkit@1.7.0(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(typescript@7.0.2)(zod@4.6.7))(@walletconnect/modal@2.7.0(@types/react@19.3.4)(react@19.3.1))(ethers@6.17.0)':
+  '@hashgraph/hedera-wallet-connect@2.1.3(@hiero-ledger/proto@2.32.1)(@hiero-ledger/sdk@2.79.0(bn.js@5.2.3)(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(supports-color@8.1.1))(@reown/appkit-controllers@2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7))(@reown/appkit@2.0.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7))(@reown/walletkit@1.7.0(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(typescript@7.1.2)(zod@4.6.7))(@walletconnect/modal@2.7.0(@types/react@19.3.4)(react@19.3.1))(ethers@6.17.0)':
     dependencies:
       '@hiero-ledger/proto': 2.32.1
       '@hiero-ledger/sdk': 2.79.0(bn.js@5.2.3)(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(supports-color@8.1.1)
-      '@reown/appkit': 2.0.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)
-      '@reown/appkit-controllers': 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)
-      '@reown/walletkit': 1.7.0(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(typescript@7.0.2)(zod@4.6.7)
+      '@reown/appkit': 2.0.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)
+      '@reown/appkit-controllers': 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)
+      '@reown/walletkit': 1.7.0(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(typescript@7.1.2)(zod@4.6.7)
       '@walletconnect/modal': 2.7.0(@types/react@19.3.4)(react@19.3.1)
       ethers: 6.17.0
 
@@ -10823,7 +10829,7 @@ snapshots:
       '@mysten/utils': 0.4.2
       '@scure/base': 2.4.0
 
-  '@mysten/sui@3.1.2(typescript@7.0.2)':
+  '@mysten/sui@3.1.2(typescript@7.1.2)':
     dependencies:
       '@graphql-typed-document-node/core': 3.2.0(graphql@17.0.2)
       '@mysten/bcs': 2.1.4
@@ -10837,10 +10843,10 @@ snapshots:
       '@scure/base': 2.4.0
       '@scure/bip32': 2.4.0
       '@scure/bip39': 2.4.0
-      gql.tada: 1.11.3(graphql@17.0.2)(typescript@7.0.2)
+      gql.tada: 1.11.3(graphql@17.0.2)(typescript@7.1.2)
       graphql: 17.0.2
       poseidon-lite: 0.3.0
-      valibot: 1.4.2(typescript@7.0.2)
+      valibot: 1.4.2(typescript@7.1.2)
     transitivePeerDependencies:
       - '@gql.tada/svelte-support'
       - '@gql.tada/vue-support'
@@ -11884,11 +11890,11 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.4
 
-  '@reown/appkit-common@2.0.0(typescript@7.0.2)(zod@3.22.4)':
+  '@reown/appkit-common@2.0.0(typescript@7.1.2)(zod@3.22.4)':
     dependencies:
       big.js: 6.2.2
       dayjs: 1.11.13
-      viem: 2.58.14(typescript@7.0.2)(zod@3.22.4)
+      viem: 2.58.14(typescript@7.1.2)(zod@3.22.4)
     transitivePeerDependencies:
       - bufferutil
       - fastslhdsa
@@ -11897,11 +11903,11 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit-common@2.0.0(typescript@7.0.2)(zod@4.6.7)':
+  '@reown/appkit-common@2.0.0(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
       big.js: 6.2.2
       dayjs: 1.11.13
-      viem: 2.58.14(typescript@7.0.2)(zod@4.6.7)
+      viem: 2.58.14(typescript@7.1.2)(zod@4.6.7)
     transitivePeerDependencies:
       - bufferutil
       - fastslhdsa
@@ -11910,13 +11916,13 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit-controllers@2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)':
+  '@reown/appkit-controllers@2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
-      '@reown/appkit-common': 2.0.0(typescript@7.0.2)(zod@4.6.7)
-      '@reown/appkit-wallet': 2.0.0(typescript@7.0.2)
-      '@walletconnect/universal-provider': 2.23.7(typescript@7.0.2)(zod@4.6.7)
+      '@reown/appkit-common': 2.0.0(typescript@7.1.2)(zod@4.6.7)
+      '@reown/appkit-wallet': 2.0.0(typescript@7.1.2)
+      '@walletconnect/universal-provider': 2.23.7(typescript@7.1.2)(zod@4.6.7)
       valtio: 2.1.7(@types/react@19.3.4)(react@19.3.1)
-      viem: 2.58.14(typescript@7.0.2)(zod@4.6.7)
+      viem: 2.58.14(typescript@7.1.2)(zod@4.6.7)
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -11947,12 +11953,12 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit-pay@2.0.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)':
+  '@reown/appkit-pay@2.0.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
-      '@reown/appkit-common': 2.0.0(typescript@7.0.2)(zod@4.6.7)
-      '@reown/appkit-controllers': 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)
-      '@reown/appkit-ui': 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)
-      '@reown/appkit-utils': 2.0.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.0.2)(valtio@2.1.7(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
+      '@reown/appkit-common': 2.0.0(typescript@7.1.2)(zod@4.6.7)
+      '@reown/appkit-controllers': 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)
+      '@reown/appkit-ui': 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)
+      '@reown/appkit-utils': 2.0.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.1.2)(valtio@2.1.7(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
       lit: 3.3.0
       valtio: 2.1.7(@types/react@19.3.4)(react@19.3.1)
     transitivePeerDependencies:
@@ -11996,14 +12002,14 @@ snapshots:
     dependencies:
       buffer: 6.0.3
 
-  '@reown/appkit-scaffold-ui@2.0.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.0.2)(valtio@2.1.7(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)':
+  '@reown/appkit-scaffold-ui@2.0.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.1.2)(valtio@2.1.7(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)':
     dependencies:
-      '@reown/appkit-common': 2.0.0(typescript@7.0.2)(zod@4.6.7)
-      '@reown/appkit-controllers': 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)
-      '@reown/appkit-pay': 2.0.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)
-      '@reown/appkit-ui': 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)
-      '@reown/appkit-utils': 2.0.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.0.2)(valtio@2.1.7(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
-      '@reown/appkit-wallet': 2.0.0(typescript@7.0.2)
+      '@reown/appkit-common': 2.0.0(typescript@7.1.2)(zod@4.6.7)
+      '@reown/appkit-controllers': 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)
+      '@reown/appkit-pay': 2.0.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)
+      '@reown/appkit-ui': 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)
+      '@reown/appkit-utils': 2.0.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.1.2)(valtio@2.1.7(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
+      '@reown/appkit-wallet': 2.0.0(typescript@7.1.2)
       lit: 3.3.0
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -12043,12 +12049,12 @@ snapshots:
       - valtio
       - zod
 
-  '@reown/appkit-ui@2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)':
+  '@reown/appkit-ui@2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
       '@phosphor-icons/webcomponents': 2.1.5
-      '@reown/appkit-common': 2.0.0(typescript@7.0.2)(zod@4.6.7)
-      '@reown/appkit-controllers': 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)
-      '@reown/appkit-wallet': 2.0.0(typescript@7.0.2)
+      '@reown/appkit-common': 2.0.0(typescript@7.1.2)(zod@4.6.7)
+      '@reown/appkit-controllers': 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)
+      '@reown/appkit-wallet': 2.0.0(typescript@7.1.2)
       lit: 3.3.0
       qrcode: 1.5.3
     transitivePeerDependencies:
@@ -12081,26 +12087,26 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit-utils@2.0.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.0.2)(valtio@2.1.7(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)':
+  '@reown/appkit-utils@2.0.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.1.2)(valtio@2.1.7(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)':
     dependencies:
-      '@reown/appkit-common': 2.0.0(typescript@7.0.2)(zod@4.6.7)
-      '@reown/appkit-controllers': 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)
+      '@reown/appkit-common': 2.0.0(typescript@7.1.2)(zod@4.6.7)
+      '@reown/appkit-controllers': 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)
       '@reown/appkit-polyfills': 2.0.0
-      '@reown/appkit-wallet': 2.0.0(typescript@7.0.2)
+      '@reown/appkit-wallet': 2.0.0(typescript@7.1.2)
       '@wallet-standard/wallet': 1.1.0
       '@walletconnect/logger': 3.0.2
-      '@walletconnect/universal-provider': 2.23.7(typescript@7.0.2)(zod@4.6.7)
+      '@walletconnect/universal-provider': 2.23.7(typescript@7.1.2)(zod@4.6.7)
       valtio: 2.1.7(@types/react@19.3.4)(react@19.3.1)
-      viem: 2.58.14(typescript@7.0.2)(zod@4.6.7)
+      viem: 2.58.14(typescript@7.1.2)(zod@4.6.7)
     optionalDependencies:
-      '@base-org/account': 2.4.0(@types/react@19.3.4)(@x402/core@2.27.0)(@x402/evm@2.27.0(typescript@7.0.2))(@x402/extensions@2.27.0(ethers@6.17.0)(typescript@7.0.2))(@x402/svm@2.27.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2)))(debug@4.4.1(supports-color@8.1.1))(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)
-      '@coinbase/wallet-sdk': 4.3.6(@types/react@19.3.4)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)
-      '@safe-global/safe-apps-provider': 0.18.6(typescript@7.0.2)(zod@4.6.7)
-      '@safe-global/safe-apps-sdk': 9.1.0(typescript@7.0.2)(zod@4.6.7)
+      '@base-org/account': 2.4.0(@types/react@19.3.4)(@x402/core@2.27.0)(@x402/evm@2.27.0(typescript@7.1.2))(@x402/extensions@2.27.0(ethers@6.17.0)(typescript@7.1.2))(@x402/svm@2.27.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2)))(debug@4.4.1(supports-color@8.1.1))(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)
+      '@coinbase/wallet-sdk': 4.3.6(@types/react@19.3.4)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)
+      '@safe-global/safe-apps-provider': 0.18.6(typescript@7.1.2)(zod@4.6.7)
+      '@safe-global/safe-apps-sdk': 9.1.0(typescript@7.1.2)(zod@4.6.7)
       '@x402/core': 2.27.0
-      '@x402/evm': 2.27.0(typescript@7.0.2)
-      '@x402/extensions': 2.27.0(ethers@6.17.0)(typescript@7.0.2)
-      '@x402/svm': 2.27.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))
+      '@x402/evm': 2.27.0(typescript@7.1.2)
+      '@x402/extensions': 2.27.0(ethers@6.17.0)(typescript@7.1.2)
+      '@x402/svm': 2.27.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -12138,9 +12144,9 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit-wallet@2.0.0(typescript@7.0.2)':
+  '@reown/appkit-wallet@2.0.0(typescript@7.1.2)':
     dependencies:
-      '@reown/appkit-common': 2.0.0(typescript@7.0.2)(zod@3.22.4)
+      '@reown/appkit-common': 2.0.0(typescript@7.1.2)(zod@3.22.4)
       '@reown/appkit-polyfills': 2.0.0
       '@walletconnect/logger': 3.0.2
       zod: 3.22.4
@@ -12151,21 +12157,21 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@reown/appkit@2.0.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)':
+  '@reown/appkit@2.0.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
-      '@reown/appkit-common': 2.0.0(typescript@7.0.2)(zod@4.6.7)
-      '@reown/appkit-controllers': 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)
-      '@reown/appkit-pay': 2.0.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)
+      '@reown/appkit-common': 2.0.0(typescript@7.1.2)(zod@4.6.7)
+      '@reown/appkit-controllers': 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)
+      '@reown/appkit-pay': 2.0.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)
       '@reown/appkit-polyfills': 2.0.0
-      '@reown/appkit-scaffold-ui': 2.0.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.0.2)(valtio@2.1.7(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
-      '@reown/appkit-ui': 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)
-      '@reown/appkit-utils': 2.0.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.0.2)(valtio@2.1.7(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
-      '@reown/appkit-wallet': 2.0.0(typescript@7.0.2)
-      '@walletconnect/universal-provider': 2.23.7(typescript@7.0.2)(zod@4.6.7)
+      '@reown/appkit-scaffold-ui': 2.0.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.1.2)(valtio@2.1.7(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
+      '@reown/appkit-ui': 2.0.0(@types/react@19.3.4)(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)
+      '@reown/appkit-utils': 2.0.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))(@types/react@19.3.4)(debug@4.4.1(supports-color@8.1.1))(ethers@6.17.0)(react@19.3.1)(typescript@7.1.2)(valtio@2.1.7(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
+      '@reown/appkit-wallet': 2.0.0(typescript@7.1.2)
+      '@walletconnect/universal-provider': 2.23.7(typescript@7.1.2)(zod@4.6.7)
       bs58: 6.0.0
       semver: 7.7.2
       valtio: 2.1.7(@types/react@19.3.4)(react@19.3.1)
-      viem: 2.58.14(typescript@7.0.2)(zod@4.6.7)
+      viem: 2.58.14(typescript@7.1.2)(zod@4.6.7)
     optionalDependencies:
       '@lit/react': 1.0.8(@types/react@19.3.4)
     transitivePeerDependencies:
@@ -12205,16 +12211,16 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/walletkit@1.7.0(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(typescript@7.0.2)(zod@4.6.7)':
+  '@reown/walletkit@1.7.0(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
-      '@walletconnect/core': 2.26.1(typescript@7.0.2)(zod@4.6.7)
+      '@walletconnect/core': 2.26.1(typescript@7.1.2)(zod@4.6.7)
       '@walletconnect/jsonrpc-provider': 1.0.14
       '@walletconnect/jsonrpc-utils': 1.0.8
       '@walletconnect/logger': 3.0.2
-      '@walletconnect/pay': 1.1.2(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(typescript@7.0.2)(zod@4.6.7)
-      '@walletconnect/sign-client': 2.26.1(typescript@7.0.2)(zod@4.6.7)
+      '@walletconnect/pay': 1.1.2(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(typescript@7.1.2)(zod@4.6.7)
+      '@walletconnect/sign-client': 2.26.1(typescript@7.1.2)(zod@4.6.7)
       '@walletconnect/types': 2.26.1
-      '@walletconnect/utils': 2.26.1(typescript@7.0.2)(zod@4.6.7)
+      '@walletconnect/utils': 2.26.1(typescript@7.1.2)(zod@4.6.7)
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -12373,9 +12379,9 @@ snapshots:
 
   '@rtsao/scc@1.1.0': {}
 
-  '@safe-global/safe-apps-provider@0.18.6(typescript@7.0.2)(zod@4.6.7)':
+  '@safe-global/safe-apps-provider@0.18.6(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
-      '@safe-global/safe-apps-sdk': 9.1.0(typescript@7.0.2)(zod@4.6.7)
+      '@safe-global/safe-apps-sdk': 9.1.0(typescript@7.1.2)(zod@4.6.7)
       events: 3.3.0
     transitivePeerDependencies:
       - bufferutil
@@ -12386,10 +12392,10 @@ snapshots:
       - zod
     optional: true
 
-  '@safe-global/safe-apps-sdk@9.1.0(typescript@7.0.2)(zod@4.6.7)':
+  '@safe-global/safe-apps-sdk@9.1.0(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
       '@safe-global/safe-gateway-typescript-sdk': 3.23.1
-      viem: 2.58.14(typescript@7.0.2)(zod@4.6.7)
+      viem: 2.58.14(typescript@7.1.2)(zod@4.6.7)
     transitivePeerDependencies:
       - bufferutil
       - fastslhdsa
@@ -12491,12 +12497,12 @@ snapshots:
       apg-js: 4.4.0
     optional: true
 
-  '@signinwithethereum/siwe@4.2.1(ethers@6.17.0)(viem@2.58.14(typescript@7.0.2)(zod@4.6.7))':
+  '@signinwithethereum/siwe@4.2.1(ethers@6.17.0)(viem@2.58.14(typescript@7.1.2)(zod@4.6.7))':
     dependencies:
       '@signinwithethereum/siwe-parser': 4.2.1
     optionalDependencies:
       ethers: 6.17.0
-      viem: 2.58.14(typescript@7.0.2)(zod@4.6.7)
+      viem: 2.58.14(typescript@7.1.2)(zod@4.6.7)
     optional: true
 
   '@simplewebauthn/browser@13.3.0': {}
@@ -12505,1039 +12511,1039 @@ snapshots:
 
   '@sindresorhus/is@8.1.0': {}
 
-  '@solana-program/address-lookup-table@0.16.0(@solana/kit@8.6.0(typescript@7.0.2))':
+  '@solana-program/address-lookup-table@0.16.0(@solana/kit@8.6.0(typescript@7.1.2))':
     dependencies:
-      '@solana/kit': 8.6.0(typescript@7.0.2)
+      '@solana/kit': 8.6.0(typescript@7.1.2)
 
-  '@solana-program/compute-budget@0.11.0(@solana/kit@5.5.1(typescript@7.0.2))':
+  '@solana-program/compute-budget@0.11.0(@solana/kit@5.5.1(typescript@7.1.2))':
     dependencies:
-      '@solana/kit': 5.5.1(typescript@7.0.2)
+      '@solana/kit': 5.5.1(typescript@7.1.2)
     optional: true
 
-  '@solana-program/compute-budget@0.20.0(@solana/kit@8.6.0(typescript@7.0.2))':
+  '@solana-program/compute-budget@0.20.0(@solana/kit@8.6.0(typescript@7.1.2))':
     dependencies:
-      '@solana/kit': 8.6.0(typescript@7.0.2)
+      '@solana/kit': 8.6.0(typescript@7.1.2)
 
-  '@solana-program/loader-v3@0.8.0(@solana/kit@8.6.0(typescript@7.0.2))':
+  '@solana-program/loader-v3@0.8.0(@solana/kit@8.6.0(typescript@7.1.2))':
     dependencies:
-      '@solana/kit': 8.6.0(typescript@7.0.2)
+      '@solana/kit': 8.6.0(typescript@7.1.2)
 
-  '@solana-program/stake@0.9.0(@solana/kit@8.6.0(typescript@7.0.2))':
+  '@solana-program/stake@0.9.0(@solana/kit@8.6.0(typescript@7.1.2))':
     dependencies:
-      '@solana/kit': 8.6.0(typescript@7.0.2)
+      '@solana/kit': 8.6.0(typescript@7.1.2)
 
-  '@solana-program/system@0.10.0(@solana/kit@5.5.1(typescript@7.0.2))':
+  '@solana-program/system@0.10.0(@solana/kit@5.5.1(typescript@7.1.2))':
     dependencies:
-      '@solana/kit': 5.5.1(typescript@7.0.2)
+      '@solana/kit': 5.5.1(typescript@7.1.2)
     optional: true
 
-  '@solana-program/system@0.16.0(@solana/kit@8.6.0(typescript@7.0.2))':
+  '@solana-program/system@0.16.0(@solana/kit@8.6.0(typescript@7.1.2))':
     dependencies:
-      '@solana/kit': 8.6.0(typescript@7.0.2)
+      '@solana/kit': 8.6.0(typescript@7.1.2)
 
-  '@solana-program/token-2022@0.6.1(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))':
+  '@solana-program/token-2022@0.6.1(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))':
     dependencies:
-      '@solana/kit': 5.5.1(typescript@7.0.2)
-      '@solana/sysvars': 5.5.1(typescript@7.0.2)
+      '@solana/kit': 5.5.1(typescript@7.1.2)
+      '@solana/sysvars': 5.5.1(typescript@7.1.2)
     optional: true
 
-  '@solana-program/token@0.9.0(@solana/kit@5.5.1(typescript@7.0.2))':
+  '@solana-program/token@0.9.0(@solana/kit@5.5.1(typescript@7.1.2))':
     dependencies:
-      '@solana/kit': 5.5.1(typescript@7.0.2)
+      '@solana/kit': 5.5.1(typescript@7.1.2)
     optional: true
 
-  '@solana/accounts@5.5.1(typescript@7.0.2)':
+  '@solana/accounts@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-core': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-strings': 5.5.1(typescript@7.0.2)
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-spec': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-types': 5.5.1(typescript@7.0.2)
+      '@solana/addresses': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-core': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-strings': 5.5.1(typescript@7.1.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-spec': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-types': 5.5.1(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
     optional: true
 
-  '@solana/accounts@8.6.0(typescript@7.0.2)':
+  '@solana/accounts@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/addresses@5.5.1(typescript@7.0.2)':
+  '@solana/addresses@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/assertions': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-core': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-strings': 5.5.1(typescript@7.0.2)
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/nominal-types': 5.5.1(typescript@7.0.2)
+      '@solana/assertions': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-core': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-strings': 5.5.1(typescript@7.1.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/nominal-types': 5.5.1(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - fastestsmallesttextencoderdecoder
-    optional: true
-
-  '@solana/addresses@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/assertions': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/nominal-types': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - fastestsmallesttextencoderdecoder
-
-  '@solana/assertions@5.5.1(typescript@7.0.2)':
-    dependencies:
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-    optional: true
-
-  '@solana/assertions@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/codecs-core@5.5.1(typescript@7.0.2)':
-    dependencies:
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-    optional: true
-
-  '@solana/codecs-core@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/codecs-data-structures@5.5.1(typescript@7.0.2)':
-    dependencies:
-      '@solana/codecs-core': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-numbers': 5.5.1(typescript@7.0.2)
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-    optional: true
-
-  '@solana/codecs-data-structures@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-numbers': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/codecs-numbers@5.5.1(typescript@7.0.2)':
-    dependencies:
-      '@solana/codecs-core': 5.5.1(typescript@7.0.2)
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-    optional: true
-
-  '@solana/codecs-numbers@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/codecs-strings@5.5.1(typescript@7.0.2)':
-    dependencies:
-      '@solana/codecs-core': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-numbers': 5.5.1(typescript@7.0.2)
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-    optional: true
-
-  '@solana/codecs-strings@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-numbers': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/codecs@5.5.1(typescript@7.0.2)':
-    dependencies:
-      '@solana/codecs-core': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-data-structures': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-numbers': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-strings': 5.5.1(typescript@7.0.2)
-      '@solana/options': 5.5.1(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
     optional: true
 
-  '@solana/codecs@8.6.0(typescript@7.0.2)':
+  '@solana/addresses@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-data-structures': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-numbers': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/fixed-points': 8.6.0(typescript@7.0.2)
-      '@solana/options': 8.6.0(typescript@7.0.2)
+      '@solana/assertions': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/errors@5.5.1(typescript@7.0.2)':
+  '@solana/assertions@5.5.1(typescript@7.1.2)':
+    dependencies:
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    optional: true
+
+  '@solana/assertions@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/codecs-core@5.5.1(typescript@7.1.2)':
+    dependencies:
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    optional: true
+
+  '@solana/codecs-core@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/codecs-data-structures@5.5.1(typescript@7.1.2)':
+    dependencies:
+      '@solana/codecs-core': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-numbers': 5.5.1(typescript@7.1.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    optional: true
+
+  '@solana/codecs-data-structures@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/codecs-numbers@5.5.1(typescript@7.1.2)':
+    dependencies:
+      '@solana/codecs-core': 5.5.1(typescript@7.1.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    optional: true
+
+  '@solana/codecs-numbers@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/codecs-strings@5.5.1(typescript@7.1.2)':
+    dependencies:
+      '@solana/codecs-core': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-numbers': 5.5.1(typescript@7.1.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    optional: true
+
+  '@solana/codecs-strings@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/codecs@5.5.1(typescript@7.1.2)':
+    dependencies:
+      '@solana/codecs-core': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-data-structures': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-numbers': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-strings': 5.5.1(typescript@7.1.2)
+      '@solana/options': 5.5.1(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+    optional: true
+
+  '@solana/codecs@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-data-structures': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/fixed-points': 8.6.0(typescript@7.1.2)
+      '@solana/options': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+
+  '@solana/errors@5.5.1(typescript@7.1.2)':
     dependencies:
       chalk: 5.6.2
       commander: 14.0.2
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     optional: true
 
-  '@solana/errors@8.6.0(typescript@7.0.2)':
+  '@solana/errors@8.6.0(typescript@7.1.2)':
     dependencies:
       chalk: 5.6.2
       commander: 15.0.0
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@solana/fast-stable-stringify@5.5.1(typescript@7.0.2)':
+  '@solana/fast-stable-stringify@5.5.1(typescript@7.1.2)':
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     optional: true
 
-  '@solana/fast-stable-stringify@8.6.0(typescript@7.0.2)':
+  '@solana/fast-stable-stringify@8.6.0(typescript@7.1.2)':
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@solana/fixed-points@8.6.0(typescript@7.0.2)':
+  '@solana/fixed-points@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@solana/functional@5.5.1(typescript@7.0.2)':
+  '@solana/functional@5.5.1(typescript@7.1.2)':
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     optional: true
 
-  '@solana/functional@8.6.0(typescript@7.0.2)':
+  '@solana/functional@8.6.0(typescript@7.1.2)':
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@solana/instruction-plans@5.5.1(typescript@7.0.2)':
+  '@solana/instruction-plans@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/instructions': 5.5.1(typescript@7.0.2)
-      '@solana/keys': 5.5.1(typescript@7.0.2)
-      '@solana/promises': 5.5.1(typescript@7.0.2)
-      '@solana/transaction-messages': 5.5.1(typescript@7.0.2)
-      '@solana/transactions': 5.5.1(typescript@7.0.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/instructions': 5.5.1(typescript@7.1.2)
+      '@solana/keys': 5.5.1(typescript@7.1.2)
+      '@solana/promises': 5.5.1(typescript@7.1.2)
+      '@solana/transaction-messages': 5.5.1(typescript@7.1.2)
+      '@solana/transactions': 5.5.1(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
     optional: true
 
-  '@solana/instruction-plans@8.6.0(typescript@7.0.2)':
+  '@solana/instruction-plans@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/instructions': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/promises': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-messages': 8.6.0(typescript@7.0.2)
-      '@solana/transactions': 8.6.0(typescript@7.0.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/instructions': 8.6.0(typescript@7.1.2)
+      '@solana/keys': 8.6.0(typescript@7.1.2)
+      '@solana/promises': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.6.0(typescript@7.1.2)
+      '@solana/transactions': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/instructions@5.5.1(typescript@7.0.2)':
+  '@solana/instructions@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/codecs-core': 5.5.1(typescript@7.0.2)
-      '@solana/errors': 5.5.1(typescript@7.0.2)
+      '@solana/codecs-core': 5.5.1(typescript@7.1.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     optional: true
 
-  '@solana/instructions@8.6.0(typescript@7.0.2)':
+  '@solana/instructions@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@solana/keys@5.5.1(typescript@7.0.2)':
+  '@solana/keys@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/assertions': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-core': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-strings': 5.5.1(typescript@7.0.2)
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/nominal-types': 5.5.1(typescript@7.0.2)
+      '@solana/assertions': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-core': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-strings': 5.5.1(typescript@7.1.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/nominal-types': 5.5.1(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
     optional: true
 
-  '@solana/keys@8.6.0(typescript@7.0.2)':
+  '@solana/keys@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/assertions': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/nominal-types': 8.6.0(typescript@7.0.2)
-      '@solana/promises': 8.6.0(typescript@7.0.2)
+      '@solana/assertions': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.6.0(typescript@7.1.2)
+      '@solana/promises': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/kit@5.5.1(typescript@7.0.2)':
+  '@solana/kit@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/accounts': 5.5.1(typescript@7.0.2)
-      '@solana/addresses': 5.5.1(typescript@7.0.2)
-      '@solana/codecs': 5.5.1(typescript@7.0.2)
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/functional': 5.5.1(typescript@7.0.2)
-      '@solana/instruction-plans': 5.5.1(typescript@7.0.2)
-      '@solana/instructions': 5.5.1(typescript@7.0.2)
-      '@solana/keys': 5.5.1(typescript@7.0.2)
-      '@solana/offchain-messages': 5.5.1(typescript@7.0.2)
-      '@solana/plugin-core': 5.5.1(typescript@7.0.2)
-      '@solana/programs': 5.5.1(typescript@7.0.2)
-      '@solana/rpc': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-api': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-parsed-types': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-spec-types': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-subscriptions': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-types': 5.5.1(typescript@7.0.2)
-      '@solana/signers': 5.5.1(typescript@7.0.2)
-      '@solana/sysvars': 5.5.1(typescript@7.0.2)
-      '@solana/transaction-confirmation': 5.5.1(typescript@7.0.2)
-      '@solana/transaction-messages': 5.5.1(typescript@7.0.2)
-      '@solana/transactions': 5.5.1(typescript@7.0.2)
+      '@solana/accounts': 5.5.1(typescript@7.1.2)
+      '@solana/addresses': 5.5.1(typescript@7.1.2)
+      '@solana/codecs': 5.5.1(typescript@7.1.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/functional': 5.5.1(typescript@7.1.2)
+      '@solana/instruction-plans': 5.5.1(typescript@7.1.2)
+      '@solana/instructions': 5.5.1(typescript@7.1.2)
+      '@solana/keys': 5.5.1(typescript@7.1.2)
+      '@solana/offchain-messages': 5.5.1(typescript@7.1.2)
+      '@solana/plugin-core': 5.5.1(typescript@7.1.2)
+      '@solana/programs': 5.5.1(typescript@7.1.2)
+      '@solana/rpc': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-api': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-parsed-types': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-spec-types': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-subscriptions': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-types': 5.5.1(typescript@7.1.2)
+      '@solana/signers': 5.5.1(typescript@7.1.2)
+      '@solana/sysvars': 5.5.1(typescript@7.1.2)
+      '@solana/transaction-confirmation': 5.5.1(typescript@7.1.2)
+      '@solana/transaction-messages': 5.5.1(typescript@7.1.2)
+      '@solana/transactions': 5.5.1(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - bufferutil
       - fastestsmallesttextencoderdecoder
       - utf-8-validate
     optional: true
 
-  '@solana/kit@8.6.0(typescript@7.0.2)':
+  '@solana/kit@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/accounts': 8.6.0(typescript@7.0.2)
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/functional': 8.6.0(typescript@7.0.2)
-      '@solana/instruction-plans': 8.6.0(typescript@7.0.2)
-      '@solana/instructions': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/offchain-messages': 8.6.0(typescript@7.0.2)
-      '@solana/plugin-core': 8.6.0(typescript@7.0.2)
-      '@solana/plugin-interfaces': 8.6.0(typescript@7.0.2)
-      '@solana/program-client-core': 8.6.0(typescript@7.0.2)
-      '@solana/programs': 8.6.0(typescript@7.0.2)
-      '@solana/promises': 8.6.0(typescript@7.0.2)
-      '@solana/rpc': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-api': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-parsed-types': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec-types': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-subscriptions': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-      '@solana/signers': 8.6.0(typescript@7.0.2)
-      '@solana/subscribable': 8.6.0(typescript@7.0.2)
-      '@solana/sysvars': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-confirmation': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-introspection': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-messages': 8.6.0(typescript@7.0.2)
-      '@solana/transactions': 8.6.0(typescript@7.0.2)
+      '@solana/accounts': 8.6.0(typescript@7.1.2)
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/functional': 8.6.0(typescript@7.1.2)
+      '@solana/instruction-plans': 8.6.0(typescript@7.1.2)
+      '@solana/instructions': 8.6.0(typescript@7.1.2)
+      '@solana/keys': 8.6.0(typescript@7.1.2)
+      '@solana/offchain-messages': 8.6.0(typescript@7.1.2)
+      '@solana/plugin-core': 8.6.0(typescript@7.1.2)
+      '@solana/plugin-interfaces': 8.6.0(typescript@7.1.2)
+      '@solana/program-client-core': 8.6.0(typescript@7.1.2)
+      '@solana/programs': 8.6.0(typescript@7.1.2)
+      '@solana/promises': 8.6.0(typescript@7.1.2)
+      '@solana/rpc': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-api': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-parsed-types': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec-types': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-subscriptions': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+      '@solana/signers': 8.6.0(typescript@7.1.2)
+      '@solana/subscribable': 8.6.0(typescript@7.1.2)
+      '@solana/sysvars': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-confirmation': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-introspection': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.6.0(typescript@7.1.2)
+      '@solana/transactions': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - bufferutil
       - fastestsmallesttextencoderdecoder
       - utf-8-validate
 
-  '@solana/nominal-types@5.5.1(typescript@7.0.2)':
+  '@solana/nominal-types@5.5.1(typescript@7.1.2)':
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     optional: true
 
-  '@solana/nominal-types@8.6.0(typescript@7.0.2)':
+  '@solana/nominal-types@8.6.0(typescript@7.1.2)':
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@solana/offchain-messages@5.5.1(typescript@7.0.2)':
+  '@solana/offchain-messages@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-core': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-data-structures': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-numbers': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-strings': 5.5.1(typescript@7.0.2)
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/keys': 5.5.1(typescript@7.0.2)
-      '@solana/nominal-types': 5.5.1(typescript@7.0.2)
+      '@solana/addresses': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-core': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-data-structures': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-numbers': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-strings': 5.5.1(typescript@7.1.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/keys': 5.5.1(typescript@7.1.2)
+      '@solana/nominal-types': 5.5.1(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - fastestsmallesttextencoderdecoder
-    optional: true
-
-  '@solana/offchain-messages@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-data-structures': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-numbers': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/nominal-types': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - fastestsmallesttextencoderdecoder
-
-  '@solana/options@5.5.1(typescript@7.0.2)':
-    dependencies:
-      '@solana/codecs-core': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-data-structures': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-numbers': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-strings': 5.5.1(typescript@7.0.2)
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
     optional: true
 
-  '@solana/options@8.6.0(typescript@7.0.2)':
+  '@solana/offchain-messages@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-data-structures': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-numbers': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-data-structures': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/keys': 8.6.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/plugin-core@5.5.1(typescript@7.0.2)':
-    optionalDependencies:
-      typescript: 7.0.2
-    optional: true
-
-  '@solana/plugin-core@8.6.0(typescript@7.0.2)':
-    optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/plugin-interfaces@8.6.0(typescript@7.0.2)':
+  '@solana/options@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/accounts': 8.6.0(typescript@7.0.2)
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/instruction-plans': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-subscriptions-spec': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-      '@solana/signers': 8.6.0(typescript@7.0.2)
-      '@solana/transactions': 8.6.0(typescript@7.0.2)
+      '@solana/codecs-core': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-data-structures': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-numbers': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-strings': 5.5.1(typescript@7.1.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - fastestsmallesttextencoderdecoder
-
-  '@solana/program-client-core@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/accounts': 8.6.0(typescript@7.0.2)
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/instruction-plans': 8.6.0(typescript@7.0.2)
-      '@solana/instructions': 8.6.0(typescript@7.0.2)
-      '@solana/plugin-interfaces': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-api': 8.6.0(typescript@7.0.2)
-      '@solana/signers': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - fastestsmallesttextencoderdecoder
-
-  '@solana/programs@5.5.1(typescript@7.0.2)':
-    dependencies:
-      '@solana/addresses': 5.5.1(typescript@7.0.2)
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
     optional: true
 
-  '@solana/programs@8.6.0(typescript@7.0.2)':
+  '@solana/options@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-data-structures': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/promises@5.5.1(typescript@7.0.2)':
+  '@solana/plugin-core@5.5.1(typescript@7.1.2)':
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     optional: true
 
-  '@solana/promises@8.6.0(typescript@7.0.2)':
+  '@solana/plugin-core@8.6.0(typescript@7.1.2)':
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@solana/rpc-api@5.5.1(typescript@7.0.2)':
+  '@solana/plugin-interfaces@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-core': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-strings': 5.5.1(typescript@7.0.2)
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/keys': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-parsed-types': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-spec': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-transformers': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-types': 5.5.1(typescript@7.0.2)
-      '@solana/transaction-messages': 5.5.1(typescript@7.0.2)
-      '@solana/transactions': 5.5.1(typescript@7.0.2)
+      '@solana/accounts': 8.6.0(typescript@7.1.2)
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/instruction-plans': 8.6.0(typescript@7.1.2)
+      '@solana/keys': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-subscriptions-spec': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+      '@solana/signers': 8.6.0(typescript@7.1.2)
+      '@solana/transactions': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - fastestsmallesttextencoderdecoder
-    optional: true
-
-  '@solana/rpc-api@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-parsed-types': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-transformers': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-messages': 8.6.0(typescript@7.0.2)
-      '@solana/transactions': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/rpc-parsed-types@5.5.1(typescript@7.0.2)':
-    optionalDependencies:
-      typescript: 7.0.2
-    optional: true
-
-  '@solana/rpc-parsed-types@8.6.0(typescript@7.0.2)':
-    optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/rpc-spec-types@5.5.1(typescript@7.0.2)':
-    optionalDependencies:
-      typescript: 7.0.2
-    optional: true
-
-  '@solana/rpc-spec-types@8.6.0(typescript@7.0.2)':
+  '@solana/program-client-core@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
+      '@solana/accounts': 8.6.0(typescript@7.1.2)
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/instruction-plans': 8.6.0(typescript@7.1.2)
+      '@solana/instructions': 8.6.0(typescript@7.1.2)
+      '@solana/plugin-interfaces': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-api': 8.6.0(typescript@7.1.2)
+      '@solana/signers': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
 
-  '@solana/rpc-spec@5.5.1(typescript@7.0.2)':
+  '@solana/programs@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-spec-types': 5.5.1(typescript@7.0.2)
+      '@solana/addresses': 5.5.1(typescript@7.1.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
-    optional: true
-
-  '@solana/rpc-spec@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec-types': 8.6.0(typescript@7.0.2)
-      '@solana/subscribable': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/rpc-subscriptions-api@5.5.1(typescript@7.0.2)':
-    dependencies:
-      '@solana/addresses': 5.5.1(typescript@7.0.2)
-      '@solana/keys': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-subscriptions-spec': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-transformers': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-types': 5.5.1(typescript@7.0.2)
-      '@solana/transaction-messages': 5.5.1(typescript@7.0.2)
-      '@solana/transactions': 5.5.1(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
     optional: true
 
-  '@solana/rpc-subscriptions-api@8.6.0(typescript@7.0.2)':
+  '@solana/programs@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-subscriptions-spec': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-transformers': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-messages': 8.6.0(typescript@7.0.2)
-      '@solana/transactions': 8.6.0(typescript@7.0.2)
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/rpc-subscriptions-channel-websocket@5.5.1(typescript@7.0.2)':
+  '@solana/promises@5.5.1(typescript@7.1.2)':
+    optionalDependencies:
+      typescript: 7.1.2
+    optional: true
+
+  '@solana/promises@8.6.0(typescript@7.1.2)':
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/rpc-api@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/functional': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-subscriptions-spec': 5.5.1(typescript@7.0.2)
-      '@solana/subscribable': 5.5.1(typescript@7.0.2)
+      '@solana/addresses': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-core': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-strings': 5.5.1(typescript@7.1.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/keys': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-parsed-types': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-spec': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-transformers': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-types': 5.5.1(typescript@7.1.2)
+      '@solana/transaction-messages': 5.5.1(typescript@7.1.2)
+      '@solana/transactions': 5.5.1(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+    optional: true
+
+  '@solana/rpc-api@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/keys': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-parsed-types': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-transformers': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.6.0(typescript@7.1.2)
+      '@solana/transactions': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+
+  '@solana/rpc-parsed-types@5.5.1(typescript@7.1.2)':
+    optionalDependencies:
+      typescript: 7.1.2
+    optional: true
+
+  '@solana/rpc-parsed-types@8.6.0(typescript@7.1.2)':
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/rpc-spec-types@5.5.1(typescript@7.1.2)':
+    optionalDependencies:
+      typescript: 7.1.2
+    optional: true
+
+  '@solana/rpc-spec-types@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/rpc-spec@5.5.1(typescript@7.1.2)':
+    dependencies:
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-spec-types': 5.5.1(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    optional: true
+
+  '@solana/rpc-spec@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec-types': 8.6.0(typescript@7.1.2)
+      '@solana/subscribable': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/rpc-subscriptions-api@5.5.1(typescript@7.1.2)':
+    dependencies:
+      '@solana/addresses': 5.5.1(typescript@7.1.2)
+      '@solana/keys': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-subscriptions-spec': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-transformers': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-types': 5.5.1(typescript@7.1.2)
+      '@solana/transaction-messages': 5.5.1(typescript@7.1.2)
+      '@solana/transactions': 5.5.1(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+    optional: true
+
+  '@solana/rpc-subscriptions-api@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/keys': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-subscriptions-spec': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-transformers': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.6.0(typescript@7.1.2)
+      '@solana/transactions': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+
+  '@solana/rpc-subscriptions-channel-websocket@5.5.1(typescript@7.1.2)':
+    dependencies:
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/functional': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-subscriptions-spec': 5.5.1(typescript@7.1.2)
+      '@solana/subscribable': 5.5.1(typescript@7.1.2)
       ws: 8.23.3
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
     optional: true
 
-  '@solana/rpc-subscriptions-channel-websocket@8.6.0(typescript@7.0.2)':
+  '@solana/rpc-subscriptions-channel-websocket@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/functional': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-subscriptions-spec': 8.6.0(typescript@7.0.2)
-      '@solana/subscribable': 8.6.0(typescript@7.0.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/functional': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-subscriptions-spec': 8.6.0(typescript@7.1.2)
+      '@solana/subscribable': 8.6.0(typescript@7.1.2)
       ws: 8.23.3
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@solana/rpc-subscriptions-spec@5.5.1(typescript@7.0.2)':
+  '@solana/rpc-subscriptions-spec@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/promises': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-spec-types': 5.5.1(typescript@7.0.2)
-      '@solana/subscribable': 5.5.1(typescript@7.0.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/promises': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-spec-types': 5.5.1(typescript@7.1.2)
+      '@solana/subscribable': 5.5.1(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     optional: true
 
-  '@solana/rpc-subscriptions-spec@8.6.0(typescript@7.0.2)':
+  '@solana/rpc-subscriptions-spec@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/promises': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec-types': 8.6.0(typescript@7.0.2)
-      '@solana/subscribable': 8.6.0(typescript@7.0.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/promises': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec-types': 8.6.0(typescript@7.1.2)
+      '@solana/subscribable': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@solana/rpc-subscriptions@5.5.1(typescript@7.0.2)':
+  '@solana/rpc-subscriptions@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/fast-stable-stringify': 5.5.1(typescript@7.0.2)
-      '@solana/functional': 5.5.1(typescript@7.0.2)
-      '@solana/promises': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-spec-types': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-subscriptions-api': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-subscriptions-channel-websocket': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-subscriptions-spec': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-transformers': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-types': 5.5.1(typescript@7.0.2)
-      '@solana/subscribable': 5.5.1(typescript@7.0.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/fast-stable-stringify': 5.5.1(typescript@7.1.2)
+      '@solana/functional': 5.5.1(typescript@7.1.2)
+      '@solana/promises': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-spec-types': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-subscriptions-api': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-subscriptions-channel-websocket': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-subscriptions-spec': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-transformers': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-types': 5.5.1(typescript@7.1.2)
+      '@solana/subscribable': 5.5.1(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - bufferutil
       - fastestsmallesttextencoderdecoder
       - utf-8-validate
     optional: true
 
-  '@solana/rpc-subscriptions@8.6.0(typescript@7.0.2)':
+  '@solana/rpc-subscriptions@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/fast-stable-stringify': 8.6.0(typescript@7.0.2)
-      '@solana/functional': 8.6.0(typescript@7.0.2)
-      '@solana/promises': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec-types': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-subscriptions-api': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-subscriptions-channel-websocket': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-subscriptions-spec': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-transformers': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-      '@solana/subscribable': 8.6.0(typescript@7.0.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/fast-stable-stringify': 8.6.0(typescript@7.1.2)
+      '@solana/functional': 8.6.0(typescript@7.1.2)
+      '@solana/promises': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec-types': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-subscriptions-api': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-subscriptions-channel-websocket': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-subscriptions-spec': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-transformers': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+      '@solana/subscribable': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - bufferutil
       - fastestsmallesttextencoderdecoder
       - utf-8-validate
 
-  '@solana/rpc-transformers@5.5.1(typescript@7.0.2)':
+  '@solana/rpc-transformers@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/functional': 5.5.1(typescript@7.0.2)
-      '@solana/nominal-types': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-spec-types': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-types': 5.5.1(typescript@7.0.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/functional': 5.5.1(typescript@7.1.2)
+      '@solana/nominal-types': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-spec-types': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-types': 5.5.1(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
     optional: true
 
-  '@solana/rpc-transformers@8.6.0(typescript@7.0.2)':
+  '@solana/rpc-transformers@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/functional': 8.6.0(typescript@7.0.2)
-      '@solana/nominal-types': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec-types': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/functional': 8.6.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec-types': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/rpc-transport-http@5.5.1(typescript@7.0.2)':
+  '@solana/rpc-transport-http@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-spec': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-spec-types': 5.5.1(typescript@7.0.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-spec': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-spec-types': 5.5.1(typescript@7.1.2)
       undici-types: 7.28.0
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     optional: true
 
-  '@solana/rpc-transport-http@8.6.0(typescript@7.0.2)':
+  '@solana/rpc-transport-http@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec-types': 8.6.0(typescript@7.0.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec-types': 8.6.0(typescript@7.1.2)
       undici-types: 8.12.4
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@solana/rpc-types@5.5.1(typescript@7.0.2)':
+  '@solana/rpc-types@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-core': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-numbers': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-strings': 5.5.1(typescript@7.0.2)
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/nominal-types': 5.5.1(typescript@7.0.2)
+      '@solana/addresses': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-core': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-numbers': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-strings': 5.5.1(typescript@7.1.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/nominal-types': 5.5.1(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
     optional: true
 
-  '@solana/rpc-types@8.6.0(typescript@7.0.2)':
+  '@solana/rpc-types@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-numbers': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/fixed-points': 8.6.0(typescript@7.0.2)
-      '@solana/nominal-types': 8.6.0(typescript@7.0.2)
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/fixed-points': 8.6.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/rpc@5.5.1(typescript@7.0.2)':
+  '@solana/rpc@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/fast-stable-stringify': 5.5.1(typescript@7.0.2)
-      '@solana/functional': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-api': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-spec': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-spec-types': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-transformers': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-transport-http': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-types': 5.5.1(typescript@7.0.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/fast-stable-stringify': 5.5.1(typescript@7.1.2)
+      '@solana/functional': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-api': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-spec': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-spec-types': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-transformers': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-transport-http': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-types': 5.5.1(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - fastestsmallesttextencoderdecoder
-    optional: true
-
-  '@solana/rpc@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/fast-stable-stringify': 8.6.0(typescript@7.0.2)
-      '@solana/functional': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-api': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec-types': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-transformers': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-transport-http': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - fastestsmallesttextencoderdecoder
-
-  '@solana/signers@5.5.1(typescript@7.0.2)':
-    dependencies:
-      '@solana/addresses': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-core': 5.5.1(typescript@7.0.2)
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/instructions': 5.5.1(typescript@7.0.2)
-      '@solana/keys': 5.5.1(typescript@7.0.2)
-      '@solana/nominal-types': 5.5.1(typescript@7.0.2)
-      '@solana/offchain-messages': 5.5.1(typescript@7.0.2)
-      '@solana/transaction-messages': 5.5.1(typescript@7.0.2)
-      '@solana/transactions': 5.5.1(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
     optional: true
 
-  '@solana/signers@8.6.0(typescript@7.0.2)':
+  '@solana/rpc@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/instruction-plans': 8.6.0(typescript@7.0.2)
-      '@solana/instructions': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/nominal-types': 8.6.0(typescript@7.0.2)
-      '@solana/offchain-messages': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-messages': 8.6.0(typescript@7.0.2)
-      '@solana/transactions': 8.6.0(typescript@7.0.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/fast-stable-stringify': 8.6.0(typescript@7.1.2)
+      '@solana/functional': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-api': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec-types': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-transformers': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-transport-http': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/subscribable@5.5.1(typescript@7.0.2)':
+  '@solana/signers@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 5.5.1(typescript@7.0.2)
+      '@solana/addresses': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-core': 5.5.1(typescript@7.1.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/instructions': 5.5.1(typescript@7.1.2)
+      '@solana/keys': 5.5.1(typescript@7.1.2)
+      '@solana/nominal-types': 5.5.1(typescript@7.1.2)
+      '@solana/offchain-messages': 5.5.1(typescript@7.1.2)
+      '@solana/transaction-messages': 5.5.1(typescript@7.1.2)
+      '@solana/transactions': 5.5.1(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
-    optional: true
-
-  '@solana/subscribable@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/promises': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/sysvars@5.5.1(typescript@7.0.2)':
-    dependencies:
-      '@solana/accounts': 5.5.1(typescript@7.0.2)
-      '@solana/codecs': 5.5.1(typescript@7.0.2)
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-types': 5.5.1(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
     optional: true
 
-  '@solana/sysvars@8.6.0(typescript@7.0.2)':
+  '@solana/signers@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/accounts': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-data-structures': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-numbers': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/instruction-plans': 8.6.0(typescript@7.1.2)
+      '@solana/instructions': 8.6.0(typescript@7.1.2)
+      '@solana/keys': 8.6.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.6.0(typescript@7.1.2)
+      '@solana/offchain-messages': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.6.0(typescript@7.1.2)
+      '@solana/transactions': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/transaction-confirmation@5.5.1(typescript@7.0.2)':
+  '@solana/subscribable@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-strings': 5.5.1(typescript@7.0.2)
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/keys': 5.5.1(typescript@7.0.2)
-      '@solana/promises': 5.5.1(typescript@7.0.2)
-      '@solana/rpc': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-subscriptions': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-types': 5.5.1(typescript@7.0.2)
-      '@solana/transaction-messages': 5.5.1(typescript@7.0.2)
-      '@solana/transactions': 5.5.1(typescript@7.0.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
+    optional: true
+
+  '@solana/subscribable@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/promises': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/sysvars@5.5.1(typescript@7.1.2)':
+    dependencies:
+      '@solana/accounts': 5.5.1(typescript@7.1.2)
+      '@solana/codecs': 5.5.1(typescript@7.1.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-types': 5.5.1(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+    optional: true
+
+  '@solana/sysvars@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/accounts': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-data-structures': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+
+  '@solana/transaction-confirmation@5.5.1(typescript@7.1.2)':
+    dependencies:
+      '@solana/addresses': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-strings': 5.5.1(typescript@7.1.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/keys': 5.5.1(typescript@7.1.2)
+      '@solana/promises': 5.5.1(typescript@7.1.2)
+      '@solana/rpc': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-subscriptions': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-types': 5.5.1(typescript@7.1.2)
+      '@solana/transaction-messages': 5.5.1(typescript@7.1.2)
+      '@solana/transactions': 5.5.1(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
     transitivePeerDependencies:
       - bufferutil
       - fastestsmallesttextencoderdecoder
       - utf-8-validate
     optional: true
 
-  '@solana/transaction-confirmation@8.6.0(typescript@7.0.2)':
+  '@solana/transaction-confirmation@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/promises': 8.6.0(typescript@7.0.2)
-      '@solana/rpc': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-subscriptions': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-messages': 8.6.0(typescript@7.0.2)
-      '@solana/transactions': 8.6.0(typescript@7.0.2)
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/keys': 8.6.0(typescript@7.1.2)
+      '@solana/promises': 8.6.0(typescript@7.1.2)
+      '@solana/rpc': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-subscriptions': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.6.0(typescript@7.1.2)
+      '@solana/transactions': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - bufferutil
       - fastestsmallesttextencoderdecoder
       - utf-8-validate
 
-  '@solana/transaction-introspection@8.6.0(typescript@7.0.2)':
+  '@solana/transaction-introspection@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/instructions': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-messages': 8.6.0(typescript@7.0.2)
-      '@solana/transactions': 8.6.0(typescript@7.0.2)
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/instructions': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.6.0(typescript@7.1.2)
+      '@solana/transactions': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/transaction-messages@5.5.1(typescript@7.0.2)':
+  '@solana/transaction-messages@5.5.1(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-core': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-data-structures': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-numbers': 5.5.1(typescript@7.0.2)
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/functional': 5.5.1(typescript@7.0.2)
-      '@solana/instructions': 5.5.1(typescript@7.0.2)
-      '@solana/nominal-types': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-types': 5.5.1(typescript@7.0.2)
+      '@solana/addresses': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-core': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-data-structures': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-numbers': 5.5.1(typescript@7.1.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/functional': 5.5.1(typescript@7.1.2)
+      '@solana/instructions': 5.5.1(typescript@7.1.2)
+      '@solana/nominal-types': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-types': 5.5.1(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - fastestsmallesttextencoderdecoder
-    optional: true
-
-  '@solana/transaction-messages@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-data-structures': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-numbers': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/functional': 8.6.0(typescript@7.0.2)
-      '@solana/instructions': 8.6.0(typescript@7.0.2)
-      '@solana/nominal-types': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - fastestsmallesttextencoderdecoder
-
-  '@solana/transactions@5.5.1(typescript@7.0.2)':
-    dependencies:
-      '@solana/addresses': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-core': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-data-structures': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-numbers': 5.5.1(typescript@7.0.2)
-      '@solana/codecs-strings': 5.5.1(typescript@7.0.2)
-      '@solana/errors': 5.5.1(typescript@7.0.2)
-      '@solana/functional': 5.5.1(typescript@7.0.2)
-      '@solana/instructions': 5.5.1(typescript@7.0.2)
-      '@solana/keys': 5.5.1(typescript@7.0.2)
-      '@solana/nominal-types': 5.5.1(typescript@7.0.2)
-      '@solana/rpc-types': 5.5.1(typescript@7.0.2)
-      '@solana/transaction-messages': 5.5.1(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
     optional: true
 
-  '@solana/transactions@8.6.0(typescript@7.0.2)':
+  '@solana/transaction-messages@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-data-structures': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-numbers': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/functional': 8.6.0(typescript@7.0.2)
-      '@solana/instructions': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/nominal-types': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-messages': 8.6.0(typescript@7.0.2)
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-data-structures': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/functional': 8.6.0(typescript@7.1.2)
+      '@solana/instructions': 8.6.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/web3.js@3.2.1(typescript@7.0.2)':
+  '@solana/transactions@5.5.1(typescript@7.1.2)':
+    dependencies:
+      '@solana/addresses': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-core': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-data-structures': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-numbers': 5.5.1(typescript@7.1.2)
+      '@solana/codecs-strings': 5.5.1(typescript@7.1.2)
+      '@solana/errors': 5.5.1(typescript@7.1.2)
+      '@solana/functional': 5.5.1(typescript@7.1.2)
+      '@solana/instructions': 5.5.1(typescript@7.1.2)
+      '@solana/keys': 5.5.1(typescript@7.1.2)
+      '@solana/nominal-types': 5.5.1(typescript@7.1.2)
+      '@solana/rpc-types': 5.5.1(typescript@7.1.2)
+      '@solana/transaction-messages': 5.5.1(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+    optional: true
+
+  '@solana/transactions@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-data-structures': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/functional': 8.6.0(typescript@7.1.2)
+      '@solana/instructions': 8.6.0(typescript@7.1.2)
+      '@solana/keys': 8.6.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+
+  '@solana/web3.js@3.2.1(typescript@7.1.2)':
     dependencies:
       '@noble/curves': 1.9.7
       '@noble/hashes': 1.8.0
-      '@solana-program/address-lookup-table': 0.16.0(@solana/kit@8.6.0(typescript@7.0.2))
-      '@solana-program/compute-budget': 0.20.0(@solana/kit@8.6.0(typescript@7.0.2))
-      '@solana-program/loader-v3': 0.8.0(@solana/kit@8.6.0(typescript@7.0.2))
-      '@solana-program/stake': 0.9.0(@solana/kit@8.6.0(typescript@7.0.2))
-      '@solana-program/system': 0.16.0(@solana/kit@8.6.0(typescript@7.0.2))
-      '@solana/assertions': 8.6.0(typescript@7.0.2)
-      '@solana/fast-stable-stringify': 8.6.0(typescript@7.0.2)
-      '@solana/kit': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec-types': 8.6.0(typescript@7.0.2)
-      '@solana/signers': 8.6.0(typescript@7.0.2)
+      '@solana-program/address-lookup-table': 0.16.0(@solana/kit@8.6.0(typescript@7.1.2))
+      '@solana-program/compute-budget': 0.20.0(@solana/kit@8.6.0(typescript@7.1.2))
+      '@solana-program/loader-v3': 0.8.0(@solana/kit@8.6.0(typescript@7.1.2))
+      '@solana-program/stake': 0.9.0(@solana/kit@8.6.0(typescript@7.1.2))
+      '@solana-program/system': 0.16.0(@solana/kit@8.6.0(typescript@7.1.2))
+      '@solana/assertions': 8.6.0(typescript@7.1.2)
+      '@solana/fast-stable-stringify': 8.6.0(typescript@7.1.2)
+      '@solana/kit': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec-types': 8.6.0(typescript@7.1.2)
+      '@solana/signers': 8.6.0(typescript@7.1.2)
     transitivePeerDependencies:
       - bufferutil
       - fastestsmallesttextencoderdecoder
       - typescript
       - utf-8-validate
 
-  '@starknet-io/get-starknet-wallet-standard@5.0.0(typescript@7.0.2)(zod@4.6.7)':
+  '@starknet-io/get-starknet-wallet-standard@5.0.0(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
       '@starknet-io/types-js': 0.7.10
       '@wallet-standard/base': 1.1.1
       '@wallet-standard/features': 1.1.1
-      ox: 0.4.4(typescript@7.0.2)(zod@4.6.7)
+      ox: 0.4.4(typescript@7.1.2)(zod@4.6.7)
     transitivePeerDependencies:
       - typescript
       - zod
 
-  '@starknet-io/get-starknet-wallet-standard@6.1.4(typescript@7.0.2)':
+  '@starknet-io/get-starknet-wallet-standard@6.1.4(typescript@7.1.2)':
     dependencies:
       '@starknet-io/types-js': 0.10.5
       '@wallet-standard/base': 1.1.1
       '@wallet-standard/features': 1.1.1
-      ox: 1.8.13(typescript@7.0.2)
+      ox: 1.8.13(typescript@7.1.2)
     transitivePeerDependencies:
       - typescript
 
@@ -13810,40 +13816,40 @@ snapshots:
     dependencies:
       '@types/yargs-parser': 21.0.3
 
-  '@typescript-eslint/eslint-plugin@8.67.0(@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2)':
+  '@typescript-eslint/eslint-plugin@8.67.0(@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2)':
     dependencies:
       '@eslint-community/regexpp': 4.12.2
-      '@typescript-eslint/parser': 8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2)
+      '@typescript-eslint/parser': 8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2)
       '@typescript-eslint/scope-manager': 8.67.0
-      '@typescript-eslint/type-utils': 8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2)
-      '@typescript-eslint/utils': 8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2)
+      '@typescript-eslint/type-utils': 8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2)
+      '@typescript-eslint/utils': 8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2)
       '@typescript-eslint/visitor-keys': 8.67.0
       eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       ignore: 7.0.5
       natural-compare: 1.4.0
-      ts-api-utils: 2.5.0(typescript@7.0.2)
-      typescript: 7.0.2
+      ts-api-utils: 2.5.0(typescript@7.1.2)
+      typescript: 7.1.2
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2)':
+  '@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2)':
     dependencies:
       '@typescript-eslint/scope-manager': 8.67.0
       '@typescript-eslint/types': 8.67.0
-      '@typescript-eslint/typescript-estree': 8.67.0(supports-color@8.1.1)(typescript@7.0.2)
+      '@typescript-eslint/typescript-estree': 8.67.0(supports-color@8.1.1)(typescript@7.1.2)
       '@typescript-eslint/visitor-keys': 8.67.0
       debug: 4.4.3(supports-color@8.1.1)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/project-service@8.67.0(supports-color@8.1.1)(typescript@7.0.2)':
+  '@typescript-eslint/project-service@8.67.0(supports-color@8.1.1)(typescript@7.1.2)':
     dependencies:
-      '@typescript-eslint/tsconfig-utils': 8.67.0(typescript@7.0.2)
+      '@typescript-eslint/tsconfig-utils': 8.67.0(typescript@7.1.2)
       '@typescript-eslint/types': 8.67.0
       debug: 4.4.3(supports-color@8.1.1)
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - supports-color
 
@@ -13852,47 +13858,47 @@ snapshots:
       '@typescript-eslint/types': 8.67.0
       '@typescript-eslint/visitor-keys': 8.67.0
 
-  '@typescript-eslint/tsconfig-utils@8.67.0(typescript@7.0.2)':
+  '@typescript-eslint/tsconfig-utils@8.67.0(typescript@7.1.2)':
     dependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@typescript-eslint/type-utils@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2)':
+  '@typescript-eslint/type-utils@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2)':
     dependencies:
       '@typescript-eslint/types': 8.67.0
-      '@typescript-eslint/typescript-estree': 8.67.0(supports-color@8.1.1)(typescript@7.0.2)
-      '@typescript-eslint/utils': 8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2)
+      '@typescript-eslint/typescript-estree': 8.67.0(supports-color@8.1.1)(typescript@7.1.2)
+      '@typescript-eslint/utils': 8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2)
       debug: 4.4.3(supports-color@8.1.1)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
-      ts-api-utils: 2.5.0(typescript@7.0.2)
-      typescript: 7.0.2
+      ts-api-utils: 2.5.0(typescript@7.1.2)
+      typescript: 7.1.2
     transitivePeerDependencies:
       - supports-color
 
   '@typescript-eslint/types@8.67.0': {}
 
-  '@typescript-eslint/typescript-estree@8.67.0(supports-color@8.1.1)(typescript@7.0.2)':
+  '@typescript-eslint/typescript-estree@8.67.0(supports-color@8.1.1)(typescript@7.1.2)':
     dependencies:
-      '@typescript-eslint/project-service': 8.67.0(supports-color@8.1.1)(typescript@7.0.2)
-      '@typescript-eslint/tsconfig-utils': 8.67.0(typescript@7.0.2)
+      '@typescript-eslint/project-service': 8.67.0(supports-color@8.1.1)(typescript@7.1.2)
+      '@typescript-eslint/tsconfig-utils': 8.67.0(typescript@7.1.2)
       '@typescript-eslint/types': 8.67.0
       '@typescript-eslint/visitor-keys': 8.67.0
       debug: 4.4.3(supports-color@8.1.1)
       minimatch: 10.2.6
       semver: 7.8.6
       tinyglobby: 0.2.17
-      ts-api-utils: 2.5.0(typescript@7.0.2)
-      typescript: 7.0.2
+      ts-api-utils: 2.5.0(typescript@7.1.2)
+      typescript: 7.1.2
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/utils@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2)':
+  '@typescript-eslint/utils@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2)':
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
       '@typescript-eslint/scope-manager': 8.67.0
       '@typescript-eslint/types': 8.67.0
-      '@typescript-eslint/typescript-estree': 8.67.0(supports-color@8.1.1)(typescript@7.0.2)
+      '@typescript-eslint/typescript-estree': 8.67.0(supports-color@8.1.1)(typescript@7.1.2)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - supports-color
 
@@ -13901,64 +13907,67 @@ snapshots:
       '@typescript-eslint/types': 8.67.0
       eslint-visitor-keys: 5.0.1
 
-  '@typescript/typescript-aix-ppc64@7.0.2':
+  '@typescript/typescript-aix-ppc64@7.1.2':
     optional: true
 
-  '@typescript/typescript-darwin-arm64@7.0.2':
+  '@typescript/typescript-android-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-darwin-x64@7.0.2':
+  '@typescript/typescript-darwin-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-freebsd-arm64@7.0.2':
+  '@typescript/typescript-darwin-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-freebsd-x64@7.0.2':
+  '@typescript/typescript-freebsd-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-arm64@7.0.2':
+  '@typescript/typescript-freebsd-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-arm@7.0.2':
+  '@typescript/typescript-linux-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-loong64@7.0.2':
+  '@typescript/typescript-linux-arm@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-mips64el@7.0.2':
+  '@typescript/typescript-linux-loong64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-ppc64@7.0.2':
+  '@typescript/typescript-linux-mips64el@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-riscv64@7.0.2':
+  '@typescript/typescript-linux-ppc64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-s390x@7.0.2':
+  '@typescript/typescript-linux-riscv64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-x64@7.0.2':
+  '@typescript/typescript-linux-s390x@7.1.2':
     optional: true
 
-  '@typescript/typescript-netbsd-arm64@7.0.2':
+  '@typescript/typescript-linux-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-netbsd-x64@7.0.2':
+  '@typescript/typescript-netbsd-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-openbsd-arm64@7.0.2':
+  '@typescript/typescript-netbsd-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-openbsd-x64@7.0.2':
+  '@typescript/typescript-openbsd-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-sunos-x64@7.0.2':
+  '@typescript/typescript-openbsd-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-win32-arm64@7.0.2':
+  '@typescript/typescript-sunos-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-win32-x64@7.0.2':
+  '@typescript/typescript-win32-arm64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
   '@typescript/typescript6@6.0.2':
@@ -14072,7 +14081,7 @@ snapshots:
     dependencies:
       '@wallet-standard/base': 1.1.1
 
-  '@walletconnect/core@2.23.7(typescript@7.0.2)(zod@4.6.7)':
+  '@walletconnect/core@2.23.7(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
       '@walletconnect/heartbeat': 1.2.2
       '@walletconnect/jsonrpc-provider': 1.0.14
@@ -14086,7 +14095,7 @@ snapshots:
       '@walletconnect/safe-json': 1.0.2
       '@walletconnect/time': 1.0.2
       '@walletconnect/types': 2.23.7
-      '@walletconnect/utils': 2.23.7(typescript@7.0.2)(zod@4.6.7)
+      '@walletconnect/utils': 2.23.7(typescript@7.1.2)(zod@4.6.7)
       '@walletconnect/window-getters': 1.0.1
       es-toolkit: 1.44.0
       events: 3.3.0
@@ -14116,7 +14125,7 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@walletconnect/core@2.26.1(typescript@7.0.2)(zod@4.6.7)':
+  '@walletconnect/core@2.26.1(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
       '@walletconnect/heartbeat': 1.2.2
       '@walletconnect/jsonrpc-provider': 1.0.14
@@ -14130,7 +14139,7 @@ snapshots:
       '@walletconnect/safe-json': 1.0.2
       '@walletconnect/time': 1.0.2
       '@walletconnect/types': 2.26.1
-      '@walletconnect/utils': 2.26.1(typescript@7.0.2)(zod@4.6.7)
+      '@walletconnect/utils': 2.26.1(typescript@7.1.2)(zod@4.6.7)
       '@walletconnect/window-getters': 1.0.1
       es-toolkit: 1.45.1
       events: 3.3.0
@@ -14266,10 +14275,10 @@ snapshots:
       - '@types/react'
       - react
 
-  '@walletconnect/pay@1.1.2(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(typescript@7.0.2)(zod@4.6.7)':
+  '@walletconnect/pay@1.1.2(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
       '@walletconnect/logger': 3.0.2
-      '@walletconnect/utils': 2.26.1(typescript@7.0.2)(zod@4.6.7)
+      '@walletconnect/utils': 2.26.1(typescript@7.1.2)(zod@4.6.7)
       brotli: 1.3.3
     optionalDependencies:
       react-native: 0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1)
@@ -14312,16 +14321,16 @@ snapshots:
     dependencies:
       tslib: 1.14.1
 
-  '@walletconnect/sign-client@2.23.7(typescript@7.0.2)(zod@4.6.7)':
+  '@walletconnect/sign-client@2.23.7(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
-      '@walletconnect/core': 2.23.7(typescript@7.0.2)(zod@4.6.7)
+      '@walletconnect/core': 2.23.7(typescript@7.1.2)(zod@4.6.7)
       '@walletconnect/events': 1.0.1
       '@walletconnect/heartbeat': 1.2.2
       '@walletconnect/jsonrpc-utils': 1.0.8
       '@walletconnect/logger': 3.0.2
       '@walletconnect/time': 1.0.2
       '@walletconnect/types': 2.23.7
-      '@walletconnect/utils': 2.23.7(typescript@7.0.2)(zod@4.6.7)
+      '@walletconnect/utils': 2.23.7(typescript@7.1.2)(zod@4.6.7)
       events: 3.3.0
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -14348,14 +14357,14 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@walletconnect/sign-client@2.26.1(typescript@7.0.2)(zod@4.6.7)':
+  '@walletconnect/sign-client@2.26.1(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
-      '@walletconnect/core': 2.26.1(typescript@7.0.2)(zod@4.6.7)
+      '@walletconnect/core': 2.26.1(typescript@7.1.2)(zod@4.6.7)
       '@walletconnect/jsonrpc-utils': 1.0.8
       '@walletconnect/logger': 3.0.2
       '@walletconnect/time': 1.0.2
       '@walletconnect/types': 2.26.1
-      '@walletconnect/utils': 2.26.1(typescript@7.0.2)(zod@4.6.7)
+      '@walletconnect/utils': 2.26.1(typescript@7.1.2)(zod@4.6.7)
       events: 3.3.0
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -14444,7 +14453,7 @@ snapshots:
       - ioredis
       - uploadthing
 
-  '@walletconnect/universal-provider@2.23.7(typescript@7.0.2)(zod@4.6.7)':
+  '@walletconnect/universal-provider@2.23.7(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
       '@walletconnect/events': 1.0.1
       '@walletconnect/jsonrpc-http-connection': 1.0.8
@@ -14453,9 +14462,9 @@ snapshots:
       '@walletconnect/jsonrpc-utils': 1.0.8
       '@walletconnect/keyvaluestorage': 1.1.1
       '@walletconnect/logger': 3.0.2
-      '@walletconnect/sign-client': 2.23.7(typescript@7.0.2)(zod@4.6.7)
+      '@walletconnect/sign-client': 2.23.7(typescript@7.1.2)(zod@4.6.7)
       '@walletconnect/types': 2.23.7
-      '@walletconnect/utils': 2.23.7(typescript@7.0.2)(zod@4.6.7)
+      '@walletconnect/utils': 2.23.7(typescript@7.1.2)(zod@4.6.7)
       es-toolkit: 1.44.0
       events: 3.3.0
     transitivePeerDependencies:
@@ -14484,7 +14493,7 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@walletconnect/utils@2.23.7(typescript@7.0.2)(zod@4.6.7)':
+  '@walletconnect/utils@2.23.7(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
       '@msgpack/msgpack': 3.1.3
       '@noble/ciphers': 1.3.0
@@ -14503,7 +14512,7 @@ snapshots:
       '@walletconnect/window-metadata': 1.0.1
       blakejs: 1.2.1
       detect-browser: 5.3.0
-      ox: 0.9.3(typescript@7.0.2)(zod@4.6.7)
+      ox: 0.9.3(typescript@7.1.2)(zod@4.6.7)
       uint8arrays: 3.1.1
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -14528,7 +14537,7 @@ snapshots:
       - uploadthing
       - zod
 
-  '@walletconnect/utils@2.26.1(typescript@7.0.2)(zod@4.6.7)':
+  '@walletconnect/utils@2.26.1(typescript@7.1.2)(zod@4.6.7)':
     dependencies:
       '@msgpack/msgpack': 3.1.3
       '@noble/ciphers': 1.3.0
@@ -14546,7 +14555,7 @@ snapshots:
       '@walletconnect/window-metadata': 1.0.1
       blakejs: 1.2.1
       detect-browser: 5.3.0
-      ox: 0.9.3(typescript@7.0.2)(zod@4.6.7)
+      ox: 0.9.3(typescript@7.1.2)(zod@4.6.7)
       uint8arrays: 3.1.1
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -14672,10 +14681,10 @@ snapshots:
       zod: 3.25.76
     optional: true
 
-  '@x402/evm@2.27.0(typescript@7.0.2)':
+  '@x402/evm@2.27.0(typescript@7.1.2)':
     dependencies:
       '@x402/core': 2.27.0
-      viem: 2.58.14(typescript@7.0.2)(zod@3.25.76)
+      viem: 2.58.14(typescript@7.1.2)(zod@3.25.76)
       zod: 3.25.76
     transitivePeerDependencies:
       - bufferutil
@@ -14685,16 +14694,16 @@ snapshots:
       - utf-8-validate
     optional: true
 
-  '@x402/extensions@2.27.0(ethers@6.17.0)(typescript@7.0.2)':
+  '@x402/extensions@2.27.0(ethers@6.17.0)(typescript@7.1.2)':
     dependencies:
       '@noble/curves': 1.9.7
       '@scure/base': 1.2.6
-      '@signinwithethereum/siwe': 4.2.1(ethers@6.17.0)(viem@2.58.14(typescript@7.0.2)(zod@4.6.7))
+      '@signinwithethereum/siwe': 4.2.1(ethers@6.17.0)(viem@2.58.14(typescript@7.1.2)(zod@4.6.7))
       '@x402/core': 2.27.0
       ajv: 8.20.0
       jose: 5.10.0
       tweetnacl: 1.0.3
-      viem: 2.58.14(typescript@7.0.2)(zod@3.25.76)
+      viem: 2.58.14(typescript@7.1.2)(zod@3.25.76)
       zod: 3.25.76
     transitivePeerDependencies:
       - bufferutil
@@ -14705,13 +14714,13 @@ snapshots:
       - utf-8-validate
     optional: true
 
-  '@x402/svm@2.27.0(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))':
+  '@x402/svm@2.27.0(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))':
     dependencies:
       '@noble/hashes': 1.8.0
-      '@solana-program/compute-budget': 0.11.0(@solana/kit@5.5.1(typescript@7.0.2))
-      '@solana-program/token': 0.9.0(@solana/kit@5.5.1(typescript@7.0.2))
-      '@solana-program/token-2022': 0.6.1(@solana/kit@5.5.1(typescript@7.0.2))(@solana/sysvars@5.5.1(typescript@7.0.2))
-      '@solana/kit': 5.5.1(typescript@7.0.2)
+      '@solana-program/compute-budget': 0.11.0(@solana/kit@5.5.1(typescript@7.1.2))
+      '@solana-program/token': 0.9.0(@solana/kit@5.5.1(typescript@7.1.2))
+      '@solana-program/token-2022': 0.6.1(@solana/kit@5.5.1(typescript@7.1.2))(@solana/sysvars@5.5.1(typescript@7.1.2))
+      '@solana/kit': 5.5.1(typescript@7.1.2)
       '@x402/core': 2.27.0
     transitivePeerDependencies:
       - '@solana/sysvars'
@@ -14731,31 +14740,31 @@ snapshots:
       fs-extra: 10.1.0
       yargs: 17.7.3
 
-  abitype@1.0.6(typescript@7.0.2)(zod@3.25.76):
+  abitype@1.0.6(typescript@7.1.2)(zod@3.25.76):
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
       zod: 3.25.76
     optional: true
 
-  abitype@1.2.3(typescript@7.0.2)(zod@3.22.4):
+  abitype@1.2.3(typescript@7.1.2)(zod@3.22.4):
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
       zod: 3.22.4
 
-  abitype@1.2.3(typescript@7.0.2)(zod@3.25.76):
+  abitype@1.2.3(typescript@7.1.2)(zod@3.25.76):
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
       zod: 3.25.76
     optional: true
 
-  abitype@1.2.3(typescript@7.0.2)(zod@4.6.7):
+  abitype@1.2.3(typescript@7.1.2)(zod@4.6.7):
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
       zod: 4.6.7
 
-  abitype@1.3.0(typescript@7.0.2)(zod@4.6.7):
+  abitype@1.3.0(typescript@7.1.2)(zod@4.6.7):
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
       zod: 4.6.7
 
   abort-controller@3.0.0:
@@ -15741,20 +15750,20 @@ snapshots:
     optionalDependencies:
       source-map: 0.6.1
 
-  eslint-config-next@16.5.3(@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2):
+  eslint-config-next@16.5.3(@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2):
     dependencies:
       '@next/eslint-plugin-next': 16.5.3(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
       eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       eslint-import-resolver-node: 0.3.10(supports-color@8.1.1)
       eslint-import-resolver-typescript: 3.10.1(eslint-plugin-import@2.32.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)
-      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2))(eslint-import-resolver-typescript@3.10.1)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)
+      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2))(eslint-import-resolver-typescript@3.10.1)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)
       eslint-plugin-jsx-a11y: 6.10.2(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
       eslint-plugin-react: 7.37.5(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
       eslint-plugin-react-hooks: 7.1.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)
       globals: 16.4.0
-      typescript-eslint: 8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2)
+      typescript-eslint: 8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - '@typescript-eslint/parser'
       - eslint-import-resolver-webpack
@@ -15780,22 +15789,22 @@ snapshots:
       tinyglobby: 0.2.17
       unrs-resolver: 1.12.2
     optionalDependencies:
-      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2))(eslint-import-resolver-typescript@3.10.1)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)
+      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2))(eslint-import-resolver-typescript@3.10.1)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
-  eslint-module-utils@2.13.0(@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2))(eslint-import-resolver-node@0.3.10(supports-color@8.1.1))(eslint-import-resolver-typescript@3.10.1)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1):
+  eslint-module-utils@2.13.0(@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2))(eslint-import-resolver-node@0.3.10(supports-color@8.1.1))(eslint-import-resolver-typescript@3.10.1)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
       debug: 3.2.7(supports-color@8.1.1)
     optionalDependencies:
-      '@typescript-eslint/parser': 8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2)
+      '@typescript-eslint/parser': 8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       eslint-import-resolver-node: 0.3.10(supports-color@8.1.1)
       eslint-import-resolver-typescript: 3.10.1(eslint-plugin-import@2.32.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2))(eslint-import-resolver-typescript@3.10.1)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1):
+  eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2))(eslint-import-resolver-typescript@3.10.1)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
       '@rtsao/scc': 1.1.0
       array-includes: 3.1.9
@@ -15806,7 +15815,7 @@ snapshots:
       doctrine: 2.1.0
       eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       eslint-import-resolver-node: 0.3.10(supports-color@8.1.1)
-      eslint-module-utils: 2.13.0(@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2))(eslint-import-resolver-node@0.3.10(supports-color@8.1.1))(eslint-import-resolver-typescript@3.10.1)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)
+      eslint-module-utils: 2.13.0(@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2))(eslint-import-resolver-node@0.3.10(supports-color@8.1.1))(eslint-import-resolver-typescript@3.10.1)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)
       hasown: 2.0.4
       is-core-module: 2.16.2
       is-glob: 4.0.3
@@ -15818,7 +15827,7 @@ snapshots:
       string.prototype.trimend: 1.0.10
       tsconfig-paths: 3.15.0
     optionalDependencies:
-      '@typescript-eslint/parser': 8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2)
+      '@typescript-eslint/parser': 8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2)
     transitivePeerDependencies:
       - eslint-import-resolver-typescript
       - eslint-import-resolver-webpack
@@ -16292,13 +16301,13 @@ snapshots:
       type-fest: 5.8.0
       uint8array-extras: 1.5.0
 
-  gql.tada@1.11.3(graphql@17.0.2)(typescript@7.0.2):
+  gql.tada@1.11.3(graphql@17.0.2)(typescript@7.1.2):
     dependencies:
       '@0no-co/graphql.web': 1.3.3(graphql@17.0.2)
-      '@0no-co/graphqlsp': 1.17.4(graphql@17.0.2)(typescript@7.0.2)
-      '@gql.tada/cli-utils': 1.9.3(@0no-co/graphqlsp@1.17.4(graphql@17.0.2)(typescript@7.0.2))(graphql@17.0.2)(typescript@7.0.2)
-      '@gql.tada/internal': 1.2.2(graphql@17.0.2)(typescript@7.0.2)
-      typescript: 7.0.2
+      '@0no-co/graphqlsp': 1.17.4(graphql@17.0.2)(typescript@7.1.2)
+      '@gql.tada/cli-utils': 1.9.3(@0no-co/graphqlsp@1.17.4(graphql@17.0.2)(typescript@7.1.2))(graphql@17.0.2)(typescript@7.1.2)
+      '@gql.tada/internal': 1.2.2(graphql@17.0.2)(typescript@7.1.2)
+      typescript: 7.1.2
     transitivePeerDependencies:
       - '@gql.tada/svelte-support'
       - '@gql.tada/vue-support'
@@ -17546,7 +17555,7 @@ snapshots:
       object-keys: 1.1.1
       safe-push-apply: 1.0.0
 
-  ox@0.16.7(typescript@7.0.2)(zod@3.22.4):
+  ox@0.16.7(typescript@7.1.2)(zod@3.22.4):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/ciphers': 1.3.0
@@ -17555,14 +17564,14 @@ snapshots:
       '@noble/post-quantum': 0.4.1
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
-      abitype: 1.2.3(typescript@7.0.2)(zod@3.22.4)
+      abitype: 1.2.3(typescript@7.1.2)(zod@3.22.4)
       eventemitter3: 5.0.1
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - zod
 
-  ox@0.16.7(typescript@7.0.2)(zod@3.25.76):
+  ox@0.16.7(typescript@7.1.2)(zod@3.25.76):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/ciphers': 1.3.0
@@ -17571,15 +17580,15 @@ snapshots:
       '@noble/post-quantum': 0.4.1
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
-      abitype: 1.2.3(typescript@7.0.2)(zod@3.25.76)
+      abitype: 1.2.3(typescript@7.1.2)(zod@3.25.76)
       eventemitter3: 5.0.1
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - zod
     optional: true
 
-  ox@0.16.7(typescript@7.0.2)(zod@4.6.7):
+  ox@0.16.7(typescript@7.1.2)(zod@4.6.7):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/ciphers': 1.3.0
@@ -17588,43 +17597,43 @@ snapshots:
       '@noble/post-quantum': 0.4.1
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
-      abitype: 1.2.3(typescript@7.0.2)(zod@4.6.7)
+      abitype: 1.2.3(typescript@7.1.2)(zod@4.6.7)
       eventemitter3: 5.0.1
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - zod
 
-  ox@0.4.4(typescript@7.0.2)(zod@4.6.7):
+  ox@0.4.4(typescript@7.1.2)(zod@4.6.7):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/curves': 1.9.7
       '@noble/hashes': 1.8.0
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
-      abitype: 1.3.0(typescript@7.0.2)(zod@4.6.7)
+      abitype: 1.3.0(typescript@7.1.2)(zod@4.6.7)
       eventemitter3: 5.0.1
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - zod
 
-  ox@0.6.9(typescript@7.0.2)(zod@4.6.7):
+  ox@0.6.9(typescript@7.1.2)(zod@4.6.7):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/curves': 1.9.7
       '@noble/hashes': 1.8.0
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
-      abitype: 1.3.0(typescript@7.0.2)(zod@4.6.7)
+      abitype: 1.3.0(typescript@7.1.2)(zod@4.6.7)
       eventemitter3: 5.0.1
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - zod
     optional: true
 
-  ox@0.9.3(typescript@7.0.2)(zod@4.6.7):
+  ox@0.9.3(typescript@7.1.2)(zod@4.6.7):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/ciphers': 1.3.0
@@ -17632,14 +17641,14 @@ snapshots:
       '@noble/hashes': 1.8.0
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
-      abitype: 1.3.0(typescript@7.0.2)(zod@4.6.7)
+      abitype: 1.3.0(typescript@7.1.2)(zod@4.6.7)
       eventemitter3: 5.0.1
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - zod
 
-  ox@1.8.13(typescript@7.0.2):
+  ox@1.8.13(typescript@7.1.2):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/ciphers': 2.4.0
@@ -17648,11 +17657,11 @@ snapshots:
       '@noble/post-quantum': 0.6.1
       '@scure/bip32': 2.4.0
       '@scure/bip39': 2.4.0
-      abitype: 1.3.0(typescript@7.0.2)(zod@4.6.7)
+      abitype: 1.3.0(typescript@7.1.2)(zod@4.6.7)
       eventemitter3: 5.0.1
       zod: 4.6.7
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
   p-limit@2.3.0:
     dependencies:
@@ -18528,15 +18537,15 @@ snapshots:
     dependencies:
       type-fest: 0.7.1
 
-  starknet@11.14.2(typescript@7.0.2)(zod@4.6.7):
+  starknet@11.14.2(typescript@7.1.2)(zod@4.6.7):
     dependencies:
       '@noble/ciphers': 2.4.0
       '@noble/curves': 2.4.0
       '@noble/hashes': 2.4.0
       '@scure/base': 2.4.0
       '@scure/starknet': 2.4.0
-      '@starknet-io/get-starknet-wallet-standard': 5.0.0(typescript@7.0.2)(zod@4.6.7)
-      '@starknet-io/get-starknet-wallet-standard-v6': '@starknet-io/get-starknet-wallet-standard@6.1.4(typescript@7.0.2)'
+      '@starknet-io/get-starknet-wallet-standard': 5.0.0(typescript@7.1.2)(zod@4.6.7)
+      '@starknet-io/get-starknet-wallet-standard-v6': '@starknet-io/get-starknet-wallet-standard@6.1.4(typescript@7.1.2)'
       '@starknet-io/starknet-types-0101': '@starknet-io/types-js@0.10.2'
       '@starknet-io/starknet-types-0103': '@starknet-io/types-js@0.10.3'
       '@starknet-io/starknet-types-0104': '@starknet-io/types-js@0.10.4'
@@ -18732,9 +18741,9 @@ snapshots:
 
   trim-lines@3.0.1: {}
 
-  ts-api-utils@2.5.0(typescript@7.0.2):
+  ts-api-utils@2.5.0(typescript@7.1.2):
     dependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
   ts-custom-error@3.3.1: {}
 
@@ -18755,7 +18764,7 @@ snapshots:
 
   tslib@2.8.1: {}
 
-  tsup@9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.0):
+  tsup@9.0.0(patch_hash=9ac53d268f7740176860129d6db75367cd6d17489a0c23abd96887f125ac6c91)(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.0):
     dependencies:
       bundle-require: 5.1.0(esbuild@0.28.2)
       cac: 7.1.0
@@ -18776,7 +18785,7 @@ snapshots:
       tree-kill: 1.2.2
     optionalDependencies:
       postcss: 8.5.35
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - jiti
       - tsx
@@ -18847,41 +18856,42 @@ snapshots:
       possible-typed-array-names: 1.1.0
       reflect.getprototypeof: 1.0.10
 
-  typescript-eslint@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2):
+  typescript-eslint@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2):
     dependencies:
-      '@typescript-eslint/eslint-plugin': 8.67.0(@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2)
-      '@typescript-eslint/parser': 8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2)
-      '@typescript-eslint/typescript-estree': 8.67.0(supports-color@8.1.1)(typescript@7.0.2)
-      '@typescript-eslint/utils': 8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2)
+      '@typescript-eslint/eslint-plugin': 8.67.0(@typescript-eslint/parser@8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2)
+      '@typescript-eslint/parser': 8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2)
+      '@typescript-eslint/typescript-estree': 8.67.0(supports-color@8.1.1)(typescript@7.1.2)
+      '@typescript-eslint/utils': 8.67.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - supports-color
 
   typescript@6.0.3: {}
 
-  typescript@7.0.2:
+  typescript@7.1.2:
     optionalDependencies:
-      '@typescript/typescript-aix-ppc64': 7.0.2
-      '@typescript/typescript-darwin-arm64': 7.0.2
-      '@typescript/typescript-darwin-x64': 7.0.2
-      '@typescript/typescript-freebsd-arm64': 7.0.2
-      '@typescript/typescript-freebsd-x64': 7.0.2
-      '@typescript/typescript-linux-arm': 7.0.2
-      '@typescript/typescript-linux-arm64': 7.0.2
-      '@typescript/typescript-linux-loong64': 7.0.2
-      '@typescript/typescript-linux-mips64el': 7.0.2
-      '@typescript/typescript-linux-ppc64': 7.0.2
-      '@typescript/typescript-linux-riscv64': 7.0.2
-      '@typescript/typescript-linux-s390x': 7.0.2
-      '@typescript/typescript-linux-x64': 7.0.2
-      '@typescript/typescript-netbsd-arm64': 7.0.2
-      '@typescript/typescript-netbsd-x64': 7.0.2
-      '@typescript/typescript-openbsd-arm64': 7.0.2
-      '@typescript/typescript-openbsd-x64': 7.0.2
-      '@typescript/typescript-sunos-x64': 7.0.2
-      '@typescript/typescript-win32-arm64': 7.0.2
-      '@typescript/typescript-win32-x64': 7.0.2
+      '@typescript/typescript-aix-ppc64': 7.1.2
+      '@typescript/typescript-android-arm64': 7.1.2
+      '@typescript/typescript-darwin-arm64': 7.1.2
+      '@typescript/typescript-darwin-x64': 7.1.2
+      '@typescript/typescript-freebsd-arm64': 7.1.2
+      '@typescript/typescript-freebsd-x64': 7.1.2
+      '@typescript/typescript-linux-arm': 7.1.2
+      '@typescript/typescript-linux-arm64': 7.1.2
+      '@typescript/typescript-linux-loong64': 7.1.2
+      '@typescript/typescript-linux-mips64el': 7.1.2
+      '@typescript/typescript-linux-ppc64': 7.1.2
+      '@typescript/typescript-linux-riscv64': 7.1.2
+      '@typescript/typescript-linux-s390x': 7.1.2
+      '@typescript/typescript-linux-x64': 7.1.2
+      '@typescript/typescript-netbsd-arm64': 7.1.2
+      '@typescript/typescript-netbsd-x64': 7.1.2
+      '@typescript/typescript-openbsd-arm64': 7.1.2
+      '@typescript/typescript-openbsd-x64': 7.1.2
+      '@typescript/typescript-sunos-x64': 7.1.2
+      '@typescript/typescript-win32-arm64': 7.1.2
+      '@typescript/typescript-win32-x64': 7.1.2
 
   ua-parser-js@1.0.41: {}
 
@@ -19059,9 +19069,9 @@ snapshots:
 
   utils-merge@1.0.1: {}
 
-  valibot@1.4.2(typescript@7.0.2):
+  valibot@1.4.2(typescript@7.1.2):
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
   valtio@1.11.2(@types/react@19.3.4)(react@19.3.1):
     dependencies:
@@ -19090,36 +19100,36 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  viem@2.58.14(typescript@7.0.2)(zod@3.22.4):
+  viem@2.58.14(typescript@7.1.2)(zod@3.22.4):
     dependencies:
       '@noble/curves': 1.9.1
       '@noble/hashes': 1.8.0
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
-      abitype: 1.2.3(typescript@7.0.2)(zod@3.22.4)
+      abitype: 1.2.3(typescript@7.1.2)(zod@3.22.4)
       isows: 1.0.7(ws@8.23.1)
-      ox: 0.16.7(typescript@7.0.2)(zod@3.22.4)
+      ox: 0.16.7(typescript@7.1.2)(zod@3.22.4)
       ws: 8.23.1
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - bufferutil
       - fastslhdsa
       - utf-8-validate
       - zod
 
-  viem@2.58.14(typescript@7.0.2)(zod@3.25.76):
+  viem@2.58.14(typescript@7.1.2)(zod@3.25.76):
     dependencies:
       '@noble/curves': 1.9.1
       '@noble/hashes': 1.8.0
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
-      abitype: 1.2.3(typescript@7.0.2)(zod@3.25.76)
+      abitype: 1.2.3(typescript@7.1.2)(zod@3.25.76)
       isows: 1.0.7(ws@8.23.1)
-      ox: 0.16.7(typescript@7.0.2)(zod@3.25.76)
+      ox: 0.16.7(typescript@7.1.2)(zod@3.25.76)
       ws: 8.23.1
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - bufferutil
       - fastslhdsa
@@ -19127,18 +19137,18 @@ snapshots:
       - zod
     optional: true
 
-  viem@2.58.14(typescript@7.0.2)(zod@4.6.7):
+  viem@2.58.14(typescript@7.1.2)(zod@4.6.7):
     dependencies:
       '@noble/curves': 1.9.1
       '@noble/hashes': 1.8.0
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
-      abitype: 1.2.3(typescript@7.0.2)(zod@4.6.7)
+      abitype: 1.2.3(typescript@7.1.2)(zod@4.6.7)
       isows: 1.0.7(ws@8.23.1)
-      ox: 0.16.7(typescript@7.0.2)(zod@4.6.7)
+      ox: 0.16.7(typescript@7.1.2)(zod@4.6.7)
       ws: 8.23.1
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - bufferutil
       - fastslhdsa
