@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 // The public landing is the only indexable `/cloud` page; the sibling
 // layout marks the signed-in workspace routes noindex.
 export const metadata: Metadata = pageMetadata({
-  title: "Cloud",
+  title: "Cloud: Hosted File Anchoring and API",
   description:
     "FileOnChain Cloud: hosted anchoring, evidence ingestion, agent-run sealing, hosted verification, retention, and search, built on the open Evidence Protocol.",
   path: "/cloud",

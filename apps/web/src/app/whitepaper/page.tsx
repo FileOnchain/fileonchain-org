@@ -8,7 +8,7 @@ import Badge from "@/components/ui/Badge";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Documents",
+  title: "Protocol Specs and Design Documents",
   description:
     "The FileOnChain documents: the Evidence Protocol spec, the Agent Evidence Profile, the Cloud overview, the integration status ledger, and the ADRs.",
   path: "/whitepaper",

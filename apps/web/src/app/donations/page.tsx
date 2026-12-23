@@ -27,7 +27,7 @@ const HOW_IT_WORKS_STEPS = [
 ] as const;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Donations",
+  title: "Fund the Public File Cache",
   description:
     "Support FileOnChain's public cache. Donate to the platform, fund pinning for a specific CID, or back the public cache layer for a single chain.",
   path: "/donations",

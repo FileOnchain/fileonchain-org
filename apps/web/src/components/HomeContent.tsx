@@ -13,6 +13,7 @@ import FeatureTrio from "@/components/FeatureTrio";
 import ChainsGrid from "@/components/ChainsGrid";
 import CacheExplainer from "@/components/CacheExplainer";
 import FaqAccordion from "@/components/FaqAccordion";
+import LearnLinks from "@/components/LearnLinks";
 import ScrollReveal from "@/components/ScrollReveal";
 import OnboardingOverlay from "@/components/onboarding/OnboardingOverlay";
 import DeveloperQuickstart from "@/components/DeveloperQuickstart";
@@ -67,6 +68,9 @@ const HomeContent = ({ quickstartTabs }: HomeContentProps) => {
 
         {/* 6 · PAID CACHE -------------------------------------------- */}
         <CacheExplainer />
+
+        {/* Guides and comparisons ------------------------------------- */}
+        <LearnLinks />
 
         {/* 7 · FAQ --------------------------------------------------- */}
         <div id="faq" className="scroll-mt-24 w-full">

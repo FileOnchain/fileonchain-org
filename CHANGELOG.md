@@ -20,6 +20,21 @@ format regular:
 
 ### Webapp
 
+- New `/guides`: six step-by-step guides on proving a file existed on a
+  date, storing a file on a blockchain, checking evidence offline, reading
+  a report, sealing a GitHub release, and timestamping many files at once
+- New `/compare`: FileOnChain next to OpenTimestamps, C2PA, Sigstore,
+  RFC 3161 timestamping, IPFS, and AI observability tools, with when to
+  choose each
+- New `/glossary`: 26 terms, 16 with their own page, linked from guides,
+  comparisons, and blog posts
+- New `/integrations/<family>` pages for all twelve chain families, built
+  from the chain registry. Only families open for uploads are indexed
+- New tools: a SHA-256 file hash checker at `/tools/file-hash` that never
+  uploads the file, and a chunk calculator at `/tools/storage-calculator`
+- Page titles now say what each page does, and `sitemap.xml`, `llms.txt`,
+  and `llms-full.txt` include the new pages
+- Markdown content supports tables
 - New `/blog`, with an RSS feed at `/blog/feed.xml`. Posts are Markdown
   files in `apps/web/content/blog/`, prerendered at build time with
   article metadata and sitemap entries

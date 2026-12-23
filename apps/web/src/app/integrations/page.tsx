@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CHAINS, isStorageCapable } from "@fileonchain/sdk";
+import { CHAINS, CHAIN_FAMILIES, isStorageCapable } from "@fileonchain/sdk";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card } from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import NetworkTable from "@/components/integrations/NetworkTable";
+import { FAMILY_TRANSPORTS } from "@/lib/networks/families";
+import { familyPath } from "@/lib/networks/pages";
 import { pageMetadata } from "@/lib/seo";
 import CodeBlock from "@/components/docs/CodeBlock";
 import { MCP_CLAUDE_CODE_SNIPPET } from "@/lib/snippets/mcp";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Integrations",
+  title: "Supported Blockchains and Integrations",
   description:
-    "Honest integration status for every system FileOnChain touches: storage and settlement networks from the chain registry, plus planned agent-framework integrations.",
+    "Which blockchains can FileOnChain anchor and store files on? See the current status of every network, plus planned agent-framework integrations.",
   path: "/integrations",
   socialDescription:
     "Storage and settlement systems with their real integration status, plus planned agent-framework and observability integrations.",
@@ -111,6 +113,25 @@ const IntegrationsPage = () => (
         several of them make the evidence portable, not &ldquo;more proven.&rdquo;
       </p>
       <NetworkTable chains={SETTLEMENT_SYSTEMS} label="Settlement systems" />
+    </section>
+
+    <section className="mt-10">
+      <h2 className="text-lg font-semibold">By network family</h2>
+      <p className="mt-1 max-w-[70ch] text-sm text-muted">
+        How each family writes an anchor, what fits in one transaction, and which of its networks are open.
+      </p>
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {CHAIN_FAMILIES.map((family) => (
+          <li key={family}>
+            <Link
+              href={familyPath(family)}
+              className="inline-block rounded-md border border-border bg-surface px-3 py-1.5 text-sm font-medium text-foreground transition-colors duration-base hover:border-primary/50 hover:text-primary"
+            >
+              {FAMILY_TRANSPORTS[family].name}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
 
     <section className="mt-10">

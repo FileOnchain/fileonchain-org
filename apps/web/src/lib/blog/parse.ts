@@ -14,6 +14,7 @@
  *   > quote                    blockquote
  *   ```lang ... ```            fenced code block
  *   ![alt](src)                an image on a line of its own
+ *   | a | b | + | --- | --- |  a table: header row, separator, body rows
  *   ---                        horizontal rule (after the frontmatter)
  *
  * Inline: `code`, [text](url), **bold**, *italic* / _italic_.
@@ -40,6 +41,7 @@ export type BlogBlock =
   | { kind: "quote"; paragraphs: string[] }
   | { kind: "code"; language: string; code: string }
   | { kind: "image"; alt: string; src: string }
+  | { kind: "table"; header: string[]; rows: string[][] }
   | { kind: "rule" };
 
 export interface BlogPost extends BlogFrontmatter {
@@ -108,6 +110,16 @@ const parseFrontmatter = (fields: Record<string, string>, slug: string): BlogFro
     draft: /^(true|yes)$/i.test(fields.draft ?? ""),
   };
 };
+
+const TABLE_SEPARATOR = /^\|(?:\s*:?-{3,}:?\s*\|)+$/;
+
+/** Cells of one `| a | b |` row; `\|` is a literal pipe. */
+const tableCells = (line: string): string[] =>
+  line
+    .trim()
+    .replace(/^\||\|$/g, "")
+    .split(/(?<!\\)\|/)
+    .map((cell) => cell.replace(/\\\|/g, "|").trim());
 
 /** Markdown body to blocks. Heading ids are de-duplicated within a post. */
 export const parseBlocks = (body: string): BlogBlock[] => {
@@ -179,6 +191,17 @@ export const parseBlocks = (body: string): BlogBlock[] => {
       continue;
     }
 
+    if (line.startsWith("|") && TABLE_SEPARATOR.test(lines[i + 1]?.trim() ?? "")) {
+      flush();
+      const header = tableCells(line);
+      const rows: string[][] = [];
+      i += 2;
+      while (i < lines.length && lines[i].startsWith("|")) rows.push(tableCells(lines[i++]));
+      i--;
+      blocks.push({ kind: "table", header, rows });
+      continue;
+    }
+
     const image = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(line.trim());
     if (image) {
       flush();
@@ -234,10 +257,16 @@ const blockWords = (block: BlogBlock): number => {
       return block.paragraphs.reduce((sum, p) => sum + countWords(p), 0);
     case "code":
       return countWords(block.code);
+    case "table":
+      return [block.header, ...block.rows].flat().reduce((sum, cell) => sum + countWords(cell), 0);
     default:
       return 0;
   }
 };
+
+/** Reading length of a parsed body, in words. */
+export const countBlockWords = (blocks: BlogBlock[]): number =>
+  blocks.reduce((sum, block) => sum + blockWords(block), 0);
 
 /** A whole post file. Throws, naming the slug, on invalid frontmatter. */
 export const parsePost = (slug: string, source: string): BlogPost => {
@@ -247,7 +276,7 @@ export const parsePost = (slug: string, source: string): BlogPost => {
   const { fields, body } = splitFrontmatter(source);
   const frontmatter = parseFrontmatter(fields, slug);
   const blocks = parseBlocks(body);
-  const words = blocks.reduce((sum, block) => sum + blockWords(block), 0);
+  const words = countBlockWords(blocks);
   return { ...frontmatter, slug, blocks, readingMinutes: Math.max(1, Math.ceil(words / 220)) };
 };
 
@@ -339,6 +368,11 @@ export const blocksToHtml = (blocks: BlogBlock[], siteUrl: string): string =>
           return `<pre><code>${escapeHtml(block.code)}</code></pre>`;
         case "image":
           return `<p><img src="${escapeHtml(absolutize(block.src, siteUrl))}" alt="${escapeHtml(block.alt)}" /></p>`;
+        case "table": {
+          const row = (cells: string[], tag: "th" | "td") =>
+            `<tr>${cells.map((cell) => `<${tag}>${inlineToHtml(cell, siteUrl)}</${tag}>`).join("")}</tr>`;
+          return `<table><thead>${row(block.header, "th")}</thead><tbody>${block.rows.map((cells) => row(cells, "td")).join("")}</tbody></table>`;
+        }
         case "rule":
           return "<hr />";
       }

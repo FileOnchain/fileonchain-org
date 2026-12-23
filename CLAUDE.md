@@ -301,7 +301,15 @@ semver ranges. Repo-level Claude Code skills live in `.claude/skills/`
   `lib/changelog/`), `/blog` (+ `/blog/[slug]` and `/blog/feed.xml`
   RSS; all prerendered from `apps/web/content/blog/*.md` via
   `lib/blog/`, authoring rules in that folder's `README.md`; drafts
-  show in dev only), `/contact` (public form; `POST /api/contact`
+  show in dev only), `/guides`, `/compare`, and `/glossary` (+ `[slug]`;
+  evergreen Markdown from `apps/web/content/{guides,compare,glossary}`
+  via `lib/learn/`, one template in `components/learn/LearnArticle.tsx`,
+  authoring rules in `content/README.md`; a glossary entry without a body
+  is listed on the index only), `/integrations/[family]` (one page per
+  chain family from the registry + `lib/networks/families.ts`; `noindex`
+  and out of the sitemap until one of its chains is `active`),
+  `/tools/file-hash` and `/tools/storage-calculator` (fully client-side),
+  `/contact` (public form; `POST /api/contact`
   validates with `lib/contact.ts`, rate-limits per IP, and emails the
   team through Resend via `lib/server/resend.ts`; needs `RESEND_API_KEY`
   + `CONTACT_TO_EMAIL` + `CONTACT_FROM_EMAIL`, else 503), `/login`, and
@@ -460,7 +468,11 @@ Indexable public pages are listed once in `src/lib/public-pages.ts`
 (path, title, one-sentence `summary`, sitemap priority); `sitemap.ts`
 and the prerendered `/llms.txt` + `/llms-full.txt` (built by
 `src/lib/llms.ts` from that list, the FAQ, blog Markdown, and the specs
-under `docs/`) both read it, so **add a new public page there**. Sitemap
+under `docs/`) both read it, so **add a new public page there**.
+Guides, comparisons, glossary pages, and open network families are added
+to both automatically. `.discoverability/intents.json` records which page
+owns which search question: check it before adding a page, and add the new
+one. Sitemap
 `lastmod` is emitted only where a real date exists (posts, newest post,
 newest changelog release), never the build time. Page-level JSON-LD goes
 through `components/JsonLd.tsx` + `src/lib/structured-data.ts` (links to

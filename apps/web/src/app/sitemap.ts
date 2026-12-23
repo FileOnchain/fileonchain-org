@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
+import { ACTIVE_FAMILIES } from "@fileonchain/sdk";
 import { loadPosts } from "@/lib/blog/load";
 import { loadChangelog } from "@/lib/changelog/load";
+import { loadAllLearnDocs } from "@/lib/learn/load";
+import { familyPath } from "@/lib/networks/pages";
 import { PUBLIC_PAGES } from "@/lib/public-pages";
 import { siteConfig } from "@/lib/site";
 
@@ -8,11 +11,12 @@ const dayToDate = (day: string): Date => new Date(`${day}T00:00:00Z`);
 
 /**
  * Sitemap for the public pages (`lib/public-pages.ts`, shared with
- * `llms.txt`) plus every published blog post.
+ * `llms.txt`), every published blog post, every guide, comparison, and
+ * glossary page, and the network families open for uploads.
  *
  * `lastmod` is only emitted where the repo holds a real date: blog posts
- * (frontmatter), the blog index (newest post), and the changelog (newest
- * dated release). Stamping every URL with the build time made the field
+ * and evergreen pages (frontmatter), their indexes (newest entry), and the
+ * changelog (newest dated release). Stamping every URL with the build time made the field
  * meaningless, and search engines ignore a `lastmod` they learn not to trust.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -27,7 +31,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .sort()
     .at(-1);
 
+  const learnDocs = await loadAllLearnDocs();
+  const newestIn = (kind: string) =>
+    learnDocs
+      .filter((doc) => doc.kind === kind)
+      .map((doc) => doc.updated)
+      .sort()
+      .at(-1);
+
   const knownDates: Record<string, string | undefined> = {
+    "/guides": newestIn("guides"),
+    "/compare": newestIn("compare"),
+    "/glossary": newestIn("glossary"),
     "/blog": newestPost,
     "/changelog": newestRelease,
   };
@@ -49,5 +64,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5,
   }));
 
-  return [...pages, ...postEntries];
+  const learnEntries: MetadataRoute.Sitemap = learnDocs
+    .filter((doc) => doc.hasPage)
+    .map((doc) => ({
+      url: `${siteConfig.url}${doc.path}`,
+      lastModified: dayToDate(doc.updated),
+      changeFrequency: "monthly",
+      priority: doc.kind === "glossary" ? 0.5 : 0.7,
+    }));
+
+  const familyEntries: MetadataRoute.Sitemap = ACTIVE_FAMILIES.map((family) => ({
+    url: `${siteConfig.url}${familyPath(family)}`,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...pages, ...learnEntries, ...familyEntries, ...postEntries];
 }
