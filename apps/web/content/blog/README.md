@@ -42,6 +42,8 @@ The post title is the page's `h1`, so start sections at `##`. Supported:
   are syntax highlighted, other languages render plain
 - `![alt text](/blog/images/example.png)` on a line of its own; put image
   files under `apps/web/public/blog/`
+- tables: `| Header | Header |`, a `| --- | --- |` row, then body rows; the
+  first cell of each row is its row header, and `\|` is a literal pipe
 - `---` horizontal rules
 - inline `` `code` ``, `[links](https://example.com)`, `**bold**`,
   `*italic*`

@@ -45,6 +45,21 @@ const y = 2;
 ## Section one
 `;
 
+describe("tables", () => {
+  it("reads header, rows, and escaped pipes, and ends at the first other line", () => {
+    const blocks = parseBlocks("| A | B |\n| --- | :---: |\n| x \\| y | [v](/verify) |\n\nAfter");
+    expect(blocks).toEqual([
+      { kind: "table", header: ["A", "B"], rows: [["x | y", "[v](/verify)"]] },
+      { kind: "paragraph", text: "After" },
+    ]);
+    expect(blocksToHtml(blocks, SITE)).toContain(`<td><a href="${SITE}/verify">v</a></td>`);
+  });
+
+  it("leaves a lone pipe line as a paragraph", () => {
+    expect(parseBlocks("| not a table |")[0].kind).toBe("paragraph");
+  });
+});
+
 describe("splitFrontmatter", () => {
   it("reads key/value pairs and strips quotes", () => {
     const { fields, body } = splitFrontmatter(POST);

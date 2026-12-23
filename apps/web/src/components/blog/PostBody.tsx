@@ -124,6 +124,39 @@ const Block = ({ block }: { block: BlogBlock }) => {
         // eslint-disable-next-line @next/next/no-img-element
         <img src={block.src} alt={block.alt} loading="lazy" className="mt-6 w-full rounded-lg border border-border" />
       );
+    case "table":
+      return (
+        <div className="mt-6 overflow-x-auto rounded-lg border border-border">
+          <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
+            <thead className="bg-surface-elevated/60">
+              <tr>
+                {block.header.map((cell, i) => (
+                  <th key={i} scope="col" className="border-b border-border px-4 py-2.5 font-semibold text-foreground">
+                    <Inline text={cell} />
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((cells, r) => (
+                <tr key={r} className="border-t border-border/60 align-top first:border-t-0">
+                  {cells.map((cell, i) =>
+                    i === 0 ? (
+                      <th key={i} scope="row" className="px-4 py-2.5 font-medium text-foreground">
+                        <Inline text={cell} />
+                      </th>
+                    ) : (
+                      <td key={i} className="px-4 py-2.5 leading-relaxed text-foreground/90">
+                        <Inline text={cell} />
+                      </td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
     case "rule":
       return <hr className="my-10 border-border" />;
   }
