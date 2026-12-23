@@ -6,11 +6,13 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardDescription, CardTitle } from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import CodeBlock from "@/components/docs/CodeBlock";
+import { CHAIN_FAMILIES } from "@fileonchain/sdk";
+import { FAMILY_TRANSPORTS } from "@/lib/networks/families";
 import { pageMetadata } from "@/lib/seo";
 import { MCP_CLAUDE_CODE_SNIPPET, MCP_CONFIG_SNIPPET } from "@/lib/snippets/mcp";
 
 export const metadata: Metadata = pageMetadata({
-  title: "SDK Documentation",
+  title: "SDK Docs: Anchor Files and CIDs Onchain",
   description:
     "Anchor CIDs onchain with the @fileonchain packages: the @fileonchain/sdk umbrella, twelve per-family anchor clients, the hosted API client, and the MCP server.",
   path: "/docs",
@@ -176,100 +178,7 @@ if (!isChainProvisioned(chain)) {
 /* Reference data                                                      */
 /* ------------------------------------------------------------------ */
 
-interface FamilyRow {
-  pkg: string;
-  subpath: string;
-  method: string;
-  peer: string | null;
-  signer: string;
-}
-
-const FAMILY_ROWS: FamilyRow[] = [
-  {
-    pkg: "sdk-evm",
-    subpath: "evm",
-    method: "FileRegistry.anchorCID contract call per chunk + file",
-    peer: "viem",
-    signer: "viem WalletClient",
-  },
-  {
-    pkg: "sdk-substrate",
-    subpath: "substrate",
-    method: "system.remarkWithEvent batched via utility.batchAll",
-    peer: "@polkadot/api",
-    signer: "polkadot.js signer",
-  },
-  {
-    pkg: "sdk-solana",
-    subpath: "solana",
-    method: "SPL Memo program (native, always provisioned)",
-    peer: "@solana/web3.js",
-    signer: "SolanaAnchorSigner",
-  },
-  {
-    pkg: "sdk-aptos",
-    subpath: "aptos",
-    method: "Move module file_registry::anchor_cid",
-    peer: null,
-    signer: "AptosAnchorSigner",
-  },
-  {
-    pkg: "sdk-cosmos",
-    subpath: "cosmos",
-    method: "Transaction memo, one payload per tx",
-    peer: null,
-    signer: "CosmosAnchorSigner",
-  },
-  {
-    pkg: "sdk-sui",
-    subpath: "sui",
-    method: "Move calls batched into programmable transaction blocks",
-    peer: null,
-    signer: "SuiAnchorSigner",
-  },
-  {
-    pkg: "sdk-starknet",
-    subpath: "starknet",
-    method: "anchor_cid multicalls on the Cairo FileRegistry",
-    peer: null,
-    signer: "StarknetAnchorSigner",
-  },
-  {
-    pkg: "sdk-near",
-    subpath: "near",
-    method: "anchor_cid on the WASM registry contract",
-    peer: null,
-    signer: "NearAnchorSigner",
-  },
-  {
-    pkg: "sdk-tron",
-    subpath: "tron",
-    method: "Transaction data/memo field, one payload per tx",
-    peer: null,
-    signer: "TronAnchorSigner",
-  },
-  {
-    pkg: "sdk-cardano",
-    subpath: "cardano",
-    method: "CIP-20 transaction metadata (label 674)",
-    peer: null,
-    signer: "CardanoAnchorSigner",
-  },
-  {
-    pkg: "sdk-ton",
-    subpath: "ton",
-    method: "Text comment on a minimal self-transfer",
-    peer: null,
-    signer: "TonAnchorSigner",
-  },
-  {
-    pkg: "sdk-hedera",
-    subpath: "hedera",
-    method: "Consensus Service message on the registry topic",
-    peer: null,
-    signer: "HederaAnchorSigner",
-  },
-];
+const FAMILY_ROWS = CHAIN_FAMILIES.map((family) => FAMILY_TRANSPORTS[family]);
 
 const TOC = [
   { href: "#getting-started", label: "Getting started" },
