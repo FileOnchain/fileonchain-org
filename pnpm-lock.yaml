@@ -217,7 +217,7 @@ importers:
         version: link:../../../packages/verify
       '@noble/curves':
         specifier: ^2.2.0
-        version: 2.5.1
+        version: 2.5.2
     devDependencies:
       '@types/node':
         specifier: ^26.0.0
@@ -281,7 +281,7 @@ importers:
         version: 16.5.3(next@16.5.3(@babel/core@7.29.7(supports-color@8.1.1))(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@noble/curves':
         specifier: ^2.2.0
-        version: 2.5.1
+        version: 2.5.2
       '@noble/ed25519':
         specifier: ^3.1.0
         version: 3.3.0
@@ -823,7 +823,7 @@ importers:
         version: link:../utils
       '@noble/curves':
         specifier: ^2.2.0
-        version: 2.5.1
+        version: 2.5.2
       viem:
         specifier: ^2.53.1
         version: 2.58.15(typescript@7.1.2)(zod@4.6.7)
@@ -2374,8 +2374,8 @@ packages:
     resolution: {integrity: sha512-5PmvPl+TYtKIANX9oGbLxmwjRI2LDwO4jtu5KdHZxm+jVKpRcs8BGlBj3kZjIPkYnVMyEzEzdSXHtsuhcMuidQ==}
     engines: {node: '>= 20.19.0'}
 
-  '@noble/curves@2.5.1':
-    resolution: {integrity: sha512-1FShlPp+nntgIrpGmAShGLiF/hOJGFV7oP99Wckc1VQEXnt9NURZQqXwdAe9f/1lC3tbYs30ca3tiGI/Kg0wdQ==}
+  '@noble/curves@2.5.2':
+    resolution: {integrity: sha512-3bU/EFdhd0MOqZOtnbY3LleUMT4ZFoGJxSWo8vZkmDnsxcQ3iUPHJ0F9PV6nQHo3RAaAG9VGy/OJYQUCk93meQ==}
     engines: {node: '>= 20.19.0'}
 
   '@noble/ed25519@3.3.0':
@@ -9646,7 +9646,7 @@ snapshots:
       '@cosmjs/math': 0.39.0
       '@cosmjs/utils': 0.39.0
       '@noble/ciphers': 2.3.0
-      '@noble/curves': 2.5.1
+      '@noble/curves': 2.5.2
       '@noble/hashes': 2.5.1
       '@scure/bip39': 2.3.0
 
@@ -10834,7 +10834,7 @@ snapshots:
       '@graphql-typed-document-node/core': 3.2.0(graphql@17.0.2)
       '@mysten/bcs': 2.1.4
       '@mysten/utils': 0.4.2
-      '@noble/curves': 2.5.1
+      '@noble/curves': 2.5.2
       '@noble/hashes': 2.5.1
       '@noble/post-quantum': 0.7.1
       '@protobuf-ts/grpcweb-transport': 2.11.1
@@ -10989,7 +10989,7 @@ snapshots:
     dependencies:
       '@noble/hashes': 2.5.0
 
-  '@noble/curves@2.5.1':
+  '@noble/curves@2.5.2':
     dependencies:
       '@noble/hashes': 2.5.1
 
@@ -17652,7 +17652,7 @@ snapshots:
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/ciphers': 2.4.0
-      '@noble/curves': 2.5.1
+      '@noble/curves': 2.5.2
       '@noble/hashes': 2.5.1
       '@noble/post-quantum': 0.6.1
       '@scure/bip32': 2.4.0
