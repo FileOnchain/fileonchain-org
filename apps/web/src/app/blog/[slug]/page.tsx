@@ -6,7 +6,10 @@ import { FiArrowLeft } from "react-icons/fi";
 import { PageShell } from "@/components/layout/PageShell";
 import PostBody from "@/components/blog/PostBody";
 import PostMeta from "@/components/blog/PostMeta";
+import TermLinks from "@/components/learn/TermLinks";
 import { loadPost, loadPosts } from "@/lib/blog/load";
+import { loadLearnDocs } from "@/lib/learn/load";
+import { blockText, termsMentioned } from "@/lib/learn/parse";
 import JsonLd from "@/components/JsonLd";
 import { pageMetadata, pageOgImageUrl } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
@@ -55,6 +58,11 @@ const BlogPostPage = async ({ params }: PostPageProps) => {
   const post = await loadPost((await params).slug);
   if (!post) notFound();
 
+  const terms = termsMentioned(
+    [post.title, ...post.blocks.map(blockText)].join("\n"),
+    (await loadLearnDocs("glossary")).filter((term) => term.hasPage),
+  );
+
   const url = `${siteConfig.url}/blog/${post.slug}`;
   const jsonLd = [
     {
@@ -101,6 +109,7 @@ const BlogPostPage = async ({ params }: PostPageProps) => {
         </header>
         <PostBody blocks={post.blocks} />
       </article>
+      <TermLinks terms={terms} />
     </PageShell>
   );
 };

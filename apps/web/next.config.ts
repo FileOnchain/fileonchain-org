@@ -18,7 +18,8 @@ const nextConfig: NextConfig = {
   },
   // `/changelog` and its feed read the repository CHANGELOG.md (two
   // directories up) at build time; `/blog`, its posts, its feed, and the
-  // sitemap read `content/blog/*.md`; `/llms-full.txt` also inlines the
+  // sitemap read `content/blog/*.md`; the guides, comparisons, and glossary
+  // read their folders under `content/`; `/llms-full.txt` also inlines the
   // specs under the repo's `docs/`. All are prerendered, so the files are
   // only needed by the build; the trace includes are belt and braces for
   // the routes Next still emits as server functions.
@@ -26,12 +27,18 @@ const nextConfig: NextConfig = {
     "/changelog": ["../../CHANGELOG.md"],
     "/changelog/feed.xml": ["../../CHANGELOG.md"],
     "/blog": ["./content/blog/*.md"],
-    "/blog/[slug]": ["./content/blog/*.md"],
+    "/blog/[slug]": ["./content/blog/*.md", "./content/glossary/*.md"],
     "/blog/feed.xml": ["./content/blog/*.md"],
-    "/sitemap.xml": ["./content/blog/*.md", "../../CHANGELOG.md"],
-    "/llms.txt": ["./content/blog/*.md"],
+    "/guides": ["./content/guides/*.md"],
+    "/guides/[slug]": ["./content/{guides,compare,glossary,blog}/*.md"],
+    "/compare": ["./content/compare/*.md"],
+    "/compare/[slug]": ["./content/{guides,compare,glossary,blog}/*.md"],
+    "/glossary": ["./content/glossary/*.md"],
+    "/glossary/[slug]": ["./content/{guides,compare,glossary,blog}/*.md"],
+    "/sitemap.xml": ["./content/**/*.md", "../../CHANGELOG.md"],
+    "/llms.txt": ["./content/**/*.md"],
     "/llms-full.txt": [
-      "./content/blog/*.md",
+      "./content/**/*.md",
       "../../docs/protocol/evidence-protocol.md",
       "../../docs/profiles/agent-evidence-v1.md",
       "../../docs/integrations/status.md",

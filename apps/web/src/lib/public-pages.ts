@@ -11,7 +11,12 @@ import type { MetadataRoute } from "next";
  * within each network's `integrationStatus`.
  */
 
-export type PublicPageSection = "Start here" | "Specification and docs" | "Tools" | "Project";
+export type PublicPageSection =
+  | "Start here"
+  | "Guides and reference"
+  | "Specification and docs"
+  | "Tools"
+  | "Project";
 
 export interface PublicPage {
   path: string;
@@ -66,6 +71,51 @@ export const PUBLIC_PAGES: readonly PublicPage[] = [
     section: "Tools",
     priority: 0.8,
     changeFrequency: "hourly",
+  },
+  {
+    path: "/tools/file-hash",
+    title: "SHA-256 file hash checker",
+    summary:
+      "Compute the SHA-256 hash of any file in the browser, without uploading it, and compare it with a published checksum.",
+    section: "Tools",
+    priority: 0.8,
+    changeFrequency: "yearly",
+  },
+  {
+    path: "/tools/storage-calculator",
+    title: "Onchain storage calculator",
+    summary:
+      "How many chunks a file of any size needs on each of twelve blockchain families, from the SDK's own per-transaction limits.",
+    section: "Tools",
+    priority: 0.8,
+    changeFrequency: "monthly",
+  },
+  {
+    path: "/guides",
+    title: "Guides",
+    summary:
+      "Step-by-step guides: prove a file existed on a date, store a file on a blockchain, verify evidence offline, read a report, and seal a release.",
+    section: "Guides and reference",
+    priority: 0.8,
+    changeFrequency: "weekly",
+  },
+  {
+    path: "/compare",
+    title: "Comparisons",
+    summary:
+      "FileOnChain next to OpenTimestamps, C2PA, Sigstore, RFC 3161 timestamping, IPFS, and AI observability tools, with when to choose each.",
+    section: "Guides and reference",
+    priority: 0.8,
+    changeFrequency: "monthly",
+  },
+  {
+    path: "/glossary",
+    title: "Glossary",
+    summary:
+      "Plain definitions of evidence envelopes, artifact and envelope signatures, settlement receipts, CIDs, Merkle roots, canonical JSON, and anchoring.",
+    section: "Guides and reference",
+    priority: 0.7,
+    changeFrequency: "monthly",
   },
   {
     path: "/protocol",

@@ -1,9 +1,12 @@
 import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { ACTIVE_FAMILIES } from "@fileonchain/sdk";
 import { BLOG_DIR, loadPosts } from "@/lib/blog/load";
 import { splitFrontmatter } from "@/lib/blog/parse";
 import { FAQ } from "@/lib/faq";
+import { loadAllLearnDocs, loadLearnBody } from "@/lib/learn/load";
+import { familyAnswer, familyPath, familyTitle } from "@/lib/networks/pages";
 import { PUBLIC_PAGES, type PublicPageSection } from "@/lib/public-pages";
 import { siteConfig } from "@/lib/site";
 
@@ -11,8 +14,8 @@ import { siteConfig } from "@/lib/site";
  * `llms.txt` (https://llmstxt.org) and its long-form companion
  * `llms-full.txt`: a plain Markdown map of the site for answer engines and
  * agents that read text rather than render pages. Both are prerendered at
- * build time from the same sources as the pages (public-page list, blog
- * Markdown, FAQ, and the specs under the repo's `docs/`), so they cannot
+ * build time from the same sources as the pages (public-page list, guides,
+ * comparisons, glossary, blog Markdown, FAQ, and the specs under the repo's `docs/`), so they cannot
  * drift from what the site says.
  */
 
@@ -26,6 +29,7 @@ const SPEC_DOCS = [
 
 const SECTIONS: readonly PublicPageSection[] = [
   "Start here",
+  "Guides and reference",
   "Specification and docs",
   "Tools",
   "Project",
@@ -55,12 +59,21 @@ const repoBlob = (file: string): string => `${siteConfig.repo}/blob/main/${file}
 
 export async function buildLlmsTxt(): Promise<string> {
   const posts = (await loadPosts()).filter((post) => !post.draft);
+  const learnDocs = await loadAllLearnDocs();
   const out: string[] = [`# ${siteConfig.name}`, "", `> ${SUMMARY}`, "", NOTES, ""];
 
   for (const section of SECTIONS) {
     out.push(`## ${section}`, "");
     for (const page of PUBLIC_PAGES.filter((p) => p.section === section)) {
       out.push(`- [${page.title}](${siteConfig.url}${page.path}): ${page.summary}`);
+    }
+    if (section === "Guides and reference") {
+      for (const doc of learnDocs.filter((d) => d.hasPage && d.kind !== "glossary")) {
+        out.push(`- [${doc.title}](${siteConfig.url}${doc.path}): ${doc.answer}`);
+      }
+      for (const family of ACTIVE_FAMILIES) {
+        out.push(`- [${familyTitle(family)}](${siteConfig.url}${familyPath(family)}): ${familyAnswer(family)}`);
+      }
     }
     if (section === "Specification and docs") {
       for (const doc of SPEC_DOCS) out.push(`- [${doc.title}](${repoBlob(doc.file)})`);
@@ -80,7 +93,7 @@ export async function buildLlmsTxt(): Promise<string> {
   out.push(
     "## Optional",
     "",
-    `- [Full text for language models](${siteConfig.url}/llms-full.txt): this summary, the FAQ, the protocol and profile specifications, the integration status ledger, and every article in one Markdown file.`,
+    `- [Full text for language models](${siteConfig.url}/llms-full.txt): this summary, the FAQ, the guides, comparisons, and glossary, the protocol and profile specifications, the integration status ledger, and every article in one Markdown file.`,
     `- [Blog RSS feed](${siteConfig.url}/blog/feed.xml)`,
     `- [Changelog RSS feed](${siteConfig.url}/changelog/feed.xml)`,
     "",
@@ -105,6 +118,28 @@ export async function buildLlmsFullTxt(): Promise<string> {
     "",
   ];
   for (const { q, a } of FAQ) out.push(`### ${q}`, "", a, "");
+
+  const learnDocs = await loadAllLearnDocs();
+  for (const doc of learnDocs.filter((d) => d.kind !== "glossary")) {
+    out.push(
+      "---",
+      "",
+      `# ${doc.title}`,
+      "",
+      `URL: ${siteConfig.url}${doc.path} · Updated ${doc.updated}`,
+      "",
+      `> ${doc.answer}`,
+      "",
+      absoluteLinks(await loadLearnBody(doc)),
+      "",
+    );
+  }
+
+  out.push("---", "", "# Glossary", "");
+  for (const doc of learnDocs.filter((d) => d.kind === "glossary")) {
+    out.push(`- **${doc.title}** (${siteConfig.url}${doc.path}): ${doc.answer}`);
+  }
+  out.push("");
 
   for (const doc of SPEC_DOCS) {
     // The route is prerendered and next.config's trace includes name these
