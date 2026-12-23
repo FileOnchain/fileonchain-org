@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
 import { MAINNET_CHAINS, CHAIN_FAMILIES, isChainActive } from "@fileonchain/sdk";
+import { familyPath } from "@/lib/networks/pages";
 import { siteConfig } from "@/lib/site";
 import SocialProof from "@/components/layout/SocialProof";
 
@@ -20,6 +21,16 @@ const PRODUCT_LINKS = [
   { href: "/dashboard", label: "Dashboard" },
 ] as const;
 
+const LEARN_LINKS = [
+  { href: "/guides", label: "Guides" },
+  { href: "/compare", label: "Comparisons" },
+  { href: "/glossary", label: "Glossary" },
+  { href: "/tools/file-hash", label: "File hash checker" },
+  { href: "/tools/storage-calculator", label: "Storage calculator" },
+  { href: "/blog", label: "Blog" },
+  { href: "/#faq", label: "FAQ" },
+] as const;
+
 const RESOURCE_LINKS = [
   { href: "/protocol", label: "Protocol", internal: true },
   { href: "/whitepaper", label: "Documents", internal: true },
@@ -30,8 +41,6 @@ const RESOURCE_LINKS = [
   },
   { href: GITHUB_REPO, label: "GitHub repository" },
   { href: "/changelog", label: "Changelog", internal: true },
-  { href: "/blog", label: "Blog", internal: true },
-  { href: "/#faq", label: "FAQ", internal: true },
   { href: "/contact", label: "Contact", internal: true },
 ] as const;
 
@@ -74,7 +83,7 @@ const Footer = () => (
     <div className="mx-auto max-w-7xl px-4 py-12 md:px-6">
       <div className="grid gap-10 md:grid-cols-12">
         {/* Brand column ------------------------------------------------ */}
-        <div className="flex flex-col items-start gap-4 md:col-span-5">
+        <div className="flex flex-col items-start gap-4 md:col-span-4">
           <Link
             href="/"
             className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:rounded-md"
@@ -100,7 +109,7 @@ const Footer = () => (
           </Link>
           <p className="max-w-xs text-sm leading-relaxed text-muted">
             One developer interface for portable, independently verifiable
-            evidence packages — live on Autonomys and Solana today, with{" "}
+            evidence packages, live on Autonomys and Solana today, with{" "}
             {CHAIN_FAMILIES.length} chain-family adapters in the SDK. Open
             protocol · local verifier · no account needed to verify.
           </p>
@@ -124,11 +133,24 @@ const Footer = () => (
         </div>
 
         {/* Link columns ------------------------------------------------ */}
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 md:col-span-8">
           <nav aria-label="Product" className="flex flex-col gap-3">
             <p className={columnHeading}>Product</p>
             <ul className="flex flex-col gap-2">
               {PRODUCT_LINKS.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={href} className={footerLink}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Learn" className="flex flex-col gap-3">
+            <p className={columnHeading}>Learn</p>
+            <ul className="flex flex-col gap-2">
+              {LEARN_LINKS.map(({ href, label }) => (
                 <li key={href}>
                   <Link href={href} className={footerLink}>
                     {label}
@@ -164,12 +186,10 @@ const Footer = () => (
 
           <nav aria-label="Networks" className="flex flex-col gap-3">
             <p className={columnHeading}>Networks</p>
-            {/* Two sub-columns so the list stays level with the six-item
-                link columns as more chains flip to active. */}
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
+            <ul className="flex flex-col gap-2">
               {ACTIVE_MAINNET_CHAINS.map((chain) => (
                 <li key={chain.id}>
-                  <Link href={`/explorer?runtime=${chain.family}`} className={footerLink}>
+                  <Link href={familyPath(chain.family)} className={footerLink}>
                     {chain.name}
                   </Link>
                 </li>
