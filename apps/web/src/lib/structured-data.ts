@@ -8,6 +8,8 @@ import { siteConfig } from "@/lib/site";
  */
 export const ORGANIZATION_ID = `${siteConfig.url}/#organization`;
 export const WEBSITE_ID = `${siteConfig.url}/#website`;
+/** The `DefinedTermSet` emitted by `/glossary`; each term page points back to it. */
+export const GLOSSARY_ID = `${siteConfig.url}/glossary#terms`;
 
 export type JsonLdNode = Record<string, unknown>;
 
