@@ -117,6 +117,11 @@ export interface AnalyticsEvents {
   credit_deposit_open: Record<string, never>;
   /** The contact form was submitted (topic + outcome only, never content). */
   contact_submit: { topic: string; status: "success" | "error" };
+  /**
+   * The file hash checker finished a file. Outcome only: the digest, the
+   * expected value, and the file name never leave the browser.
+   */
+  file_hash: { outcome: "hashed" | "match" | "mismatch" };
   /** The first-run onboarding overlay was finished or skipped. */
   onboarding: { action: "complete" | "skip"; step: number };
   /** A FileOnChain Cloud management action (action name only, no ids). */
