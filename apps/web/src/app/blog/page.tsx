@@ -12,7 +12,7 @@ const DESCRIPTION =
   "Notes from building FileOnChain: the Evidence Protocol, the Agent Evidence Profile, the open verifier, and what we learn shipping portable, verifiable evidence.";
 
 const base = pageMetadata({
-  title: "Blog",
+  title: "Blog: Evidence, Signatures, Receipts",
   description: DESCRIPTION,
   path: "/blog",
 });

@@ -15,7 +15,7 @@ export const siteConfig = {
   title: "FileOnChain · Seal Any File or Agent Run. Anyone Can Verify It.",
   /** Search-snippet length (about 160 characters); the long form lives on the page. */
   description:
-    "Seal a document, a dataset, a release, or a full AI-agent run into portable evidence anyone can verify with the open verifier. Hash-only by default; storage optional.",
+    "Seal a document, a dataset, a release, or an AI-agent run into portable evidence anyone can check with the open verifier. Hash-only by default.",
   ogDescription:
     "Files, releases, agent runs: sealed into portable evidence anyone can verify. Open protocol, local verifier, hash-only by default.",
   twitter: "@fileonchain",

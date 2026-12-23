@@ -40,9 +40,9 @@ export async function generateMetadata({
   const linked: Record<string, string> | null = url ? { url } : envelope ? { envelope } : null;
 
   const base = pageMetadata({
-    title: "Verify",
+    title: "Verify an Evidence Package Online",
     description:
-      "Verify a FileOnChain evidence package in your browser, no account or wallet. Paste the envelope JSON, add the original bytes, and get the full check-by-check report.",
+      "Verify a FileOnChain evidence package in your browser, no account or wallet. Paste the JSON, add the original file, and get a check-by-check report.",
     path: "/verify",
     socialDescription: DESCRIPTION,
   });

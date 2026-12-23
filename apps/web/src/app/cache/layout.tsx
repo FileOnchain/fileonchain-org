@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 // The cache page itself is a Client Component, so its metadata lives here in a
 // sibling server layout.
 export const metadata: Metadata = pageMetadata({
-  title: "Private Cache",
+  title: "Encrypted Private File Cache",
   description:
     "Pay once for an encrypted private cache of your onchain files. Fast retrieval, AES-GCM encryption, tiered pricing across every supported chain.",
   path: "/cache",

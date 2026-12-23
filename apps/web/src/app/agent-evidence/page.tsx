@@ -10,9 +10,9 @@ import { pageMetadata } from "@/lib/seo";
 import { MCP_CLAUDE_CODE_SNIPPET, MCP_CONFIG_SNIPPET } from "@/lib/snippets/mcp";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Agent Evidence",
+  title: "AI Agent Audit Trails Anyone Can Verify",
   description:
-    "Tamper-evident audit trails for AI agents: seal runs, outputs, tool calls, and approvals into portable evidence packages. Hash-only by default, verifiable by anyone.",
+    "Tamper-evident audit trails for AI agents: seal runs, outputs, tool calls, and approvals into portable evidence. Hash-only by default, verifiable by anyone.",
   path: "/agent-evidence",
   socialDescription:
     "Seal agent runs, outputs, tool calls, and approvals into portable evidence packages anyone can verify locally.",

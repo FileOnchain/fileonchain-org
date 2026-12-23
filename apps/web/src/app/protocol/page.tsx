@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/site";
 import { ORGANIZATION_ID, WEBSITE_ID, breadcrumbList } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Protocol",
+  title: "Evidence Protocol: Open Envelope Format",
   description:
     "The FileOnChain Evidence Protocol: a neutral envelope format for subject, claims, signatures, and receipts, verified locally by an open verifier.",
   path: "/protocol",
