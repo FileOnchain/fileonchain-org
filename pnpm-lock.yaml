@@ -359,7 +359,7 @@ importers:
         version: 0.45.4(@neondatabase/serverless@1.2.2)
       html-to-image:
         specifier: ^2.0.0
-        version: 2.3.3
+        version: 2.3.8
       motion:
         specifier: ^15.0.0
         version: 15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -6552,8 +6552,8 @@ packages:
   hookified@2.2.0:
     resolution: {integrity: sha512-p/LgFzRN5FeoD3DLS6bkUapeye6E4SI6yJs6KetENd18S+FBthqYq2amJUWpt5z0EQwwHemidjY5OqJGEKm5uA==}
 
-  html-to-image@2.3.3:
-    resolution: {integrity: sha512-lTwzePx6/J7EKJpiWJzA2PFDt/qMr6qSczD1IYpzmJNcyNwWaaSy3fhxecXODAyl1GD/aal9Ar728MCCKLOpfQ==}
+  html-to-image@2.3.8:
+    resolution: {integrity: sha512-4z0ds1DvE7rvIn9PsqTQYDGaHNF0tRxuceHr15RVsmWzN+hoZ66mE7rry7vUwlQSxVEOtNaPnfOKfhSAcM1BHQ==}
 
   html-void-elements@3.0.0:
     resolution: {integrity: sha512-bEqo66MRXsUGxWHV5IP0PUiAWwoEjba4VCzg0LjFJBpchPaTfyfCKTG6bc5F8ucKec3q5y6qOdGyYTSBEvhCrg==}
@@ -16423,7 +16423,7 @@ snapshots:
 
   hookified@2.2.0: {}
 
-  html-to-image@2.3.3: {}
+  html-to-image@2.3.8: {}
 
   html-void-elements@3.0.0: {}
 
