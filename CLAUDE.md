@@ -149,7 +149,8 @@ pnpm --filter @fileonchain/verify test     # includes the fixture conformance ru
 cd packages/verify && node scripts/generate-fixtures.mjs
 ```
 
-Contracts (only when touching them):
+Contracts (only when touching them; CI runs the same suites with pinned
+toolchains in `.github/workflows/contracts.yml`):
 
 ```bash
 cd contracts/evm && forge build && forge test        # Solidity

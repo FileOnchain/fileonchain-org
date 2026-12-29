@@ -77,6 +77,9 @@ when its checklist is complete and recorded in the PR or in the
   `forge test`, `forge coverage` (target ≥95%),
   `aptos move test --dev`, `sui move test`, `scarb build && scarb test`,
   `cargo test -p fileonchain-registry`.
+  Pushing the tag runs all of them, plus the ABI check below, in the
+  `Contracts` workflow (`.github/workflows/contracts.yml`); link that
+  green run in the checklist.
 - ABIs regenerated (`packages/sdk-evm/scripts/extract-abis.mjs`) and
   `pnpm build` green, so the SDK talks to exactly the bytecode being
   deployed.
