@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { sha256HexUtf8 } from "@fileonchain/sdk";
 import { countChangedBits, digestToBits } from "../src/lib/seal/digest";
-import { buildBeveledBox, buildSealGeometry, CUBE_COUNT, CUBE_SCALE } from "../src/lib/seal/layouts";
+import {
+  BIT_RINGS,
+  buildBeveledBox,
+  buildSealGeometry,
+  CUBE_COUNT,
+  TEXELS_PER_CUBE,
+} from "../src/lib/seal/layouts";
 import { chapterFor, LAST_CHAPTER, LAYOUT, plateau, STORY_PANELS } from "../src/lib/seal/timeline";
 
 describe("seal digest", () => {
@@ -18,17 +24,24 @@ describe("seal digest", () => {
 });
 
 describe("seal layouts", () => {
-  it("places every cube of every shape at a finite spot near the stage", () => {
-    const { targets, seeds } = buildSealGeometry();
-    expect(targets).toHaveLength(Object.keys(LAYOUT).length);
-    expect(CUBE_SCALE).toHaveLength(targets.length);
+  const { data, seeds, used } = buildSealGeometry();
+  const layouts = Object.keys(LAYOUT).length;
+
+  it("has one ring blade per digest bit", () => {
+    expect(BIT_RINGS.reduce((sum, n) => sum + n, 0)).toBe(256);
+  });
+
+  it("fits every shape in the cube budget", () => {
+    expect(used).toHaveLength(layouts);
+    expect(Math.max(...used)).toBeLessThanOrEqual(CUBE_COUNT);
     expect(seeds).toHaveLength(CUBE_COUNT * 2);
-    for (const target of targets) {
-      expect(target).toHaveLength(CUBE_COUNT * 4);
-      for (let i = 0; i < target.length; i += 4) {
-        const reach = Math.max(...target.subarray(i, i + 3).map(Math.abs));
-        expect(reach).toBeLessThanOrEqual(1.15);
-      }
+  });
+
+  it("places every cube of every shape at a finite spot near the stage", () => {
+    expect(data).toHaveLength(layouts * CUBE_COUNT * TEXELS_PER_CUBE * 4);
+    expect(data.every(Number.isFinite)).toBe(true);
+    for (let i = 0; i < data.length; i += TEXELS_PER_CUBE * 4) {
+      expect(Math.max(...data.subarray(i, i + 3).map(Math.abs))).toBeLessThanOrEqual(1.15);
     }
   });
 });

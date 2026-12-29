@@ -1,28 +1,25 @@
-import { DIGEST_BITS } from "./digest";
 import { LAYOUT } from "./timeline";
 
 /**
- * Where every cube sits in every shape. The same 3072 cubes play all of
- * them, so a morph is one vertex-shader mix and nothing is ever swapped.
+ * Where every cube sits in every shape, and how it is stretched and
+ * turned there. The same 3072 cubes play all of them, so a morph is one
+ * vertex-shader mix: a page, a blade of the seal, and one dash of an
+ * engraved line are all the same beveled box.
  *
- * Each target is `x, y, z, tint`: 0 is paper, 1 the primary color, 2 the
- * accent. In the digest one cube in twelve stretches into a whole pillar
- * (`w` = 1) and the other eleven wait inside it at size zero, because its
- * tint and height come from the live bits. Shapes fit a radius of about 1.
+ * Materials (`tint`): 0 porcelain, 1 sapphire, 2 copper, blends between.
+ * Shapes fit a radius of about 1.
  */
-export const CUBES_PER_PILLAR = 12;
-export const CUBE_COUNT = DIGEST_BITS * CUBES_PER_PILLAR;
+export const CUBE_COUNT = 3072;
+/** RGBA texels per cube and layout: position + tint, then size + angle. */
+export const TEXELS_PER_CUBE = 2;
 
-/** Cube size per layout, indexed by `LAYOUT`. */
-export const CUBE_SCALE: readonly (readonly [number, number, number])[] = [
-  // Pillar footprint; the shader sets the height.
-  [0.088, 1, 0.088],
-  [0.0295, 0.0295, 0.036],
-  [0.03, 0.03, 0.03],
-  [0.037, 0.0265, 0.037],
-  [0.0325, 0.0325, 0.04],
-  [0.05, 0.05, 0.05],
-];
+interface Cube {
+  at: [x: number, y: number, z: number];
+  size: [x: number, y: number, z: number];
+  tint: number;
+  /** Turn in the face plane; around the axis for the digest rings. */
+  angle?: number;
+}
 
 /** Deterministic PRNG, so every visit gets the same composition. */
 const mulberry32 = (seed: number) => () => {
@@ -32,201 +29,447 @@ const mulberry32 = (seed: number) => () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 
-type Point = [x: number, y: number, z: number, tint: number];
+const TAU = Math.PI * 2;
+const range = (n: number): number[] => Array.from({ length: n }, (_, i) => i);
 
-const digestPoint = (i: number): Point => {
-  const pillar = Math.floor(i / CUBES_PER_PILLAR);
-  const inside = i % CUBES_PER_PILLAR;
-  return [
-    ((pillar % 16) - 7.5) * 0.096,
-    // Height inside the pillar, 0 to 1, for the cubes hidden in it.
-    inside / CUBES_PER_PILLAR,
-    (Math.floor(pillar / 16) - 7.5) * 0.096,
-    inside === 0 ? 1 : 0,
-  ];
-};
+/* Digest: the seal ------------------------------------------------------ */
 
-const SHEET_COLS = 48;
-const SHEET_ROWS = CUBE_COUNT / SHEET_COLS;
-/** Right margin of each text line, as a column; ragged like real copy. */
-const LINE_ENDS = [22, 41, 38, 42, 30, 0, 40, 42, 36, 41, 18];
+/** Blades per ring, inside out. They add up to the 256 bits. */
+export const BIT_RINGS = [40, 56, 72, 88];
+/** Top face of the plinth the rings turn on. */
+export const PLINTH_Y = -0.16;
 
-const sheetPoint = (i: number): Point => {
-  const col = i % SHEET_COLS;
-  const row = Math.floor(i / SHEET_COLS);
-  const pitch = 0.0305;
-  let x = (col - (SHEET_COLS - 1) / 2) * pitch;
-  let y = ((SHEET_ROWS - 1) / 2 - row) * pitch;
-  let z = 0;
-  // Dog-ear: cubes past the diagonal fold over onto the page.
-  const past = col - row - (SHEET_COLS - 11);
-  if (past > 0) {
-    x -= past * pitch;
-    y -= past * pitch;
-    z = 0.05;
-    return [x, y, z, 1];
+/**
+ * The digest is polar: `at` holds radius, height, and turning speed, and
+ * the shader places it, so each ring can rotate on its own. The first 256
+ * cubes are the bits in order; the shader sets their height.
+ */
+const buildDigest = (): Cube[] => {
+  const cubes: Cube[] = [];
+  const ring = (
+    count: number,
+    radius: number,
+    speed: number,
+    shape: (i: number) => { width: number; height: number; depth: number; tint: number },
+  ) => {
+    for (const i of range(count)) {
+      const { width, height, depth, tint } = shape(i);
+      cubes.push({
+        at: [radius, PLINTH_Y + height / 2, speed],
+        size: [width, height, depth],
+        tint,
+        angle: (i / count) * TAU,
+      });
+    }
+  };
+  /** A closed band: segments wide enough to overlap their neighbors. */
+  const band = (count: number, radius: number, height: number, depth: number, speed: number) =>
+    ring(count, radius, speed, () => ({
+      width: ((TAU * radius) / count) * 1.12,
+      height,
+      depth,
+      tint: 2,
+    }));
+
+  BIT_RINGS.forEach((count, r) =>
+    ring(count, 0.3 + r * 0.14, r % 2 === 0 ? 1 : -1, () => ({
+      width: 0.036,
+      height: 1,
+      depth: 0.112,
+      tint: 1,
+    })),
+  );
+  // Copper wire inlaid between the rings.
+  band(90, 0.37, 0.01, 0.006, 0);
+  band(120, 0.51, 0.01, 0.006, 0);
+  band(150, 0.65, 0.01, 0.006, 0);
+  // Inner collar and the studded cap it holds.
+  band(72, 0.222, 0.1, 0.014, 0.5);
+  for (const i of range(300)) {
+    const share = (i + 0.5) / 300;
+    const radius = 0.2 * Math.sqrt(share);
+    cubes.push({
+      at: [radius, PLINTH_Y + 0.06 + 0.12 * Math.sqrt(1 - share * 0.9), 0.5],
+      size: [0.0185, 0.03, 0.0185],
+      tint: 2,
+      angle: i * 2.39996,
+    });
   }
-  const line = Math.floor((row - 8) / 5);
-  const inLine = row >= 8 && (row - 8) % 5 < 2 && line < LINE_ENDS.length;
-  if (inLine && col >= 6 && col < LINE_ENDS[line]) return [x, y, 0.035, line === 0 ? 2 : 1];
-  return [x, y, z, 0];
+  // Bezel, minute track, and outer rim.
+  band(200, 0.815, 0.055, 0.018, 0);
+  ring(120, 0.895, 0, (i) => {
+    const major = i % 10 === 0;
+    return {
+      width: major ? 0.014 : 0.006,
+      height: 0.014,
+      depth: major ? 0.085 : i % 5 === 0 ? 0.06 : 0.034,
+      tint: major ? 2 : 1,
+    };
+  });
+  band(240, 0.975, 0.03, 0.01, 0);
+  return cubes;
 };
 
-export const SIGNATURE_CUBES = 1700;
+/* Engraving helpers ------------------------------------------------------ */
+
+type Curve = (t: number) => [x: number, y: number];
+
+/** Cuts a curve into dashes of equal length that join into one line. */
+const engrave = (
+  curve: Curve,
+  count: number,
+  z: number,
+  tint: number,
+  thickness: (dash: { t: number; dx: number; dy: number }) => number,
+): Cube[] => {
+  const samples = count * 12;
+  const points = range(samples + 1).map((i) => curve(i / samples));
+  const lengths = [0];
+  for (let i = 1; i <= samples; i++) {
+    lengths.push(
+      lengths[i - 1] + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]),
+    );
+  }
+  const step = lengths[samples] / count;
+  let cursor = 0;
+  const pointAt = (length: number): [number, number] => {
+    while (cursor < samples && lengths[cursor] < length) cursor++;
+    return points[cursor];
+  };
+  let from = points[0];
+  return range(count).map((i) => {
+    const to = pointAt((i + 1) * step);
+    const dx = to[0] - from[0];
+    const dy = to[1] - from[1];
+    const width = thickness({ t: i / count, dx, dy });
+    const cube: Cube = {
+      at: [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, z],
+      size: [Math.hypot(dx, dy) + width * 0.7, width, width],
+      tint,
+      angle: Math.atan(dy / (Math.abs(dx) < 1e-9 ? 1e-9 : dx)),
+    };
+    from = to;
+    return cube;
+  });
+};
+
+/** Overlaid petal curves, the rosette on banknotes and share certificates. */
+const rosette = (
+  [cx, cy]: [number, number],
+  radius: number,
+  petals: number,
+  layers: number,
+  dashes: number,
+  z: number,
+  tint: number,
+  thickness: number,
+): Cube[] =>
+  range(layers).flatMap((layer) =>
+    engrave(
+      (t) => {
+        const angle = t * TAU;
+        const r = radius * (0.68 + 0.32 * Math.cos(petals * angle + (layer / layers) * TAU));
+        return [cx + Math.cos(angle) * r, cy + Math.sin(angle) * r];
+      },
+      dashes,
+      z + layer * 0.0015,
+      tint,
+      () => thickness,
+    ),
+  );
+
+/** Interlaced waves, the security border of the same documents. */
+const waveBand = (x0: number, x1: number, y: number, waves: number, dashes: number, z: number, tint: number) =>
+  [0, 1, 2].flatMap((strand) =>
+    engrave(
+      (t) => [x0 + (x1 - x0) * t, y + Math.sin(t * TAU * waves + (strand / 3) * TAU) * 0.024],
+      dashes,
+      z + strand * 0.0015,
+      tint,
+      () => 0.0045,
+    ),
+  );
+
+const slab = (width: number, height: number, at: Cube["at"], angle = 0): Cube => ({
+  at,
+  size: [width, height, 0.03],
+  tint: 0,
+  angle,
+});
+
+/** Lines of bars with the rhythm of words, ragged on the right. */
+const textLines = (
+  random: () => number,
+  left: number,
+  right: number,
+  top: number,
+  lines: number,
+  z: number,
+): Cube[] =>
+  range(lines).flatMap((line) => {
+    const cubes: Cube[] = [];
+    const end = line === lines - 1 ? left + (right - left) * 0.45 : right - random() * 0.12;
+    let x = left;
+    while (x < end) {
+      const width = Math.min(0.035 + random() * 0.12, end - x);
+      if (width > 0.02) {
+        cubes.push({
+          at: [x + width / 2, top - line * 0.062, z],
+          size: [width, 0.017, 0.012],
+          tint: 1,
+        });
+      }
+      x += width + 0.022;
+    }
+    return cubes;
+  });
+
+/* Sheet ------------------------------------------------------------------ */
+
+const buildSheet = (random: () => number): Cube[] => {
+  const cubes: Cube[] = [
+    slab(1.34, 1.84, [0, 0, 0]),
+    slab(1.34, 1.84, [0.03, -0.02, -0.07], -0.035),
+    slab(1.34, 1.84, [0.06, -0.04, -0.14], -0.07),
+  ];
+  // A photograph as a halftone: ridges and a sun, drawn by dot size.
+  const cols = 58;
+  const rows = 26;
+  for (const i of range(cols * rows)) {
+    const u = (i % cols) / (cols - 1);
+    const v = 1 - Math.floor(i / cols) / (rows - 1);
+    const far = 0.52 + 0.13 * Math.sin(u * 7 + 0.6) + 0.05 * Math.sin(u * 17);
+    const near = 0.27 + 0.12 * Math.sin(u * 5 + 3.4) + 0.04 * Math.sin(u * 13 + 1);
+    const sun = Math.hypot((u - 0.72) * 2.2, v - 0.78) < 0.13;
+    const tone = v < near ? 0.95 - (near - v) * 0.6 : v < far ? 0.62 - (far - v) * 0.7 : 0.2 - v * 0.1;
+    const dot = sun ? 0.017 : 0.005 + 0.0135 * Math.max(0, tone);
+    cubes.push({
+      at: [(u - 0.5) * 1.12, 0.22 + v * 0.52, 0.02],
+      size: [dot, dot, 0.01 + dot * 0.6],
+      tint: sun ? 2 : 1,
+      angle: Math.PI / 4,
+    });
+  }
+  cubes.push(
+    { at: [-0.31, 0.12, 0.022], size: [0.5, 0.042, 0.016], tint: 2 },
+    { at: [0, 0.07, 0.018], size: [1.12, 0.004, 0.006], tint: 1 },
+    ...textLines(random, -0.56, 0.56, 0.02, 7, 0.02),
+    ...textLines(random, -0.56, 0.12, -0.5, 5, 0.02),
+    ...rosette([0.38, -0.62], 0.17, 9, 4, 150, 0.022, 2, 0.005),
+    ...waveBand(-0.56, 0.56, 0.83, 9, 110, 0.019, 0.7),
+  );
+  return cubes;
+};
+
+/* Signature -------------------------------------------------------------- */
 
 /** A cursive scribble: a tall first letter, then shrinking loops. */
-const signatureCurve = (t: number): [number, number] => {
-  const phase = t * Math.PI * 2 * 6.5;
+const signatureCurve: Curve = (t) => {
+  const phase = t * TAU * 6.5;
   const height = 0.13 + 0.34 * Math.exp(-t * 9) + 0.12 * Math.exp(-(((t - 0.62) / 0.06) ** 2));
   const flourish = Math.max(0, t - 0.88) / 0.12;
   return [
-    -0.82 + 1.55 * t - 0.1 * Math.sin(phase + 0.9) * (1 - flourish),
-    height * Math.sin(phase) * (1 - flourish) + 0.1 * t - 0.02 + flourish * 0.05,
+    -0.76 + 1.45 * t - 0.1 * Math.sin(phase + 0.9) * (1 - flourish),
+    height * Math.sin(phase) * (1 - flourish) + 0.1 * t + 0.02 + flourish * 0.05,
   ];
 };
 
-const STROKE_STRANDS = 5;
-const STROKE_STEPS = SIGNATURE_CUBES / STROKE_STRANDS;
+/** Dashes in the signature stroke; they come first, in writing order. */
+export const SIGNATURE_CUBES = 900;
 
-/** Curve parameters at equal distances, so fast strokes get no gaps. */
-const strokeParameters = (): number[] => {
-  const samples = 4000;
-  const lengths = [0];
-  let [px, py] = signatureCurve(0);
-  for (let i = 1; i <= samples; i++) {
-    const [x, y] = signatureCurve(i / samples);
-    lengths.push(lengths[i - 1] + Math.hypot(x - px, y - py));
-    [px, py] = [x, y];
-  }
-  const total = lengths[samples];
-  let at = 0;
-  return Array.from({ length: STROKE_STEPS }, (_, step) => {
-    const goal = (step / (STROKE_STEPS - 1)) * total;
-    while (at < samples && lengths[at] < goal) at++;
-    return at / samples;
-  });
-};
-const STROKE = strokeParameters();
+const buildSignature = (random: () => number): Cube[] => [
+  // A pen presses harder on the way down.
+  ...engrave(signatureCurve, SIGNATURE_CUBES, 0.09, 2, ({ dx, dy }) => {
+    const down = -dy / (Math.hypot(dx, dy) || 1);
+    return 0.014 + 0.016 * Math.max(0, down);
+  }),
+  slab(1.9, 1.16, [0, 0, 0]),
+  slab(1.9, 1.16, [0.02, -0.03, -0.08], -0.02),
+  ...rosette([0.5, 0.03], 0.42, 12, 5, 190, 0.019, 0.4, 0.0045),
+  ...waveBand(-0.86, 0.86, 0.5, 14, 130, 0.019, 0.8),
+  ...waveBand(-0.86, 0.86, -0.5, 14, 130, 0.019, 0.8),
+  { at: [0, -0.33, 0.02], size: [1.66, 0.007, 0.01], tint: 1 },
+  ...textLines(random, -0.83, -0.3, -0.38, 1, 0.02),
+];
 
-const signaturePoint = (i: number): Point => {
-  if (i < SIGNATURE_CUBES) {
-    // Five strands around the curve make a clean, round line of ink that
-    // is fuller on the way down than on the way up, like a pen.
-    const t = STROKE[Math.floor(i / STROKE_STRANDS)];
-    const [x, y] = signatureCurve(t);
-    const falling = signatureCurve(t + 0.002)[1] < y;
-    const angle = ((i % STROKE_STRANDS) / STROKE_STRANDS) * Math.PI * 2;
-    const nib = falling ? 0.015 : 0.008;
-    return [x + Math.cos(angle) * nib, y, 0.16 + Math.sin(angle) * nib, 2];
-  }
-  // The page under it: a dotted sheet with one signing line.
-  const k = i - SIGNATURE_CUBES;
-  if (k < 220) return [-0.88 + (k / 219) * 1.76, -0.33, 0.03, 1];
-  const n = k - 220;
-  return [((n % 48) - 23.5) * 0.041, (11.5 - Math.floor(n / 48)) * 0.041, 0, 0];
-};
+/* Chain ------------------------------------------------------------------ */
 
 const BLOCK_X = [-0.92, -0.46, 0, 0.46, 0.92];
-const BLOCK_HALF = 0.16;
-const CORE_CUBES = 768;
-const EDGE_CUBES = 1920;
+const BLOCK_HALF = 0.17;
 
-/** Point `t` along edge `e` (0 to 11) of a cube with half size `h`. */
-const edgePoint = (e: number, t: number, h: number): [number, number, number] => {
-  const along = (t * 2 - 1) * h;
-  const a = e & 1 ? h : -h;
-  const b = e & 2 ? h : -h;
-  if (e < 4) return [along, a, b];
-  if (e < 8) return [a, along, b];
-  return [a, b, along];
+const buildChain = (): Cube[] =>
+  BLOCK_X.flatMap((x, block) => {
+    const ours = block === 2;
+    const cubes: Cube[] = [];
+    const signs = [-1, 1];
+    const h = BLOCK_HALF;
+    // Twelve rails and eight joints make the case.
+    for (const a of signs) {
+      for (const b of signs) {
+        const rail = 0.012;
+        const long = h * 2;
+        const tint = ours ? 2 : 1;
+        cubes.push(
+          { at: [x, a * h, b * h], size: [long, rail, rail], tint },
+          { at: [x + a * h, 0, b * h], size: [rail, long, rail], tint },
+          { at: [x + a * h, b * h, 0], size: [rail, rail, long], tint },
+        );
+        for (const c of signs) {
+          cubes.push({ at: [x + a * h, b * h, c * h], size: [0.026, 0.026, 0.026], tint: 2 });
+        }
+      }
+    }
+    // The contents: a dense lattice for this anchor, a looser one elsewhere.
+    const n = ours ? 7 : 5;
+    const pitch = (h * 1.62) / n;
+    for (const i of range(n ** 3)) {
+      const cell = [i % n, Math.floor(i / n) % n, Math.floor(i / (n * n))];
+      const size = pitch * (ours ? 0.86 : 0.5);
+      cubes.push({
+        at: cell.map((c, axis) => (c - (n - 1) / 2) * pitch + (axis === 0 ? x : 0)) as Cube["at"],
+        size: [size, size, size],
+        tint: ours ? 2 : (cell[0] + cell[1] + cell[2]) % 2 === 0 ? 1 : 0,
+      });
+    }
+    if (block < BLOCK_X.length - 1) {
+      const gap = 0.46 - h * 2;
+      const middle = x + 0.23;
+      for (const side of signs) {
+        cubes.push({ at: [middle, 0, side * 0.03], size: [gap, 0.01, 0.01], tint: 2 });
+      }
+      for (const k of range(4)) {
+        cubes.push({
+          at: [middle + (k - 1.5) * gap * 0.24, 0, 0],
+          size: [0.012, 0.05, 0.085],
+          tint: 1,
+        });
+      }
+    }
+    return cubes;
+  });
+
+/* Envelope --------------------------------------------------------------- */
+
+const FLAP_TIP = -0.06;
+const ENVELOPE_TOP = 0.62;
+
+const buildEnvelope = (random: () => number): Cube[] => {
+  const cubes: Cube[] = [slab(2, ENVELOPE_TOP * 2, [0, 0, 0])];
+  // The flap is a stack of narrowing slats, like a folded shade.
+  const slats = 46;
+  const drop = ENVELOPE_TOP - FLAP_TIP;
+  for (const i of range(slats)) {
+    const t = (i + 0.5) / slats;
+    cubes.push({
+      at: [0, ENVELOPE_TOP - t * drop, 0.025 + 0.02 * t],
+      size: [2 * (1 - t), (drop / slats) * 0.94, 0.02],
+      tint: 0,
+    });
+  }
+  const crease = (x0: number, y0: number, x1: number, y1: number, z: number, width: number, tint: number) => {
+    cubes.push({
+      at: [(x0 + x1) / 2, (y0 + y1) / 2, z],
+      size: [Math.hypot(x1 - x0, y1 - y0), width, width],
+      tint,
+      angle: Math.atan((y1 - y0) / (x1 - x0)),
+    });
+  };
+  crease(-1, ENVELOPE_TOP, 0, FLAP_TIP, 0.05, 0.012, 2);
+  crease(1, ENVELOPE_TOP, 0, FLAP_TIP, 0.05, 0.012, 2);
+  crease(-0.98, -0.6, -0.22, -0.05, 0.017, 0.006, 0.6);
+  crease(0.98, -0.6, 0.22, -0.05, 0.017, 0.006, 0.6);
+  cubes.push(
+    ...waveBand(-0.8, 0.8, -0.53, 14, 150, 0.018, 0.9),
+    ...rosette([0, FLAP_TIP], 0.36, 14, 4, 190, 0.058, 0.5, 0.0045),
+    ...textLines(random, -0.6, -0.2, -0.4, 1, 0.02),
+  );
+  // Closed with a small copy of the hero seal.
+  const ring = (count: number, radius: number, depth: number, width: number, z: number, height: number, tint: number) => {
+    for (const i of range(count)) {
+      const a = (i / count) * TAU;
+      cubes.push({
+        at: [Math.cos(a) * radius, FLAP_TIP + Math.sin(a) * radius, z],
+        size: [depth, width, height],
+        tint,
+        angle: a,
+      });
+    }
+  };
+  ring(96, 0.195, 0.016, 0.0145, 0.085, 0.05, 2);
+  ring(48, 0.155, 0.05, 0.011, 0.085, 0.05, 1);
+  ring(64, 0.115, 0.01, 0.0125, 0.09, 0.06, 2);
+  for (const i of range(140)) {
+    const share = (i + 0.5) / 140;
+    const a = i * 2.39996;
+    const r = 0.1 * Math.sqrt(share);
+    cubes.push({
+      at: [Math.cos(a) * r, FLAP_TIP + Math.sin(a) * r, 0.085 + 0.04 * Math.sqrt(1 - share)],
+      size: [0.0145, 0.0145, 0.03],
+      tint: 2,
+      angle: a,
+    });
+  }
+  return cubes;
 };
 
-const chainPoint = (i: number): Point => {
-  if (i < CORE_CUBES) {
-    // The digest, packed solid into the middle block: 8 x 12 x 8.
-    const pitch = (BLOCK_HALF * 2) / 8;
-    return [
-      ((i % 8) - 3.5) * pitch,
-      (Math.floor(i / 64) - 5.5) * ((BLOCK_HALF * 2) / 12),
-      ((Math.floor(i / 8) % 8) - 3.5) * pitch,
-      2,
-    ];
-  }
-  if (i < CORE_CUBES + EDGE_CUBES) {
-    const k = i - CORE_CUBES;
-    const block = [0, 1, 3, 4][Math.floor(k / 480)];
-    const inBlock = k % 480;
-    const [x, y, z] = edgePoint(Math.floor(inBlock / 40), (inBlock % 40) / 39, BLOCK_HALF);
-    return [BLOCK_X[block] + x, y, z, 1];
-  }
-  const k = i - CORE_CUBES - EDGE_CUBES;
-  const link = Math.floor(k / 96);
-  const n = k % 96;
-  const gap = 0.46 - BLOCK_HALF * 2;
-  return [
-    BLOCK_X[link] + BLOCK_HALF + ((n % 24) / 23) * gap,
-    n % 48 < 24 ? 0.02 : -0.02,
-    n < 48 ? 0.02 : -0.02,
-    1,
-  ];
-};
+/* Field ------------------------------------------------------------------ */
 
-const BODY_COLS = 62;
-const BODY_ROWS = 38;
-const BODY_CUBES = BODY_COLS * BODY_ROWS;
-const CREASE_CUBES = 300;
-const FLAP_TIP = -0.07;
+const buildField = (random: () => number): Cube[] =>
+  range(CUBE_COUNT).map(() => {
+    const pick = random();
+    const size = 0.03 + random() * 0.035;
+    return {
+      at: [random() * 2 - 1, random() * 2 - 1, random() * 2 - 1],
+      size: [size, size, size],
+      tint: pick < 0.22 ? 2 : pick < 0.62 ? 1 : 0,
+    };
+  });
 
-const envelopePoint = (i: number): Point => {
-  if (i < BODY_CUBES) {
-    const u = ((i % BODY_COLS) / (BODY_COLS - 1)) * 2 - 1;
-    const v = 1 - (Math.floor(i / BODY_COLS) / (BODY_ROWS - 1)) * 2;
-    // The flap sits a little proud of the body, so its edge casts a shadow.
-    const flap = 0.62 - (1 - Math.abs(u)) * (0.62 - FLAP_TIP);
-    return [u, v * 0.62, v * 0.62 > flap ? 0.03 : 0, 0];
-  }
-  if (i < BODY_CUBES + CREASE_CUBES) {
-    // Two clean diagonals, drawn off the grid so they never stair-step.
-    const k = i - BODY_CUBES;
-    const side = k % 2 === 0 ? -1 : 1;
-    const t = Math.floor(k / 2) / (CREASE_CUBES / 2 - 1);
-    return [side * (1 - t), 0.62 + (FLAP_TIP - 0.62) * t, 0.058, 1];
-  }
-  // Wax seal on the flap tip, filled as a sunflower spiral with a rim.
-  const k = i - BODY_CUBES - CREASE_CUBES;
-  const share = k / (CUBE_COUNT - BODY_CUBES - CREASE_CUBES);
-  const angle = k * 2.39996;
-  const radius = 0.185 * Math.sqrt(share);
-  const rim = share > 0.74 ? 0.03 : 0;
-  return [Math.cos(angle) * radius, Math.sin(angle) * radius + FLAP_TIP, 0.09 + rim, 2];
-};
+/* Packing ---------------------------------------------------------------- */
 
 export interface SealGeometry {
-  /** One vec4 buffer per layout, indexed by `LAYOUT`. */
-  targets: Float32Array[];
+  /**
+   * RGBA float data, one block of `CUBE_COUNT * TEXELS_PER_CUBE` texels
+   * per layout, in `LAYOUT` order.
+   */
+  data: Float32Array;
   /** Per cube: random seed, and its order along the signature stroke. */
   seeds: Float32Array;
+  /** Cubes each layout really uses; the rest wait at size zero. */
+  used: number[];
 }
 
 export const buildSealGeometry = (): SealGeometry => {
   const random = mulberry32(0xf11e);
-  const targets = Object.keys(LAYOUT).map(() => new Float32Array(CUBE_COUNT * 4));
+  const shapes: Cube[][] = [];
+  shapes[LAYOUT.digest] = buildDigest();
+  shapes[LAYOUT.sheet] = buildSheet(random);
+  shapes[LAYOUT.signature] = buildSignature(random);
+  shapes[LAYOUT.chain] = buildChain();
+  shapes[LAYOUT.envelope] = buildEnvelope(random);
+  shapes[LAYOUT.field] = buildField(random);
+
+  const stride = TEXELS_PER_CUBE * 4;
+  const data = new Float32Array(shapes.length * CUBE_COUNT * stride);
+  shapes.forEach((cubes, layout) => {
+    for (let i = 0; i < CUBE_COUNT; i++) {
+      // Spare cubes hide inside a used one, so they appear from the shape.
+      const spare = i >= cubes.length;
+      const cube = spare ? cubes[(i * 7) % cubes.length] : cubes[i];
+      const size = spare ? [0, 0, 0] : cube.size;
+      data.set(
+        [...cube.at, cube.tint, ...size, cube.angle ?? 0],
+        (layout * CUBE_COUNT + i) * stride,
+      );
+    }
+  });
+
   const seeds = new Float32Array(CUBE_COUNT * 2);
   for (let i = 0; i < CUBE_COUNT; i++) {
-    targets[LAYOUT.digest].set(digestPoint(i), i * 4);
-    targets[LAYOUT.sheet].set(sheetPoint(i), i * 4);
-    targets[LAYOUT.signature].set(signaturePoint(i), i * 4);
-    targets[LAYOUT.chain].set(chainPoint(i), i * 4);
-    targets[LAYOUT.envelope].set(envelopePoint(i), i * 4);
-    const tint = random();
-    targets[LAYOUT.field].set(
-      [random() * 2 - 1, random() * 2 - 1, random() * 2 - 1, tint < 0.12 ? 2 : tint < 0.5 ? 1 : 0],
-      i * 4,
-    );
     seeds[i * 2] = random();
     seeds[i * 2 + 1] = i < SIGNATURE_CUBES ? i / SIGNATURE_CUBES : random() * 0.3;
   }
-  return { targets, seeds };
+  return { data, seeds, used: shapes.map((cubes) => cubes.length) };
 };
 
 export interface BeveledBox {

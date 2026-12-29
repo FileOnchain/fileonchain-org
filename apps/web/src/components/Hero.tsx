@@ -94,7 +94,7 @@ interface RecentAnchorEvent {
  *   5. Live ledger ticker strip (real indexed anchors only)
  *   6. Stat row: networks live (registry) + live indexer totals;
  *      live tiles are dropped, not faked, while the indexer is empty
- *   7. Right side: `HeroSeal`, a live SHA-256 digest as 3D pillars (the
+ *   7. Right side: `HeroSeal`, a live SHA-256 digest as a 3D seal (the
  *      flat ChunkFlowVisual where WebGL or motion is off)
  */
 const Hero = ({

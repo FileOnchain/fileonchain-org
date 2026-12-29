@@ -1,6 +1,6 @@
 import { hexToBytes } from "@fileonchain/sdk";
 
-/** Bits in a SHA-256 digest, and pillars in the hero sculpture. */
+/** Bits in a SHA-256 digest, and blades in the hero seal. */
 export const DIGEST_BITS = 256;
 
 /** Digest hex to 256 zeros and ones, most significant bit first. */

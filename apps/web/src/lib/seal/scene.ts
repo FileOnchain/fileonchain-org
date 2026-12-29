@@ -4,8 +4,10 @@ import {
   DataTexture,
   DepthTexture,
   Euler,
+  FloatType,
   InstancedBufferAttribute,
   InstancedBufferGeometry,
+  LatheGeometry,
   LinearSRGBColorSpace,
   Matrix4,
   Mesh,
@@ -24,11 +26,12 @@ import {
   WebGLRenderTarget,
 } from "three";
 import { DIGEST_BITS, digestToBits } from "./digest";
-import { buildBeveledBox, buildSealGeometry, CUBE_COUNT, CUBE_SCALE } from "./layouts";
+import { buildBeveledBox, buildSealGeometry, CUBE_COUNT, PLINTH_Y } from "./layouts";
 import {
   fragmentShader,
   groundFragmentShader,
   groundVertexShader,
+  plinthVertexShader,
   shadowFragmentShader,
   vertexShader,
 } from "./shaders";
@@ -72,16 +75,34 @@ const MAX_PIXEL_RATIO = 2;
  */
 const FRONT_LIGHT = new Vector3(-0.55, 0.8, 0.5).normalize();
 const DIGEST_LIGHT = new Vector3(-0.78, 0.72, 0.02).normalize();
-/** Foot of the pillars in digest space, just under the lowest tile. */
-const GROUND_Y = -0.165;
+const PLINTH_HEIGHT = 0.075;
+const GROUND_Y = PLINTH_Y - PLINTH_HEIGHT;
+/** Must match `COLUMNS` in the vertex shader. */
+const SHAPE_COLUMNS = 128;
+
+/** Turned profile of the plinth: flat top, soft shoulder, slight waist. */
+const PLINTH_PROFILE: readonly (readonly [radius: number, drop: number])[] = [
+  [0, 0],
+  [0.99, 0],
+  [0.996, 0],
+  [1.008, 0.003],
+  [1.016, 0.01],
+  [1.018, 0.02],
+  [1.018, 0.03],
+  [1.004, 0.036],
+  [1.004, 0.042],
+  [1.02, 0.048],
+  [1.02, 0.068],
+  [1.012, 0.075],
+];
 
 /** Resting pose (pitch, yaw) and size per layout, indexed by `LAYOUT`. */
 const POSES: readonly { pitch: number; yaw: number; size: number }[] = [
-  { pitch: 0.66, yaw: 0.78, size: 0.95 },
+  { pitch: 0.8, yaw: 0, size: 0.9 },
   { pitch: -0.12, yaw: -0.5, size: 0.9 },
-  { pitch: -0.2, yaw: 0.42, size: 0.98 },
+  { pitch: -0.14, yaw: -0.38, size: 0.98 },
   { pitch: 0.42, yaw: -0.55, size: 0.98 },
-  { pitch: 0.1, yaw: -0.42, size: 0.92 },
+  { pitch: -0.12, yaw: -0.36, size: 0.94 },
   { pitch: 0, yaw: 0, size: 1 },
 ];
 
@@ -118,13 +139,20 @@ export const createSealScene = ({
   geometry.setAttribute("aCorner", corners);
   geometry.setAttribute("normal", new BufferAttribute(box.normals, 3));
   geometry.instanceCount = CUBE_COUNT;
-  const { targets, seeds } = buildSealGeometry();
-  ["aDigest", "aSheet", "aSignature", "aChain", "aEnvelope", "aField"].forEach((name, i) =>
-    geometry.setAttribute(name, new InstancedBufferAttribute(targets[i], 4)),
+  const { data, seeds } = buildSealGeometry();
+  const shapes = new DataTexture(
+    data,
+    SHAPE_COLUMNS,
+    data.length / 4 / SHAPE_COLUMNS,
+    RGBAFormat,
+    FloatType,
   );
+  shapes.minFilter = NearestFilter;
+  shapes.magFilter = NearestFilter;
+  shapes.needsUpdate = true;
   geometry.setAttribute("aSeed", new InstancedBufferAttribute(seeds, 2));
 
-  // Digest bits: r is the pillar height, g the heat of a recent flip ----
+  // Digest bits: r is the blade height, g the heat of a recent flip ----
   const texels = new Uint8Array(DIGEST_BITS * 4);
   const bits = new DataTexture(texels, 16, 16, RGBAFormat, UnsignedByteType);
   bits.minFilter = NearestFilter;
@@ -147,7 +175,8 @@ export const createSealScene = ({
     uMix: { value: 0 },
     uFromMatrix: { value: new Matrix4() },
     uToMatrix: { value: new Matrix4() },
-    uScales: { value: CUBE_SCALE.map((s) => new Vector3(...s)) },
+    uShapes: { value: shapes },
+    uSpin: { value: 0 },
     uBits: { value: bits },
     uHalfView: { value: new Vector2(1, 1) },
     uContentHalf: { value: 1 },
@@ -161,11 +190,12 @@ export const createSealScene = ({
     uPaper: { value: new Color() },
     uPrimary: { value: new Color() },
     uAccent: { value: new Color() },
-    uAmbient: { value: new Color() },
     uBackground: { value: new Color() },
-    uGloss: { value: 1 },
-    uFill: { value: 1 },
-    uCrevice: { value: 1 },
+    // The room the materials reflect, and the strength of its lights.
+    uSky: { value: new Color() },
+    uFloor: { value: new Color() },
+    uStudio: { value: 1 },
+    uKey: { value: 1 },
     uLightDirection: { value: FRONT_LIGHT.clone() },
     uLightMatrix: { value: new Matrix4() },
     uShadowMap: { value: shadowTarget.depthTexture },
@@ -188,6 +218,26 @@ export const createSealScene = ({
   const shadowMesh = new Mesh(geometry, shadowMaterial);
   shadowMesh.frustumCulled = false;
   shadowScene.add(shadowMesh);
+
+  const plinthGeometry = new LatheGeometry(
+    PLINTH_PROFILE.map(([radius, drop]) => new Vector2(radius, PLINTH_Y - drop)).reverse(),
+    160,
+  );
+  const plinthMaterial = new ShaderMaterial({ vertexShader: plinthVertexShader, fragmentShader, uniforms });
+  const plinthShadowMaterial = new ShaderMaterial({
+    vertexShader: plinthVertexShader,
+    fragmentShader: shadowFragmentShader,
+    uniforms: { ...uniforms, uShadowMap: { value: null } },
+    defines: { SHADOW_PASS: "" },
+  });
+  const plinth = new Mesh(plinthGeometry, plinthMaterial);
+  const plinthShadow = new Mesh(plinthGeometry, plinthShadowMaterial);
+  for (const disc of [plinth, plinthShadow]) {
+    disc.matrixAutoUpdate = false;
+    disc.frustumCulled = false;
+  }
+  scene.add(plinth);
+  shadowScene.add(plinthShadow);
 
   const groundGeometry = new PlaneGeometry(3.2, 3.2).rotateX(-Math.PI / 2).translate(0, GROUND_Y, 0);
   const groundMaterial = new ShaderMaterial({
@@ -241,20 +291,19 @@ export const createSealScene = ({
     read(uniforms.uAccent.value, "--accent");
     read(uniforms.uBackground.value, "--background");
     read(uniforms.uPaper.value, dark ? "--muted" : "--surface-elevated");
-    read(uniforms.uAmbient.value, "--primary");
-    read(uniforms.uGroundColor.value, dark ? "--background" : "--primary");
+    read(uniforms.uGroundColor.value, "--primary");
+    uniforms.uGroundColor.value.multiplyScalar(dark ? 0.06 : 0.3);
     if (dark) {
-      uniforms.uPaper.value.lerp(uniforms.uBackground.value, 0.5);
-      uniforms.uGroundColor.value.multiplyScalar(0.3);
+      uniforms.uPaper.value.lerp(uniforms.uBackground.value, 0.62);
+      uniforms.uSky.value.setRGB(0.42, 0.52, 0.8, LinearSRGBColorSpace);
+      uniforms.uFloor.value.setRGB(0.07, 0.09, 0.17, LinearSRGBColorSpace);
     } else {
-      // Shadows on paper are cool and light, never gray.
-      uniforms.uAmbient.value.lerp(uniforms.uBackground.value, 0.62);
-      uniforms.uGroundColor.value.multiplyScalar(0.45);
+      uniforms.uSky.value.setRGB(1, 1, 1, LinearSRGBColorSpace);
+      uniforms.uFloor.value.setRGB(0.5, 0.56, 0.72, LinearSRGBColorSpace);
     }
-    uniforms.uGloss.value = dark ? 0.7 : 0.9;
-    uniforms.uFill.value = dark ? 0.62 : 0.78;
-    uniforms.uCrevice.value = dark ? 0.5 : 0.8;
-    groundAlpha = dark ? 0.75 : 0.3;
+    uniforms.uStudio.value = dark ? 1.5 : 1.25;
+    uniforms.uKey.value = dark ? 0.95 : 0.5;
+    groundAlpha = dark ? 0.8 : 0.34;
     dirty = true;
   };
   refreshColors();
@@ -276,9 +325,9 @@ export const createSealScene = ({
     const pose = POSES[layout];
     const [x, y] = toWorld(rect.left + rect.width / 2, rect.top + rect.height / 2);
     const radius = (Math.min(rect.width, rect.height * 1.25) / 2) * unitsPerPixel * pose.size;
-    // The digest is a turntable; flat shapes sway so they stay readable.
+    // The seal's rings turn on their own (uSpin); flat shapes sway.
     const yaw =
-      layout === LAYOUT.digest ? pose.yaw + spin : pose.yaw + Math.sin(time * 0.5) * 0.12 + nudge;
+      layout === LAYOUT.digest ? pose.yaw : pose.yaw + Math.sin(time * 0.5) * 0.12 + nudge;
     euler.set(pose.pitch + tilt.y * 0.16, yaw + tilt.x * 0.2, 0, "XYZ");
     out.compose(position.set(x, y, 0), quaternion.setFromEuler(euler), scale.setScalar(radius));
     return radius;
@@ -351,9 +400,10 @@ export const createSealScene = ({
     uniforms.uIntro.value = damp(uniforms.uIntro.value, 1, 2.2, dt);
     uniforms.uPulse.value.z += dt;
 
-    spinVelocity = damp(spinVelocity, 0.14, 1.8, dt);
+    spinVelocity = damp(spinVelocity, 0.09, 1.8, dt);
     spin += spinVelocity * dt;
     nudge = damp(nudge, 0, 1.5, dt);
+    uniforms.uSpin.value = spin;
 
     const [px, py] = toWorld(pointer.x, pointer.y);
     const p = uniforms.uPointer.value;
@@ -399,6 +449,13 @@ export const createSealScene = ({
 
     ground.matrix.copy(digestIsFrom ? uniforms.uFromMatrix.value : uniforms.uToMatrix.value);
     ground.matrixWorldNeedsUpdate = true;
+    // The plinth opens from its center as the blades arrive on it.
+    const open = standing * standing * (3 - 2 * standing) * uniforms.uIntro.value;
+    for (const disc of [plinth, plinthShadow]) {
+      disc.visible = open > 0.01;
+      disc.matrix.copy(ground.matrix).scale(scale.set(open, 1, open));
+      disc.matrixWorldNeedsUpdate = true;
+    }
     uniforms.uGroundAlpha.value = groundAlpha * standing * standing * uniforms.uIntro.value;
     ground.visible = standing > 0;
 
@@ -427,8 +484,8 @@ export const createSealScene = ({
       const next = digestToBits(hex);
       for (let i = 0; i < DIGEST_BITS; i++) {
         if (next[i] === goal[i]) continue;
-        // Flips travel outward from the middle of the slab.
-        delays[i] = 0.001 + Math.hypot((i % 16) - 7.5, Math.floor(i / 16) - 7.5) * 0.028;
+        // Bits run ring by ring, so flips travel outward from the hub.
+        delays[i] = 0.001 + (i / DIGEST_BITS) * 0.35;
       }
       goal = next;
       bitsMoving = true;
@@ -451,6 +508,10 @@ export const createSealScene = ({
       material.dispose();
       shadowMaterial.dispose();
       shadowTarget.dispose();
+      shapes.dispose();
+      plinthGeometry.dispose();
+      plinthMaterial.dispose();
+      plinthShadowMaterial.dispose();
       groundGeometry.dispose();
       groundMaterial.dispose();
       bits.dispose();

@@ -5,10 +5,10 @@ import ChunkFlowVisual from "@/components/ChunkFlowVisual";
 import { useSealStates } from "@/states/seal";
 
 /**
- * HeroSeal, the hero figure: 256 pillars, one per bit of a real SHA-256
- * digest. The visitor types, the text is hashed in this tab, and the
- * pillars whose bits changed move. This component is the stage and the
- * controls; `SealCanvas` paints the pillars behind it. Without WebGL or
+ * HeroSeal, the hero figure: a turned seal whose 256 blades are the bits
+ * of a real SHA-256 digest, in four rings. The visitor types, the text is hashed in this tab, and the
+ * blades whose bits changed move. This component is the stage and the
+ * controls; `SealCanvas` paints the seal behind it. Without WebGL or
  * with reduced motion the flat pipeline diagram takes the stage and the
  * input still hashes.
  */
@@ -55,7 +55,7 @@ const HeroSeal = () => {
         </div>
         <p aria-live="polite" className="mt-2 text-xs leading-relaxed text-muted">
           {changedBits === null
-            ? `Your text's SHA-256: 256 bits${mode === "static" ? "" : ", one pillar each"}.`
+            ? `Your text's SHA-256: 256 bits${mode === "static" ? "" : ", one blade each"}.`
             : `${changedBits} of 256 bits changed.`}{" "}
           Hashed in this tab, never sent.
         </p>
