@@ -4,6 +4,7 @@
  * current chapter. All motion happens here; the CPU only moves uniforms.
  */
 export const vertexShader = /* glsl */ `
+  attribute vec3 aCorner;
   attribute vec4 aDigest;
   attribute vec4 aSheet;
   attribute vec4 aSignature;
@@ -28,12 +29,16 @@ export const vertexShader = /* glsl */ `
   uniform float uRadius;
   uniform vec3 uPulse;
   uniform float uIntro;
+  uniform mat4 uLightMatrix;
 
   varying vec3 vNormal;
-  varying vec2 vUv;
+  varying vec3 vWorld;
+  varying vec3 vLight;
   varying float vTint;
   varying float vHeat;
-  varying float vShade;
+  varying float vTone;
+  varying float vPillar;
+  varying float vRise;
   varying float vFade;
 
   const float PI = 3.14159265;
@@ -46,10 +51,10 @@ export const vertexShader = /* glsl */ `
 
   // Fills center (world), size, tint, heat and shade for one layout.
   void place(int id, mat4 frame, out vec3 center, out vec3 size, out float tint,
-             out float heat, out float shade, out float fade) {
+             out float heat, out float pillar, out float fade) {
     size = uScales[id];
     heat = 0.0;
-    shade = 1.0;
+    pillar = 0.0;
     fade = 0.0;
     if (id == 5) {
       // Dust: lives in the viewport, not on a stage. Near cubes scroll faster.
@@ -71,15 +76,18 @@ export const vertexShader = /* glsl */ `
     }
     vec3 local;
     if (id == 0) {
-      int pillar = gl_InstanceID / 12;
-      vec4 bit = texelFetch(uBits, ivec2(pillar % 16, pillar / 16), 0);
-      float height = mix(2.0, 12.0, bit.r) * uIntro;
-      local = aDigest.xyz;
-      local.y += sin(uTime * 1.1 + local.x * 3.0 + local.z * 2.2) * 0.018;
-      size *= clamp(height - aDigest.w, 0.0, 1.0);
-      tint = bit.r * smoothstep(1.0, 9.0, aDigest.w);
+      int id256 = gl_InstanceID / 12;
+      vec4 bit = texelFetch(uBits, ivec2(id256 % 16, id256 / 16), 0);
+      // A one stands tall, a zero stays a low tile. The small variation
+      // between tall pillars is only there to make a skyline.
+      float vary = fract(sin(float(id256) * 12.9898) * 43758.5453);
+      float height = mix(0.06, 0.17 + vary * vary * 0.34, bit.r * uIntro);
+      height += sin(uTime * 1.1 + aDigest.x * 3.0 + aDigest.z * 2.2) * 0.012 * bit.r;
+      local = vec3(aDigest.x, -0.16 + height * mix(aDigest.y, 0.5, aDigest.w), aDigest.z);
+      size = vec3(size.x, height, size.z) * aDigest.w;
+      tint = bit.r;
       heat = bit.g;
-      shade = mix(0.6, 1.0, smoothstep(0.0, 8.0, aDigest.w));
+      pillar = 1.0;
     } else {
       vec4 target = id == 1 ? aSheet : id == 2 ? aSignature : id == 3 ? aChain : aEnvelope;
       local = target.xyz;
@@ -91,9 +99,9 @@ export const vertexShader = /* glsl */ `
 
   void main() {
     vec3 a, b, sizeA, sizeB;
-    float tintA, tintB, heatA, heatB, shadeA, shadeB, fadeA, fadeB;
-    place(uFrom, uFromMatrix, a, sizeA, tintA, heatA, shadeA, fadeA);
-    place(uTo, uToMatrix, b, sizeB, tintB, heatB, shadeB, fadeB);
+    float tintA, tintB, heatA, heatB, pillarA, pillarB, fadeA, fadeB;
+    place(uFrom, uFromMatrix, a, sizeA, tintA, heatA, pillarA, fadeA);
+    place(uTo, uToMatrix, b, sizeB, tintB, heatB, pillarB, fadeB);
 
     // The signature is written, so its cubes leave in stroke order.
     float order = uTo == 2 ? aSeed.y : aSeed.x;
@@ -125,15 +133,43 @@ export const vertexShader = /* glsl */ `
     mat3 frame = t < 0.5 ? frameA : frameB;
     mat3 turn = frame * tumble;
 
+    // Constant-radius bevel: inset the corner, then push out by the normal.
+    float bevel = min(size.x, min(size.y, size.z)) * 0.17;
+    vec3 world = center + turn * (aCorner * (size * 0.5 - bevel) + normal * bevel);
+
     vNormal = turn * normal;
-    vUv = uv;
+    vWorld = world;
+    vLight = (uLightMatrix * vec4(world + vNormal * uRadius * 0.012, 1.0)).xyz * 0.5 + 0.5;
     vTint = mix(tintA, tintB, t);
-    vHeat = clamp(mix(heatA, heatB, t) + wave * 0.9 + push * 0.12, 0.0, 1.0);
-    vShade = mix(shadeA, shadeB, t);
+    vHeat = clamp(mix(heatA, heatB, t) + wave * 0.9 + push * 0.1, 0.0, 1.0);
+    vTone = fract(aSeed.x * 7.0 + float(gl_InstanceID / 12) * 0.618);
+    vPillar = mix(pillarA, pillarB, t);
+    vRise = aCorner.y * 0.5 + 0.5;
     vFade = mix(fadeA, fadeB, t);
 
-    vec3 world = center + turn * (position * size);
+#ifdef SHADOW_PASS
+    gl_Position = uLightMatrix * vec4(world, 1.0);
+#else
     gl_Position = projectionMatrix * viewMatrix * vec4(world, 1.0);
+#endif
+  }
+`;
+
+/** Soft shadow lookup shared by the cubes and the ground under them. */
+const shadowLookup = /* glsl */ `
+  uniform highp sampler2D uShadowMap;
+
+  // 0 in shadow, 1 lit. Sixteen taps on a spiral, turned per pixel.
+  float lit(vec3 at, float spread) {
+    if (any(lessThan(at, vec3(0.0))) || any(greaterThan(at, vec3(1.0)))) return 1.0;
+    float turn = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 6.2831853;
+    float sum = 0.0;
+    for (int i = 0; i < 16; i++) {
+      float r = sqrt((float(i) + 0.5) / 16.0) * spread;
+      float a = float(i) * 2.3999632 + turn;
+      sum += step(at.z, texture2D(uShadowMap, at.xy + vec2(cos(a), sin(a)) * r).r);
+    }
+    return sum / 16.0;
   }
 `;
 
@@ -141,31 +177,90 @@ export const fragmentShader = /* glsl */ `
   uniform vec3 uPaper;
   uniform vec3 uPrimary;
   uniform vec3 uAccent;
-  uniform vec3 uShadow;
+  uniform vec3 uAmbient;
   uniform vec3 uBackground;
+  uniform vec3 uLightDirection;
+  uniform float uGloss;
+  uniform float uFill;
+  uniform float uCrevice;
 
   varying vec3 vNormal;
-  varying vec2 vUv;
+  varying vec3 vWorld;
+  varying vec3 vLight;
   varying float vTint;
   varying float vHeat;
-  varying float vShade;
+  varying float vTone;
+  varying float vPillar;
+  varying float vRise;
   varying float vFade;
+
+  ${shadowLookup}
+
+  vec3 toLinear(vec3 c) { return pow(c, vec3(2.2)); }
 
   void main() {
     vec3 normal = normalize(vNormal);
-    float key = max(dot(normal, normalize(vec3(-0.45, 0.85, 0.6))), 0.0);
-    float fill = max(dot(normal, normalize(vec3(0.7, 0.1, 0.5))), 0.0);
-    float light = (0.42 + key * 0.62 + fill * 0.2) * vShade;
+    vec3 view = normalize(cameraPosition - vWorld);
+    vec3 paper = toLinear(uPaper);
+    vec3 primary = toLinear(uPrimary);
 
-    vec3 base = mix(uPaper, uPrimary, clamp(vTint, 0.0, 1.0));
-    base = mix(base, uAccent, clamp(max(vTint - 1.0, vHeat), 0.0, 1.0));
-    vec3 color = mix(uShadow, base, clamp(light, 0.0, 1.0)) + base * max(light - 1.0, 0.0) * 0.6;
+    // Pillars run from paper at the foot to full color at the cap. Tones
+    // shift toward sky, not toward white, which would turn them lavender.
+    vec3 sky3 = primary * vec3(1.0, 1.9, 1.25) + vec3(0.0, 0.03, 0.04);
+    vec3 tone = mix(primary, sky3, vTone * vTone * vPillar);
+    float amount = clamp(vTint, 0.0, 1.0) * mix(1.0, smoothstep(0.1, 0.75, vRise), vPillar);
+    vec3 base = mix(paper, tone, amount);
+    base = mix(base, toLinear(uAccent), clamp(max(vTint - 1.0, smoothstep(0.12, 0.5, vHeat)), 0.0, 1.0));
 
-    // A machined edge, so touching cubes still read as separate.
-    vec2 rim = min(vUv, 1.0 - vUv);
-    float edge = 1.0 - smoothstep(0.0, 0.09, min(rim.x, rim.y));
-    color = mix(color, color * 1.18 + 0.02, edge * 0.5);
+    // Key light with shadow, over a sky-to-ground ambient.
+    float facing = dot(normal, uLightDirection);
+    float key = max(facing, 0.0) * mix(lit(vLight, 0.006), 1.0, vFade);
+    float sky = normal.y * 0.5 + 0.5;
+    float crevice = mix(1.0, mix(uCrevice, 1.0, vRise), vPillar);
+    vec3 ambient = mix(toLinear(uAmbient), vec3(1.0), 0.35 + 0.5 * sky) * crevice;
+    vec3 color = base * (ambient * uFill + key * 0.55);
 
+    // Satin finish: a tight highlight, plus a soft sheen at grazing angles.
+    vec3 halfway = normalize(uLightDirection + view);
+    float shine = pow(max(dot(normal, halfway), 0.0), 60.0) * key;
+    float fresnel = pow(1.0 - max(dot(normal, view), 0.0), 4.0);
+    color += (shine * 0.55 + fresnel * 0.16 * crevice) * uGloss;
+
+    color = pow(clamp(color, 0.0, 1.0), vec3(1.0 / 2.2));
     gl_FragColor = vec4(mix(color, uBackground, vFade), 1.0);
+  }
+`;
+
+/** Depth only; the shadow target's depth texture is what gets read. */
+export const shadowFragmentShader = /* glsl */ `
+  void main() { gl_FragColor = vec4(1.0); }
+`;
+
+/** The surface the digest stands on: invisible except for its shadow. */
+export const groundVertexShader = /* glsl */ `
+  uniform mat4 uLightMatrix;
+  varying vec3 vLight;
+  varying vec2 vPlane;
+  void main() {
+    vec4 world = modelMatrix * vec4(position, 1.0);
+    vPlane = position.xz;
+    vLight = (uLightMatrix * world).xyz * 0.5 + 0.5;
+    gl_Position = projectionMatrix * viewMatrix * world;
+  }
+`;
+
+export const groundFragmentShader = /* glsl */ `
+  uniform vec3 uGroundColor;
+  uniform float uGroundAlpha;
+  varying vec3 vLight;
+  varying vec2 vPlane;
+  ${shadowLookup}
+  void main() {
+    // A cast shadow, plus the contact darkening right under the slab.
+    float thrown = 1.0 - lit(vLight, 0.035);
+    vec2 past = max(abs(vPlane) - 0.72, 0.0);
+    float contact = exp(-dot(past, past) * 60.0) * 0.45;
+    float fade = 1.0 - smoothstep(0.9, 1.5, length(vPlane));
+    gl_FragColor = vec4(uGroundColor, max(thrown, contact) * fade * uGroundAlpha);
   }
 `;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { sha256HexUtf8 } from "@fileonchain/sdk";
 import { countChangedBits, digestToBits } from "../src/lib/seal/digest";
-import { buildSealGeometry, CUBE_COUNT, CUBE_SCALE } from "../src/lib/seal/layouts";
+import { buildBeveledBox, buildSealGeometry, CUBE_COUNT, CUBE_SCALE } from "../src/lib/seal/layouts";
 import { chapterFor, LAST_CHAPTER, LAYOUT, plateau, STORY_PANELS } from "../src/lib/seal/timeline";
 
 describe("seal digest", () => {
@@ -29,6 +29,28 @@ describe("seal layouts", () => {
         const reach = Math.max(...target.subarray(i, i + 3).map(Math.abs));
         expect(reach).toBeLessThanOrEqual(1.15);
       }
+    }
+  });
+});
+
+describe("beveled box", () => {
+  it("winds every triangle outward", () => {
+    const { corners, normals, index } = buildBeveledBox();
+    expect(index).toHaveLength(108 * 3);
+    const at = (i: number) =>
+      [0, 1, 2].map((axis) => corners[i * 3 + axis] * 0.4 + normals[i * 3 + axis] * 0.1);
+    for (let t = 0; t < index.length; t += 3) {
+      const [a, b, c] = [at(index[t]), at(index[t + 1]), at(index[t + 2])];
+      const e1 = b.map((n, i) => n - a[i]);
+      const e2 = c.map((n, i) => n - a[i]);
+      const cross = [
+        e1[1] * e2[2] - e1[2] * e2[1],
+        e1[2] * e2[0] - e1[0] * e2[2],
+        e1[0] * e2[1] - e1[1] * e2[0],
+      ];
+      const outward = cross.reduce((sum, n, i) => sum + n * (a[i] + b[i] + c[i]), 0);
+      // Bevel corners pinch to a point, so a zero-area triangle is fine.
+      expect(outward).toBeGreaterThanOrEqual(-1e-6);
     }
   });
 });

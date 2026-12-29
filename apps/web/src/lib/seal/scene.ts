@@ -1,7 +1,8 @@
 import {
-  BoxGeometry,
+  BufferAttribute,
   Color,
   DataTexture,
+  DepthTexture,
   Euler,
   InstancedBufferAttribute,
   InstancedBufferGeometry,
@@ -9,7 +10,9 @@ import {
   Matrix4,
   Mesh,
   NearestFilter,
+  OrthographicCamera,
   PerspectiveCamera,
+  PlaneGeometry,
   Quaternion,
   RGBAFormat,
   Scene,
@@ -18,10 +21,17 @@ import {
   Vector2,
   Vector3,
   WebGLRenderer,
+  WebGLRenderTarget,
 } from "three";
 import { DIGEST_BITS, digestToBits } from "./digest";
-import { buildSealGeometry, CUBE_COUNT, CUBE_SCALE } from "./layouts";
-import { fragmentShader, vertexShader } from "./shaders";
+import { buildBeveledBox, buildSealGeometry, CUBE_COUNT, CUBE_SCALE } from "./layouts";
+import {
+  fragmentShader,
+  groundFragmentShader,
+  groundVertexShader,
+  shadowFragmentShader,
+  vertexShader,
+} from "./shaders";
 import { CHAPTERS, chapterFor, LAST_CHAPTER, LAYOUT } from "./timeline";
 
 /**
@@ -55,11 +65,19 @@ const FIELD_OF_VIEW = 26;
 const CAMERA_DISTANCE = 12;
 /** The homepage column (`max-w-6xl`), which the dust stays out of. */
 const CONTENT_WIDTH = 1152;
-const MAX_PIXEL_RATIO = 1.75;
+const MAX_PIXEL_RATIO = 2;
+/**
+ * Directions to the key light. Flat shapes are lit over the viewer's left
+ * shoulder; the digest from behind left, so its shadow falls toward us.
+ */
+const FRONT_LIGHT = new Vector3(-0.55, 0.8, 0.5).normalize();
+const DIGEST_LIGHT = new Vector3(-0.78, 0.72, 0.02).normalize();
+/** Foot of the pillars in digest space, just under the lowest tile. */
+const GROUND_Y = -0.165;
 
 /** Resting pose (pitch, yaw) and size per layout, indexed by `LAYOUT`. */
 const POSES: readonly { pitch: number; yaw: number; size: number }[] = [
-  { pitch: 0.66, yaw: 0.78, size: 0.88 },
+  { pitch: 0.66, yaw: 0.78, size: 0.95 },
   { pitch: -0.12, yaw: -0.5, size: 0.9 },
   { pitch: -0.2, yaw: 0.42, size: 0.98 },
   { pitch: 0.42, yaw: -0.55, size: 0.98 },
@@ -91,12 +109,14 @@ export const createSealScene = ({
   camera.position.z = CAMERA_DISTANCE;
 
   // Geometry -----------------------------------------------------------
-  const box = new BoxGeometry(1, 1, 1);
+  const box = buildBeveledBox();
   const geometry = new InstancedBufferGeometry();
-  geometry.index = box.index;
-  geometry.setAttribute("position", box.getAttribute("position"));
-  geometry.setAttribute("normal", box.getAttribute("normal"));
-  geometry.setAttribute("uv", box.getAttribute("uv"));
+  geometry.setIndex(box.index);
+  // `position` is unused by the shader; three wants one to draw.
+  const corners = new BufferAttribute(box.corners, 3);
+  geometry.setAttribute("position", corners);
+  geometry.setAttribute("aCorner", corners);
+  geometry.setAttribute("normal", new BufferAttribute(box.normals, 3));
   geometry.instanceCount = CUBE_COUNT;
   const { targets, seeds } = buildSealGeometry();
   ["aDigest", "aSheet", "aSignature", "aChain", "aEnvelope", "aField"].forEach((name, i) =>
@@ -114,6 +134,12 @@ export const createSealScene = ({
   const delays = new Float32Array(DIGEST_BITS);
   let goal = digestToBits(digest);
   let bitsMoving = true;
+
+  // Shadows: the cubes are drawn once from the light into a depth texture.
+  const shadowSize = window.innerWidth < 768 ? 1024 : 2048;
+  const shadowTarget = new WebGLRenderTarget(shadowSize, shadowSize);
+  shadowTarget.depthTexture = new DepthTexture(shadowSize, shadowSize);
+  const lightCamera = new OrthographicCamera();
 
   const uniforms = {
     uFrom: { value: 0 },
@@ -135,13 +161,46 @@ export const createSealScene = ({
     uPaper: { value: new Color() },
     uPrimary: { value: new Color() },
     uAccent: { value: new Color() },
-    uShadow: { value: new Color() },
+    uAmbient: { value: new Color() },
     uBackground: { value: new Color() },
+    uGloss: { value: 1 },
+    uFill: { value: 1 },
+    uCrevice: { value: 1 },
+    uLightDirection: { value: FRONT_LIGHT.clone() },
+    uLightMatrix: { value: new Matrix4() },
+    uShadowMap: { value: shadowTarget.depthTexture },
+    uGroundColor: { value: new Color() },
+    uGroundAlpha: { value: 0 },
   };
   const material = new ShaderMaterial({ vertexShader, fragmentShader, uniforms });
   const mesh = new Mesh(geometry, material);
   mesh.frustumCulled = false;
   scene.add(mesh);
+
+  // Its own scene, so the map is never read while it is being written.
+  const shadowScene = new Scene();
+  const shadowMaterial = new ShaderMaterial({
+    vertexShader,
+    fragmentShader: shadowFragmentShader,
+    uniforms: { ...uniforms, uShadowMap: { value: null } },
+    defines: { SHADOW_PASS: "" },
+  });
+  const shadowMesh = new Mesh(geometry, shadowMaterial);
+  shadowMesh.frustumCulled = false;
+  shadowScene.add(shadowMesh);
+
+  const groundGeometry = new PlaneGeometry(3.2, 3.2).rotateX(-Math.PI / 2).translate(0, GROUND_Y, 0);
+  const groundMaterial = new ShaderMaterial({
+    vertexShader: groundVertexShader,
+    fragmentShader: groundFragmentShader,
+    uniforms,
+    transparent: true,
+    depthWrite: false,
+  });
+  const ground = new Mesh(groundGeometry, groundMaterial);
+  ground.matrixAutoUpdate = false;
+  ground.frustumCulled = false;
+  scene.add(ground);
 
   // Size ---------------------------------------------------------------
   let width = 1;
@@ -170,6 +229,7 @@ export const createSealScene = ({
     (height / 2 - y) * unitsPerPixel,
   ];
 
+  let groundAlpha = 0;
   const refreshColors = () => {
     const css = getComputedStyle(document.documentElement);
     // The shader writes display values straight out, so skip the
@@ -181,13 +241,20 @@ export const createSealScene = ({
     read(uniforms.uAccent.value, "--accent");
     read(uniforms.uBackground.value, "--background");
     read(uniforms.uPaper.value, dark ? "--muted" : "--surface-elevated");
-    read(uniforms.uShadow.value, "--foreground");
+    read(uniforms.uAmbient.value, "--primary");
+    read(uniforms.uGroundColor.value, dark ? "--background" : "--primary");
     if (dark) {
-      uniforms.uPaper.value.lerp(uniforms.uBackground.value, 0.55);
-      uniforms.uShadow.value.copy(uniforms.uBackground.value);
+      uniforms.uPaper.value.lerp(uniforms.uBackground.value, 0.5);
+      uniforms.uGroundColor.value.multiplyScalar(0.3);
     } else {
-      uniforms.uShadow.value.lerp(uniforms.uBackground.value, 0.45);
+      // Shadows on paper are cool and light, never gray.
+      uniforms.uAmbient.value.lerp(uniforms.uBackground.value, 0.62);
+      uniforms.uGroundColor.value.multiplyScalar(0.45);
     }
+    uniforms.uGloss.value = dark ? 0.7 : 0.9;
+    uniforms.uFill.value = dark ? 0.62 : 0.78;
+    uniforms.uCrevice.value = dark ? 0.5 : 0.8;
+    groundAlpha = dark ? 0.75 : 0.3;
     dirty = true;
   };
   refreshColors();
@@ -197,6 +264,7 @@ export const createSealScene = ({
   const quaternion = new Quaternion();
   const position = new Vector3();
   const scale = new Vector3();
+  const lightAt = new Vector3();
   let spin = 0;
   let spinVelocity = 0;
   let nudge = 0;
@@ -304,7 +372,43 @@ export const createSealScene = ({
     const toRadius = poseChapter(from + 1, heroRect, stageRect, time, uniforms.uToMatrix.value);
     uniforms.uRadius.value = fromRadius + (toRadius - fromRadius) * mix;
 
+    // The dust field has no stage; light whichever end of the morph does.
+    const solidFrom = CHAPTERS[from] !== LAYOUT.field;
+    const solidTo = CHAPTERS[from + 1] !== LAYOUT.field;
+    lightAt.setFromMatrixPosition(uniforms.uFromMatrix.value);
+    if (!solidFrom) lightAt.setFromMatrixPosition(uniforms.uToMatrix.value);
+    else if (solidTo) lightAt.lerp(position.setFromMatrixPosition(uniforms.uToMatrix.value), mix);
+    // Only the digest stands on something; the other shapes float.
+    const digestIsFrom = CHAPTERS[from] === LAYOUT.digest;
+    const standing = digestIsFrom ? 1 - mix : CHAPTERS[from + 1] === LAYOUT.digest ? mix : 0;
+    const light = uniforms.uLightDirection.value;
+    light.lerpVectors(FRONT_LIGHT, DIGEST_LIGHT, standing).normalize();
+    const reach = uniforms.uRadius.value * 1.5;
+    lightCamera.left = lightCamera.bottom = -reach;
+    lightCamera.right = lightCamera.top = reach;
+    lightCamera.near = 0;
+    lightCamera.far = reach * 4;
+    lightCamera.position.copy(lightAt).addScaledVector(light, reach * 2);
+    lightCamera.lookAt(lightAt);
+    lightCamera.updateMatrixWorld();
+    lightCamera.updateProjectionMatrix();
+    uniforms.uLightMatrix.value.multiplyMatrices(
+      lightCamera.projectionMatrix,
+      lightCamera.matrixWorldInverse,
+    );
+
+    ground.matrix.copy(digestIsFrom ? uniforms.uFromMatrix.value : uniforms.uToMatrix.value);
+    ground.matrixWorldNeedsUpdate = true;
+    uniforms.uGroundAlpha.value = groundAlpha * standing * standing * uniforms.uIntro.value;
+    ground.visible = standing > 0;
+
     if (bitsMoving) updateBits(dt);
+    if (solidFrom || solidTo) {
+      renderer.setRenderTarget(shadowTarget);
+      renderer.clear();
+      renderer.render(shadowScene, lightCamera);
+      renderer.setRenderTarget(null);
+    }
     renderer.render(scene, camera);
   };
   frame = requestAnimationFrame(tick);
@@ -344,8 +448,11 @@ export const createSealScene = ({
       cancelAnimationFrame(frame);
       observer.disconnect();
       geometry.dispose();
-      box.dispose();
       material.dispose();
+      shadowMaterial.dispose();
+      shadowTarget.dispose();
+      groundGeometry.dispose();
+      groundMaterial.dispose();
       bits.dispose();
       renderer.dispose();
     },
