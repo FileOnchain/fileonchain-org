@@ -1,18 +1,24 @@
 "use client";
 
 import * as React from "react";
-import { motion, type HTMLMotionProps, type Variants } from "motion/react";
+import {
+  motion,
+  useInView,
+  useReducedMotion,
+  type HTMLMotionProps,
+  type Variants,
+} from "motion/react";
 import { cn } from "@/lib/cn";
 
 /* --------------------------------------------------------------------------
- * ScrollReveal — small wrapper that fades + lifts children into view as the
- * user scrolls them into the viewport. Uses `whileInView` from framer-motion
- * with `once: true` so the reveal feels one-shot (no re-animation on scroll
- * back). Respects prefers-reduced-motion through framer's `MotionConfig`
- * configured at the layout level.
+ * ScrollReveal, small wrapper that lifts children into view as the user
+ * scrolls to them. One-shot by default.
  *
- * Variants are matched to the hero's stagger language so the two reads feel
- * coordinated.
+ * The server always renders the visible state, so copy never depends on
+ * JavaScript. After hydration, sections still below the fold are hidden in
+ * the same frame (nobody can see that) and play their entrance when they
+ * arrive. Sections already on screen, and visitors who prefer reduced
+ * motion, are left alone.
  * ------------------------------------------------------------------------ */
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
@@ -27,19 +33,12 @@ const containerVariants: Variants = {
   },
 };
 
-/**
- * `itemVariants` uses `opacity: 1` as the SSR-rendered visible state so
- * that sections stay readable even if framer-motion fails to hydrate
- * (e.g. when a chunk 404s in dev). When JS DOES run, the variant chain
- * `hidden` -> `show` runs and the entrance animation plays once.
- */
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 12, filter: "blur(6px)" },
+  hidden: { opacity: 0, y: 28, transition: { duration: 0 } },
   show: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.5, ease: EASE_OUT },
+    transition: { duration: 0.7, ease: EASE_OUT },
   },
 };
 
@@ -66,12 +65,22 @@ export const ScrollReveal = ({
   ...rest
 }: ScrollRevealProps) => {
   const Comp = motion[as] as typeof motion.div;
+  const ref = React.useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once, amount });
+  const reducedMotion = useReducedMotion();
+  const [armed, setArmed] = React.useState(false);
+
+  React.useEffect(() => {
+    const top = ref.current?.getBoundingClientRect().top ?? 0;
+    if (!reducedMotion && top > window.innerHeight) setArmed(true);
+  }, [reducedMotion]);
+
   return (
     <Comp
+      ref={ref}
       initial={false}
-      whileInView="show"
-      viewport={{ once, amount }}
-      variants={stagger ? containerVariants : undefined}
+      animate={armed && !inView ? "hidden" : "show"}
+      variants={stagger ? containerVariants : itemVariants}
       className={cn(className)}
       {...rest}
     >
