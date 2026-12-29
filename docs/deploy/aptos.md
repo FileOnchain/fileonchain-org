@@ -5,7 +5,8 @@ Publishes the `fileonchain::file_registry` Move module from
 
 ## Prerequisites
 
-- Aptos CLI installed (`aptos --version`).
+- Aptos CLI 9.7.0 or newer installed (`aptos --version`); older ones cannot
+  compile the framework revision pinned in `contracts/aptos/Move.toml`.
 - `aptos move test --dev` passing in `contracts/aptos/`.
 
 ## Set up a profile and fund it
