@@ -340,6 +340,14 @@ semver ranges. Repo-level Claude Code skills live in `.claude/skills/`
   (Nav, Footer, PageShell), and feature folders (`explorer/`, `cache/`,
   `donations/`, `chain/`, `upload/`, `onboarding/`, `registry/`). Bare files in
   `components/` are page sections (Hero, HowItWorks, …).
+  `seal/` is the homepage 3D layer: `SealCanvas` (one fixed WebGL canvas,
+  mounted by `HomeContent`) follows the DOM stages marked `data-seal`
+  (hero figure, pinned `HowItWorks` story). Pure parts live in
+  `lib/seal/{digest,layouts,timeline}.ts` (tested in `test/seal.test.ts`);
+  `lib/seal/scene.ts` imports three.js and must only ever be loaded with a
+  dynamic `import()`. `useSealStates` holds the typed text, its digest, and
+  the mode (`static` = no WebGL2, reduced motion, or data saver, which
+  shows `ChunkFlowVisual`).
 - **`src/hooks/`** — one wallet hook per family (`use<Family>Wallet` for all
   twelve; injected providers, SSR-safe, chain SDKs dynamic-imported) plus
   `useWallet`, `useChain`, `useFileUploader`, `useWalletProof`,

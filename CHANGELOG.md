@@ -20,6 +20,12 @@ format regular:
 
 ### Webapp
 
+- The homepage hero is now a live 3D digest: type any text and 256 pillars
+  redraw its real SHA-256, hashed in the browser. Scrolling on, the same
+  cubes become the sheet, digest, signature, chain, and envelope of a pinned
+  pipeline story. Reduced motion, data saver, and browsers without WebGL2
+  keep the flat diagram, and three.js loads only after the page is idle
+- Section entrances on the homepage play again as you scroll to them
 - New `/guides`: six step-by-step guides on proving a file existed on a
   date, storing a file on a blockchain, checking evidence offline, reading
   a report, sealing a GitHub release, and timestamping many files at once
