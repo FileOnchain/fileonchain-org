@@ -44,6 +44,12 @@ const nextConfig: NextConfig = {
       "../../docs/integrations/status.md",
     ],
   },
+  // Browsers and crawlers request `/favicon.ico` at the root whatever the
+  // icon links say; the file lives under `public/favicon/`, so without this
+  // the root path is a 404.
+  async rewrites() {
+    return [{ source: "/favicon.ico", destination: "/favicon/favicon.ico" }];
+  },
   // The SDK packages are consumed straight from their TypeScript sources in
   // the workspace, so every package the @fileonchain/sdk umbrella re-exports
   // must be listed here too.
