@@ -50,6 +50,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - name: Check that openapi.json matches the API routes
+        run: pnpm --filter @fileonchain/web exec vitest run test/openapi.test.ts
+
       - name: Build the webapp
         run: pnpm --filter "@fileonchain/web..." build
 
