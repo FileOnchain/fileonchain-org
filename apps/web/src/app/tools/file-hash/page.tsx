@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
-import { PageShell } from "@/components/layout/PageShell";
-import JsonLd from "@/components/JsonLd";
-import PostBody from "@/components/blog/PostBody";
-import Breadcrumbs, { type Crumbs } from "@/components/learn/Breadcrumbs";
-import RelatedLinks from "@/components/learn/RelatedLinks";
 import FileHashTool from "@/components/tools/FileHashTool";
+import ToolPage from "@/components/tools/ToolPage";
 import { parseBlocks } from "@/lib/blog/parse";
 import { pageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site";
-import { ORGANIZATION_ID, breadcrumbList } from "@/lib/structured-data";
 
+const PATH = "/tools/file-hash";
 const TITLE = "SHA-256 file hash checker";
 const DESCRIPTION =
   "Get the SHA-256 hash of any file in your browser and compare it with a checksum. The file is never uploaded. Commands for macOS, Linux, and Windows too.";
@@ -17,14 +12,8 @@ const DESCRIPTION =
 export const metadata: Metadata = pageMetadata({
   title: "SHA-256 File Hash Checker, No Upload",
   description: DESCRIPTION,
-  path: "/tools/file-hash",
+  path: PATH,
 });
-
-const CRUMBS: Crumbs = [
-  ["Home", "/"],
-  ["Guides", "/guides"],
-  [TITLE, "/tools/file-hash"],
-];
 
 const BODY = parseBlocks(`
 ## How to check a download
@@ -79,36 +68,16 @@ const RELATED = [
 /** Hash a file locally and compare it with a published checksum. */
 export default function FileHashPage() {
   return (
-    <PageShell size="narrow" padding="lg" atmosphere>
-      <JsonLd
-        data={[
-          {
-            "@type": "WebApplication",
-            "@id": `${siteConfig.url}/tools/file-hash#app`,
-            name: TITLE,
-            url: `${siteConfig.url}/tools/file-hash`,
-            description: DESCRIPTION,
-            applicationCategory: "SecurityApplication",
-            operatingSystem: "Any (runs in a web browser)",
-            browserRequirements: "Requires JavaScript",
-            isAccessibleForFree: true,
-            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-            publisher: { "@id": ORGANIZATION_ID },
-          },
-          breadcrumbList(CRUMBS),
-        ]}
-      />
-      <Breadcrumbs items={CRUMBS} />
-      <header className="mb-8 mt-6">
-        <h1 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{TITLE}</h1>
-        <p className="mt-4 text-pretty text-lg leading-relaxed text-foreground/90">
-          Drop a file to get its SHA-256 hash, or paste a checksum to see whether your copy matches. The file stays on
-          your device.
-        </p>
-      </header>
+    <ToolPage
+      path={PATH}
+      title={TITLE}
+      description={DESCRIPTION}
+      category="SecurityApplication"
+      lede="Drop a file to get its SHA-256 hash, or paste a checksum to see whether your copy matches. The file stays on your device."
+      body={BODY}
+      related={RELATED}
+    >
       <FileHashTool />
-      <PostBody blocks={BODY} />
-      <RelatedLinks links={RELATED} title="Read next" />
-    </PageShell>
+    </ToolPage>
   );
 }

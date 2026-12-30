@@ -122,6 +122,8 @@ export interface AnalyticsEvents {
    * expected value, and the file name never leave the browser.
    */
   file_hash: { outcome: "hashed" | "match" | "mismatch" };
+  /** First edit of a text tool on a page view. The text never leaves the browser. */
+  tool_use: { tool: "merkle_tree" | "json_canonicalizer" | "cid_decoder" };
   /** The first-run onboarding overlay was finished or skipped. */
   onboarding: { action: "complete" | "skip"; step: number };
   /** A FileOnChain Cloud management action (action name only, no ids). */
