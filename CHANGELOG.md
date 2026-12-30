@@ -18,6 +18,19 @@ format regular:
 
 ## Unreleased
 
+### Protocol
+
+- Canonical JSON writes whole-number keys in string order, as the
+  specification always required: `"10"` comes before `"9"`. The encoder
+  used to write them in numeric order. This changes canonical bytes for
+  envelopes that hold such keys, for example in free-form claims. If the
+  two orders differ, a digest or signature made by the old encoder no
+  longer verifies and the envelope has to be sealed again. All other
+  envelopes keep their bytes. New fixture: `whole-number-keys.json`; no
+  existing fixture changed
+- The specification states the key order of `legacy-evidence-v1` signing
+  payloads, which stay as they were so old packages keep verifying
+
 ### SDK
 
 - The MCP server runs from a built clone again: its bundle was missing

@@ -40,7 +40,7 @@ Two programs can write the same data with different spacing or key order. The me
 
 It is close, and not the same specification. [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785), the JSON Canonicalization Scheme, also sorts keys by UTF-16 code unit, uses JavaScript number formatting, and forbids duplicate names. This page follows the FileOnChain Evidence Protocol, which refuses some input that RFC 8785 accepts, such as \`-0\`.
 
-There is one more difference to watch for. Keys that are whole numbers, such as \`"9"\` and \`"10"\`, come out in numeric order here, because the JavaScript behind this page writes them that way. Strict UTF-16 order puts \`"10"\` first. The tool warns you when your document is affected.
+Both sort keys that are whole numbers as text, so \`"10"\` comes before \`"9"\`. Check this if you write your own version in JavaScript: its objects always list such keys first, in numeric order, whatever order you add them in.
 
 If a system asks for RFC 8785, use a library written for it and test with its published vectors.
 `);

@@ -37,12 +37,6 @@ const JsonCanonicalizer = () => {
             note={result.changed ? `${result.bytes.toLocaleString("en-US")} bytes.` : "Your input was already canonical."}
           />
           <ToolOutput label="SHA-256 of the canonical form" value={result.sha256} />
-          {result.numericKeyOrder ? (
-            <p className="text-sm text-warning">
-              This document has keys that are whole numbers. JavaScript writes those first, in numeric order, so a
-              tool in another language may give a different hash. Rename them, for example 10 to k10.
-            </p>
-          ) : null}
         </>
       ) : null}
     </section>

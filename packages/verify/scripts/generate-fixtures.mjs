@@ -238,6 +238,36 @@ save(
   "Unknown extension namespace preserved",
 );
 
+// Whole-number claim keys: canonical order is by string ("10" before "9"),
+// while JavaScript enumerates them numerically, as in this file's own text.
+{
+  const claims = {
+    "com.example.batch": {
+      steps: { 2: "hash", 9: "sign", 10: "anchor", 100: "verify", "01": "intake", total: 5 },
+    },
+  };
+  const context = { subject, claims };
+  let envelope = protocol.buildEnvelope({
+    subject,
+    claims,
+    createdAt: CREATED_AT,
+    signatures: [await signArtifact(context, "evm"), await signArtifact(context, "ed")],
+  });
+  const envPayload = protocol.envelopeSigningPayload(envelope.envelope.digest.sha256);
+  envelope = protocol.addEnvelopeSignature(envelope, {
+    signer: { kind: "organization", id: "example.org", publicKey: edPub, scheme: "ed25519" },
+    payloadDigest: protocol.sha256HexUtf8(envPayload),
+    signature: edSign(envPayload),
+    signedAt: CREATED_AT,
+  });
+  save(
+    "whole-number-keys",
+    envelope,
+    "valid-with-warnings",
+    "Claims with whole-number keys, digested and signed in UTF-16 code unit order",
+  );
+}
+
 // Unsafe wire forms — raw text, since JSON.stringify cannot produce them.
 const saveRaw = (name, rawText, expectedStatus, description) => {
   writeFileSync(resolve(fixturesDir, `${name}.json`), rawText);

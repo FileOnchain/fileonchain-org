@@ -90,9 +90,10 @@ describe("canonicalizeJson", () => {
     expect(a.ok && b.ok && a.sha256 === b.sha256).toBe(true);
   });
 
-  it("flags whole-number keys, which JavaScript reorders", () => {
-    expect(canonicalizeJson('{"10":1,"9":2}')).toMatchObject({ ok: true, numericKeyOrder: true });
-    expect(canonicalizeJson('[{"b":{"z":1,"a":2},"a":3}]')).toMatchObject({ ok: true, numericKeyOrder: false });
+  it("sorts whole-number keys as text, which JavaScript objects do not", () => {
+    const sorted = '{"10":1,"9":2}';
+    expect(canonicalizeJson(sorted)).toMatchObject({ ok: true, canonical: sorted, changed: false });
+    expect(canonicalizeJson('{"9":2,"10":1}')).toMatchObject({ ok: true, canonical: sorted, changed: true });
   });
 
   it("refuses what it cannot represent, with a reason", () => {

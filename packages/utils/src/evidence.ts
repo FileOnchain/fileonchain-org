@@ -52,6 +52,12 @@ type JsonValue =
  * Deterministic JSON serialization: object keys sorted lexicographically at
  * every depth, arrays in place, no whitespace. Throws on values JSON cannot
  * represent deterministically (undefined, NaN, Infinity, functions).
+ *
+ * Frozen quirk: the sorted keys pass through a JavaScript object, which
+ * enumerates integer-like keys first in numeric order, so
+ * `{"10":1,"9":2}` comes out as `{"9":2,"10":1}`. Existing legacy
+ * signatures cover those bytes, so do not "fix" it here. The current
+ * protocol's encoder (`@fileonchain/protocol`) sorts them as strings.
  */
 export const canonicalStringify = (value: unknown): string => {
   const canon = (v: unknown): JsonValue => {
