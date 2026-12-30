@@ -325,7 +325,10 @@ semver ranges. Repo-level Claude Code skills live in `.claude/skills/`
   plus the account backend (`auth`, `wallets`, `credits`, `keys`, `byok`,
   `uploads`, `preferences`, `organizations`), the auth-optional
   `recommendations/upload` (Upload Advisor), the API-key-scoped `v1/`
-  namespace (`v1/anchor`, `v1/credits`), and the public distribution
+  namespace (`v1/*`, published as `/openapi.json` from `lib/openapi.ts`:
+  change a v1 route and update it in the same PR,
+  `pnpm --filter @fileonchain/web exec vitest run test/openapi.test.ts`
+  compares the two), and the public distribution
   pair `api/badge` (status SVG) + `api/og/verify` (social card) — both
   fetch an envelope by `?url=` through the request-forgery fence in
   `lib/server/remote-envelope.ts` and run the offline verifier; their

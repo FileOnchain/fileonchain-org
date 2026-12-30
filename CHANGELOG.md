@@ -37,6 +37,12 @@ format regular:
   `@fileonchain/verify`, so `node packages/mcp/dist/index.js` stopped with
   a module error at startup
 
+### Cloud
+
+- The `/api/v1` endpoints are described in OpenAPI 3.1 at `/openapi.json`,
+  linked from `/docs` and `llms.txt`. A test compares the description with
+  the route files on pull requests
+
 ### Webapp
 
 - Install snippets for the SDK, the verifier CLI, and the MCP server now
