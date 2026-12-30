@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHeader } from "@/components/layout/PageHeader";
+import PageJsonLd from "@/components/PageJsonLd";
 import { Card, CardDescription, CardTitle } from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import CodeBlock from "@/components/docs/CodeBlock";
@@ -224,6 +225,7 @@ const PackageLink = ({ dir }: { dir: string }) => (
  */
 const DocsPage = () => (
   <PageShell size="wide" padding="lg" atmosphere>
+    <PageJsonLd path="/docs" type="TechArticle" />
     <PageHeader
       className="mb-10"
       index="16"

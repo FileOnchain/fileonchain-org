@@ -11,7 +11,19 @@ export const WEBSITE_ID = `${siteConfig.url}/#website`;
 /** The `DefinedTermSet` emitted by `/glossary`; each term page points back to it. */
 export const GLOSSARY_ID = `${siteConfig.url}/glossary#terms`;
 
+/** The maintainer who signs the blog; described in full on `/about`. */
+export const AUTHOR_ID = `${siteConfig.url}/about#author`;
+
 export type JsonLdNode = Record<string, unknown>;
+
+/** `Person` for the maintainer, with the profiles the footer already links. */
+export const authorNode = (): JsonLdNode => ({
+  "@type": "Person",
+  "@id": AUTHOR_ID,
+  name: siteConfig.author.name,
+  url: `${siteConfig.url}/about`,
+  sameAs: [siteConfig.author.github, siteConfig.author.linkedin, siteConfig.author.twitter],
+});
 
 /** `BreadcrumbList` from `[name, path]` pairs, root first. */
 export function breadcrumbList(items: readonly (readonly [name: string, path: string])[]): JsonLdNode {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageJsonLd from "@/components/PageJsonLd";
 import { pageMetadata } from "@/lib/seo";
 
 // The leaderboard page is a Client Component (sortable table), so its
@@ -16,5 +17,10 @@ export default function LeaderboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <PageJsonLd path="/leaderboard" />
+      {children}
+    </>
+  );
 }

@@ -1,5 +1,7 @@
 import * as React from "react";
+import Link from "next/link";
 import type { BlogPost } from "@/lib/blog/parse";
+import { siteConfig } from "@/lib/site";
 
 const formatDate = (isoDate: string): string =>
   new Date(`${isoDate}T00:00:00Z`).toLocaleDateString("en-US", {
@@ -18,7 +20,13 @@ const PostMeta = ({ post, showAuthor = false }: { post: BlogPost; showAuthor?: b
     {showAuthor ? (
       <>
         <span aria-hidden>·</span>
-        <span>{post.author}</span>
+        {post.author === siteConfig.author.name ? (
+          <Link href="/about" rel="author" className="transition-colors duration-base hover:text-primary">
+            {post.author}
+          </Link>
+        ) : (
+          <span>{post.author}</span>
+        )}
       </>
     ) : null}
     {post.draft ? (
