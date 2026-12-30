@@ -6,9 +6,11 @@ import {
   buildBeveledBox,
   buildSealGeometry,
   CUBE_COUNT,
+  ringRadius,
   TEXELS_PER_CUBE,
 } from "../src/lib/seal/layouts";
-import { chapterFor, LAST_CHAPTER, LAYOUT, plateau, STORY_PANELS } from "../src/lib/seal/timeline";
+import { chapterFor, explodeFor, LAST_CHAPTER, LAYOUT, plateau, STORY_PANELS } from "../src/lib/seal/timeline";
+import { buildTurnedParts } from "../src/lib/seal/turned";
 
 describe("seal digest", () => {
   it("reads bits most significant first", () => {
@@ -43,6 +45,23 @@ describe("seal layouts", () => {
     for (let i = 0; i < data.length; i += TEXELS_PER_CUBE * 4) {
       expect(Math.max(...data.subarray(i, i + 3).map(Math.abs))).toBeLessThanOrEqual(1.15);
     }
+  });
+});
+
+describe("turned parts", () => {
+  it("lifts each carrier with the blades that stand on it", () => {
+    const geometry = buildTurnedParts();
+    const position = geometry.getAttribute("position");
+    const part = geometry.getAttribute("aPart");
+    BIT_RINGS.forEach((_, ring) => {
+      const layers = new Set<number>();
+      for (let i = 0; i < position.count; i++) {
+        const radius = Math.hypot(position.getX(i), position.getZ(i));
+        if (Math.abs(radius - ringRadius(ring)) < 0.063 && part.getY(i) > 0) layers.add(part.getY(i));
+      }
+      // Same rule as `layerAt` in the vertex shader.
+      expect([...layers]).toEqual([4 - Math.floor((ringRadius(ring) - 0.23) / 0.14)]);
+    });
   });
 });
 
@@ -99,6 +118,16 @@ describe("seal timeline", () => {
       previous = chapter;
     }
     expect(previous).toBe(LAST_CHAPTER);
+  });
+
+  it("shows the seal whole at rest, then opens it before it leaves", () => {
+    for (const top of [100, 620]) {
+      // On phones the figure starts below the middle of the screen.
+      const at = (scroll: number) => explodeFor({ top: top - scroll, height: 400 }, scroll, viewport);
+      expect(at(0)).toBe(0);
+      expect(at(top + 200 - 440)).toBe(0);
+      expect(at(top + 400)).toBe(1);
+    }
   });
 
   it("holds whole values", () => {

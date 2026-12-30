@@ -61,3 +61,15 @@ export const chapterFor = (hero: Span, story: Span, viewport: number): number =>
   if (exit > 0) return LAST_CHAPTER - 1 + exit;
   return 2 + plateau(Math.min(index, STORY_PANELS - 1));
 };
+
+/**
+ * How far the hero seal has come apart into layers, 0 to 1. It starts as
+ * soon as the figure moves up from its resting place, or on short screens
+ * from just above the middle, so it is always seen whole first.
+ */
+export const explodeFor = (hero: Span, scroll: number, viewport: number): number => {
+  const center = hero.top + hero.height / 2;
+  const start = Math.min(center + scroll, viewport * 0.44);
+  const k = clamp01((start - center) / (viewport * 0.36));
+  return k * k * (3 - 2 * k);
+};

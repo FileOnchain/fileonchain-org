@@ -7,7 +7,6 @@ import {
   FloatType,
   InstancedBufferAttribute,
   InstancedBufferGeometry,
-  LatheGeometry,
   LinearSRGBColorSpace,
   Matrix4,
   Mesh,
@@ -31,11 +30,12 @@ import {
   fragmentShader,
   groundFragmentShader,
   groundVertexShader,
-  plinthVertexShader,
   shadowFragmentShader,
+  turnedVertexShader,
   vertexShader,
 } from "./shaders";
-import { CHAPTERS, chapterFor, LAST_CHAPTER, LAYOUT } from "./timeline";
+import { CHAPTERS, chapterFor, clamp01, explodeFor, LAST_CHAPTER, LAYOUT } from "./timeline";
+import { buildTurnedParts } from "./turned";
 
 /**
  * The homepage seal: one fixed canvas behind the page. The scene follows
@@ -69,6 +69,9 @@ const CAMERA_DISTANCE = 12;
 /** The homepage column (`max-w-6xl`), which the dust stays out of. */
 const CONTENT_WIDTH = 1152;
 const MAX_PIXEL_RATIO = 2;
+/** Slow GPUs trade sharpness for motion, down to this. */
+const MIN_PIXEL_RATIO = 1.25;
+const SLOW_FRAME = 1 / 40;
 /**
  * Directions to the key light. Flat shapes are lit over the viewer's left
  * shoulder; the digest from behind left, so its shadow falls toward us.
@@ -79,22 +82,6 @@ const PLINTH_HEIGHT = 0.075;
 const GROUND_Y = PLINTH_Y - PLINTH_HEIGHT;
 /** Must match `COLUMNS` in the vertex shader. */
 const SHAPE_COLUMNS = 128;
-
-/** Turned profile of the plinth: flat top, soft shoulder, slight waist. */
-const PLINTH_PROFILE: readonly (readonly [radius: number, drop: number])[] = [
-  [0, 0],
-  [0.99, 0],
-  [0.996, 0],
-  [1.008, 0.003],
-  [1.016, 0.01],
-  [1.018, 0.02],
-  [1.018, 0.03],
-  [1.004, 0.036],
-  [1.004, 0.042],
-  [1.02, 0.048],
-  [1.02, 0.068],
-  [1.012, 0.075],
-];
 
 /** Resting pose (pitch, yaw) and size per layout, indexed by `LAYOUT`. */
 const POSES: readonly { pitch: number; yaw: number; size: number }[] = [
@@ -187,6 +174,9 @@ export const createSealScene = ({
     uRadius: { value: 1 },
     uPulse: { value: new Vector3(0, 0, 9) },
     uIntro: { value: 0 },
+    uExplode: { value: 1 },
+    uOpen: { value: 0 },
+    uSweep: { value: 0 },
     uPaper: { value: new Color() },
     uPrimary: { value: new Color() },
     uAccent: { value: new Color() },
@@ -219,25 +209,27 @@ export const createSealScene = ({
   shadowMesh.frustumCulled = false;
   shadowScene.add(shadowMesh);
 
-  const plinthGeometry = new LatheGeometry(
-    PLINTH_PROFILE.map(([radius, drop]) => new Vector2(radius, PLINTH_Y - drop)).reverse(),
-    160,
-  );
-  const plinthMaterial = new ShaderMaterial({ vertexShader: plinthVertexShader, fragmentShader, uniforms });
-  const plinthShadowMaterial = new ShaderMaterial({
-    vertexShader: plinthVertexShader,
+  const turnedGeometry = buildTurnedParts();
+  const turnedMaterial = new ShaderMaterial({
+    vertexShader: turnedVertexShader,
+    fragmentShader,
+    uniforms,
+    defines: { TURNED: "" },
+  });
+  const turnedShadowMaterial = new ShaderMaterial({
+    vertexShader: turnedVertexShader,
     fragmentShader: shadowFragmentShader,
     uniforms: { ...uniforms, uShadowMap: { value: null } },
     defines: { SHADOW_PASS: "" },
   });
-  const plinth = new Mesh(plinthGeometry, plinthMaterial);
-  const plinthShadow = new Mesh(plinthGeometry, plinthShadowMaterial);
-  for (const disc of [plinth, plinthShadow]) {
+  const turned = new Mesh(turnedGeometry, turnedMaterial);
+  const turnedShadow = new Mesh(turnedGeometry, turnedShadowMaterial);
+  for (const disc of [turned, turnedShadow]) {
     disc.matrixAutoUpdate = false;
     disc.frustumCulled = false;
   }
-  scene.add(plinth);
-  shadowScene.add(plinthShadow);
+  scene.add(turned);
+  shadowScene.add(turnedShadow);
 
   const groundGeometry = new PlaneGeometry(3.2, 3.2).rotateX(-Math.PI / 2).translate(0, GROUND_Y, 0);
   const groundMaterial = new ShaderMaterial({
@@ -257,10 +249,11 @@ export const createSealScene = ({
   let height = 1;
   let unitsPerPixel = 1;
   let dirty = true;
+  let pixelRatioCap = MAX_PIXEL_RATIO;
   const resize = () => {
     width = canvas.clientWidth || window.innerWidth;
     height = canvas.clientHeight || window.innerHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, pixelRatioCap));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
@@ -315,7 +308,9 @@ export const createSealScene = ({
   const scale = new Vector3();
   const lightAt = new Vector3();
   let spin = 0;
-  let spinVelocity = 0;
+  // The rings spin up to speed as the seal assembles, then coast.
+  let spinVelocity = 2.6;
+  let age = 0;
   let nudge = 0;
   const tilt = new Vector2();
 
@@ -357,6 +352,7 @@ export const createSealScene = ({
   let lastScroll = window.scrollY;
   let last = performance.now();
   let frame = 0;
+  let frameTime = 1 / 60;
 
   const tick = (now: number) => {
     frame = requestAnimationFrame(tick);
@@ -383,6 +379,14 @@ export const createSealScene = ({
     const velocity = damp(uniforms.uVelocity.value, dt > 0 ? (scrolled / dt) * 0.12 : 0, 9, dt);
     uniforms.uVelocity.value = Math.abs(velocity) < 0.0005 ? 0 : velocity;
 
+    // Loading makes the first seconds uneven, so judge after those.
+    frameTime += (dt - frameTime) * 0.03;
+    if (age > 3 && frameTime > SLOW_FRAME && pixelRatioCap > MIN_PIXEL_RATIO) {
+      pixelRatioCap = Math.max(Math.min(pixelRatioCap, window.devicePixelRatio) * 0.8, MIN_PIXEL_RATIO);
+      frameTime = 1 / 60;
+      resize();
+    }
+
     // Between the figures only sparse dust is left, and it moves with the
     // scroll. Nothing changes while the page rests, so skip the draw.
     const resting =
@@ -397,10 +401,13 @@ export const createSealScene = ({
 
     uniforms.uTime.value = time;
     uniforms.uScroll.value = scroll / height;
-    uniforms.uIntro.value = damp(uniforms.uIntro.value, 1, 2.2, dt);
+    // The seal arrives in layers, closes, and only then raises its blades.
+    age += dt;
+    const closing = clamp01((age - 0.15) / 1.5);
+    uniforms.uIntro.value = damp(uniforms.uIntro.value, age > 0.7 ? 1 : 0, 3, dt);
     uniforms.uPulse.value.z += dt;
 
-    spinVelocity = damp(spinVelocity, 0.09, 1.8, dt);
+    spinVelocity = damp(spinVelocity, 0.09, 1.6, dt);
     spin += spinVelocity * dt;
     nudge = damp(nudge, 0, 1.5, dt);
     uniforms.uSpin.value = spin;
@@ -431,6 +438,11 @@ export const createSealScene = ({
     // Only the digest stands on something; the other shapes float.
     const digestIsFrom = CHAPTERS[from] === LAYOUT.digest;
     const standing = digestIsFrom ? 1 - mix : CHAPTERS[from + 1] === LAYOUT.digest ? mix : 0;
+    uniforms.uExplode.value = Math.max(
+      (1 - closing) ** 3,
+      from === 0 ? explodeFor(heroRect, scroll, height) : 1 - standing * standing * (3 - 2 * standing),
+    );
+    uniforms.uSweep.value = tilt.x * 0.9 + Math.sin(time * 0.35) * 0.3;
     const light = uniforms.uLightDirection.value;
     light.lerpVectors(FRONT_LIGHT, DIGEST_LIGHT, standing).normalize();
     const reach = uniforms.uRadius.value * 1.5;
@@ -449,14 +461,17 @@ export const createSealScene = ({
 
     ground.matrix.copy(digestIsFrom ? uniforms.uFromMatrix.value : uniforms.uToMatrix.value);
     ground.matrixWorldNeedsUpdate = true;
-    // The plinth opens from its center as the blades arrive on it.
-    const open = standing * standing * (3 - 2 * standing) * uniforms.uIntro.value;
-    for (const disc of [plinth, plinthShadow]) {
+    // The lathe parts grow from the center in one piece, once the cable
+    // around them starts to thin out.
+    const arrived = clamp01((standing - 0.5) / 0.5);
+    const open = arrived * arrived * (3 - 2 * arrived);
+    uniforms.uOpen.value = open;
+    for (const disc of [turned, turnedShadow]) {
       disc.visible = open > 0.01;
-      disc.matrix.copy(ground.matrix).scale(scale.set(open, 1, open));
+      disc.matrix.copy(ground.matrix).scale(scale.setScalar(open));
       disc.matrixWorldNeedsUpdate = true;
     }
-    uniforms.uGroundAlpha.value = groundAlpha * standing * standing * uniforms.uIntro.value;
+    uniforms.uGroundAlpha.value = groundAlpha * open * open * uniforms.uIntro.value;
     ground.visible = standing > 0;
 
     if (bitsMoving) updateBits(dt);
@@ -509,9 +524,9 @@ export const createSealScene = ({
       shadowMaterial.dispose();
       shadowTarget.dispose();
       shapes.dispose();
-      plinthGeometry.dispose();
-      plinthMaterial.dispose();
-      plinthShadowMaterial.dispose();
+      turnedGeometry.dispose();
+      turnedMaterial.dispose();
+      turnedShadowMaterial.dispose();
       groundGeometry.dispose();
       groundMaterial.dispose();
       bits.dispose();

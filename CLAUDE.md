@@ -344,7 +344,7 @@ semver ranges. Repo-level Claude Code skills live in `.claude/skills/`
   mounted by `HomeContent`) follows the DOM stages marked `data-seal`
   (hero figure, pinned `HowItWorks` story). Pure parts live in
   `lib/seal/{digest,layouts,timeline}.ts` (tested in `test/seal.test.ts`);
-  `lib/seal/scene.ts` imports three.js and must only ever be loaded with a
+  `lib/seal/scene.ts` and `turned.ts` import three.js and must only ever be loaded with a
   dynamic `import()`. `useSealStates` holds the typed text, its digest, and
   the mode (`static` = no WebGL2, reduced motion, or data saver, which
   shows `ChunkFlowVisual`).

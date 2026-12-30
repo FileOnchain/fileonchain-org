@@ -36,13 +36,16 @@ const range = (n: number): number[] => Array.from({ length: n }, (_, i) => i);
 
 /** Blades per ring, inside out. They add up to the 256 bits. */
 export const BIT_RINGS = [40, 56, 72, 88];
+/** Middle of a ring of blades. */
+export const ringRadius = (ring: number): number => 0.3 + ring * 0.14;
 /** Top face of the plinth the rings turn on. */
 export const PLINTH_Y = -0.16;
 
 /**
  * The digest is polar: `at` holds radius, height, and turning speed, and
  * the shader places it, so each ring can rotate on its own. The first 256
- * cubes are the bits in order; the shader sets their height.
+ * cubes are the bits in order; the shader sets their height. Everything
+ * round and continuous is a lathe part instead, in `turned.ts`.
  */
 const buildDigest = (): Cube[] => {
   const cubes: Cube[] = [];
@@ -62,41 +65,19 @@ const buildDigest = (): Cube[] => {
       });
     }
   };
-  /** A closed band: segments wide enough to overlap their neighbors. */
-  const band = (count: number, radius: number, height: number, depth: number, speed: number) =>
-    ring(count, radius, speed, () => ({
-      width: ((TAU * radius) / count) * 1.12,
-      height,
-      depth,
-      tint: 2,
-    }));
-
   BIT_RINGS.forEach((count, r) =>
-    ring(count, 0.3 + r * 0.14, r % 2 === 0 ? 1 : -1, () => ({
+    ring(count, ringRadius(r), r % 2 === 0 ? 1 : -1, () => ({
       width: 0.036,
       height: 1,
       depth: 0.112,
       tint: 1,
     })),
   );
-  // Copper wire inlaid between the rings.
-  band(90, 0.37, 0.01, 0.006, 0);
-  band(120, 0.51, 0.01, 0.006, 0);
-  band(150, 0.65, 0.01, 0.006, 0);
-  // Inner collar and the studded cap it holds.
-  band(72, 0.222, 0.1, 0.014, 0.5);
-  for (const i of range(300)) {
-    const share = (i + 0.5) / 300;
-    const radius = 0.2 * Math.sqrt(share);
-    cubes.push({
-      at: [radius, PLINTH_Y + 0.06 + 0.12 * Math.sqrt(1 - share * 0.9), 0.5],
-      size: [0.0185, 0.03, 0.0185],
-      tint: 2,
-      angle: i * 2.39996,
-    });
-  }
-  // Bezel, minute track, and outer rim.
-  band(200, 0.815, 0.055, 0.018, 0);
+  // Studs around the stone in the hub, three rows deep.
+  [0.166, 0.186, 0.206].forEach((radius, row) =>
+    ring(44 + row * 6, radius, 0.5, () => ({ width: 0.0135, height: 0.066, depth: 0.0135, tint: 2 })),
+  );
+  // Minute track, between the two copper bands turned in `turned.ts`.
   ring(120, 0.895, 0, (i) => {
     const major = i % 10 === 0;
     return {
@@ -106,7 +87,6 @@ const buildDigest = (): Cube[] => {
       tint: major ? 2 : 1,
     };
   });
-  band(240, 0.975, 0.03, 0.01, 0);
   return cubes;
 };
 
@@ -467,7 +447,7 @@ export const buildSealGeometry = (): SealGeometry => {
   const seeds = new Float32Array(CUBE_COUNT * 2);
   for (let i = 0; i < CUBE_COUNT; i++) {
     seeds[i * 2] = random();
-    seeds[i * 2 + 1] = i < SIGNATURE_CUBES ? i / SIGNATURE_CUBES : random() * 0.3;
+    seeds[i * 2 + 1] = i < SIGNATURE_CUBES ? i / SIGNATURE_CUBES : 0.25 + random() * 0.3;
   }
   return { data, seeds, used: shapes.map((cubes) => cubes.length) };
 };
