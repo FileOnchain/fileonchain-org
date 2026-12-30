@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHeader } from "@/components/layout/PageHeader";
+import PageJsonLd from "@/components/PageJsonLd";
 import { Card } from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -98,6 +99,7 @@ const envelope = await sealAgentRun({
  */
 const AgentEvidencePage = () => (
   <PageShell size="wide" padding="lg" atmosphere>
+    <PageJsonLd path="/agent-evidence" />
     <PageHeader
       className="mb-8"
       figure="agent"
@@ -194,7 +196,7 @@ const AgentEvidencePage = () => (
         API. Add it to Claude Code:
       </p>
       <CodeBlock className="mt-4" title="terminal" language="sh" code={MCP_CLAUDE_CODE_SNIPPET} />
-      <p className="mt-3 max-w-[70ch] text-sm text-muted">Or to Cursor and other JSON-configured clients:</p>
+      <p className="mt-3 max-w-[70ch] text-sm text-muted">Or to Cursor and other JSON-configured clients, with the path to your clone:</p>
       <CodeBlock className="mt-3" title="mcp.json" language="json" code={MCP_CONFIG_SNIPPET} />
     </section>
 

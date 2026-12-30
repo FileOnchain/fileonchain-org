@@ -18,8 +18,30 @@ format regular:
 
 ## Unreleased
 
+### Protocol
+
+- Canonical JSON writes whole-number keys in string order, as the
+  specification always required: `"10"` comes before `"9"`. The encoder
+  used to write them in numeric order. This changes canonical bytes for
+  envelopes that hold such keys, for example in free-form claims. If the
+  two orders differ, a digest or signature made by the old encoder no
+  longer verifies and the envelope has to be sealed again. All other
+  envelopes keep their bytes. New fixture: `whole-number-keys.json`; no
+  existing fixture changed
+- The specification states the key order of `legacy-evidence-v1` signing
+  payloads, which stay as they were so old packages keep verifying
+
+### SDK
+
+- The MCP server runs from a built clone again: its bundle was missing
+  `@fileonchain/verify`, so `node packages/mcp/dist/index.js` stopped with
+  a module error at startup
+
 ### Webapp
 
+- Install snippets for the SDK, the verifier CLI, and the MCP server now
+  build from the repository. They used npm commands for packages that are
+  not on npm yet
 - The homepage hero is now a live 3D digest: type any text and the 256
   sapphire blades of a turned seal redraw its real SHA-256, hashed in the
   browser. The seal assembles as the page opens and comes apart in layers
@@ -28,6 +50,16 @@ format regular:
   pipeline story. Reduced motion, data saver, and browsers without WebGL2
   keep the flat diagram, and three.js loads only after the page is idle
 - Section entrances on the homepage play again as you scroll to them
+- Three more free tools at `/tools`: a Merkle tree calculator with proof
+  checking, a JSON canonicalizer with SHA-256, and a CID decoder. All run
+  in the browser and send nothing out
+- Three new guides (why a checksum does not match, checking a backup, and
+  hash vs signature vs timestamp), two comparisons (Arweave and GitHub
+  artifact attestations), seven glossary terms, and an `/about` page
+- Every guide, comparison, glossary, and blog page is also available as
+  plain Markdown: add `.md` to its address
+- Blog posts link to related guides and posts, and `/upload-file` explains
+  what happens to a file before you sign
 - New `/guides`: six step-by-step guides on proving a file existed on a
   date, storing a file on a blockchain, checking evidence offline, reading
   a report, sealing a GitHub release, and timestamping many files at once

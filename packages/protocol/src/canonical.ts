@@ -6,7 +6,9 @@
  * - Object keys sorted by UTF-16 code unit at every depth (the default
  *   ECMAScript string ordering). Note this differs from Unicode
  *   code-point order for astral-plane keys: a surrogate pair's first
- *   unit (0xD800–0xDBFF) sorts below BMP characters above it.
+ *   unit (0xD800–0xDBFF) sorts below BMP characters above it. Keys that
+ *   look like whole numbers get no special treatment: "10" sorts before
+ *   "9".
  * - Arrays serialized in place, order-significant.
  * - No insignificant whitespace; UTF-8 bytes of the resulting string.
  * - `undefined` object members are omitted (JSON.stringify semantics);
@@ -30,17 +32,9 @@
  * security considerations).
  */
 
-type JsonValue =
-  | string
-  | number
-  | boolean
-  | null
-  | JsonValue[]
-  | { [key: string]: JsonValue };
-
-const canon = (v: unknown, path: string): JsonValue => {
-  if (v === null) return null;
-  if (typeof v === "string" || typeof v === "boolean") return v;
+const canon = (v: unknown, path: string): string => {
+  if (v === null) return "null";
+  if (typeof v === "string" || typeof v === "boolean") return JSON.stringify(v);
   if (typeof v === "number") {
     if (!Number.isFinite(v)) {
       throw new Error(`Non-finite number at ${path} is not canonical JSON.`);
@@ -53,21 +47,24 @@ const canon = (v: unknown, path: string): JsonValue => {
         `Integer outside the IEEE-754 safe range at ${path} is not canonical JSON (use a string).`,
       );
     }
-    return v;
+    return JSON.stringify(v);
   }
   if (Array.isArray(v)) {
-    return v.map((item, i) => {
+    // Array.from reads holes as undefined, so a sparse array is refused too.
+    const items = Array.from(v as unknown[], (item, i) => {
       if (item === undefined) {
         throw new Error(`undefined array element at ${path}[${i}] is not canonical JSON.`);
       }
       return canon(item, `${path}[${i}]`);
     });
+    return `[${items.join(",")}]`;
   }
   if (typeof v === "object") {
-    // Null prototype: no key ("constructor", …) can hit an inherited
-    // accessor and be silently dropped from the canonical bytes.
-    const out = Object.create(null) as { [key: string]: JsonValue };
-    for (const key of Object.keys(v as object).sort()) {
+    // Members are written straight to text. Collecting them in an object
+    // first would lose the sort: JavaScript enumerates integer-like keys
+    // ("9", "10") before all others, in numeric order.
+    const members: string[] = [];
+    for (const key of Object.keys(v).sort()) {
       if (key === "__proto__") {
         throw new Error(
           `Own "__proto__" key at ${path} is not canonical JSON — it cannot be represented faithfully.`,
@@ -75,13 +72,12 @@ const canon = (v: unknown, path: string): JsonValue => {
       }
       const item = (v as Record<string, unknown>)[key];
       if (item === undefined) continue; // match JSON.stringify member semantics
-      out[key] = canon(item, `${path}.${key}`);
+      members.push(`${JSON.stringify(key)}:${canon(item, `${path}.${key}`)}`);
     }
-    return out;
+    return `{${members.join(",")}}`;
   }
   throw new Error(`Value of type "${typeof v}" at ${path} is not canonical JSON.`);
 };
 
 /** Serialize `value` to its canonical JSON string. Throws on non-JSON values. */
-export const canonicalStringify = (value: unknown): string =>
-  JSON.stringify(canon(value, "$"));
+export const canonicalStringify = (value: unknown): string => canon(value, "$");

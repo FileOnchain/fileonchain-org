@@ -5,7 +5,7 @@ aliases: blockchain anchoring, anchor
 description: Anchoring writes a file's hash into a public blockchain transaction so the file can be shown to have existed by that block's time. What is written, and cost.
 answer: Anchoring means writing a file's hash or CID into a public blockchain transaction. The file stays with you. Later, anyone can compare the file with the recorded value and see that it existed by that block's time.
 related: /guides/prove-a-file-existed-on-a-date, /glossary/settlement-receipt, /integrations, /tools/storage-calculator
-updated: 2026-12-23
+updated: 2026-12-30
 ---
 
 ## What gets written
@@ -28,4 +28,4 @@ Anchoring records a fingerprint. [Storing a file on chain](/guides/store-a-file-
 
 ## What it does not show
 
-The block time is the latest moment the file could have come into existence. The file may be older. Anchoring says nothing about who made it or whether it is accurate.
+This is a form of [proof of existence](/glossary/proof-of-existence). The block time is the latest moment the file could have come into existence. The file may be older. Anchoring says nothing about who made it or whether it is accurate.

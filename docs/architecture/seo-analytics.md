@@ -42,6 +42,17 @@ newest changelog release), never the build time. Page-level JSON-LD goes
 through `components/JsonLd.tsx` + `src/lib/structured-data.ts` (links to
 the root Organization/WebSite by `@id`, escapes `<`); only mark up what
 the page visibly shows.
+Top-level pages without a richer type of their own use
+`components/PageJsonLd.tsx`, which reads `lib/public-pages.ts`.
+`.github/workflows/discoverability.yml` builds the webapp on pull requests
+and compares what a crawler sees with `.discoverability/baseline.json`
+(titles, canonicals, `noindex`, JSON-LD, robots, sitemap, feeds). New pages
+never fail it. For an intended change or a batch of new pages, build and
+start the webapp with `NEXT_PUBLIC_SITE_URL=https://fileonchain.org` and no
+database, then refresh the baseline in the same PR:
+`python3 -I scripts/check_discoverability.py snapshot --server
+http://localhost:3000 --base-url https://fileonchain.org --out
+.discoverability/baseline.json`.
 The root layout deliberately sets no `alternates.canonical` (it would be
 inherited by 404s and nested workspace pages); the homepage sets its own
 in `app/page.tsx`. `/dashboard`, `/login`, `/profile`, and the signed-in

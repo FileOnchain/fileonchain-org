@@ -152,7 +152,10 @@ After changing an EVM contract, regenerate the SDK ABIs:
   `src/lib/env.ts` and document new vars in `apps/web/.env.example`.
 - Build page metadata with `pageMetadata()` (`src/lib/seo.ts`), never a
   hand-written `openGraph`/`twitter` block. Add new public pages to
-  `src/lib/public-pages.ts` and `.discoverability/intents.json`.
+  `src/lib/public-pages.ts` and `.discoverability/intents.json`. CI compares
+  titles, canonicals, JSON-LD, robots, and sitemap with
+  `.discoverability/baseline.json`; refresh it in the same PR for an intended
+  change (steps in `docs/architecture/seo-analytics.md`).
 - Send analytics through `trackEvent()` and the `AnalyticsEvents` map: no
   PII, envelope contents, URLs, or file names.
 

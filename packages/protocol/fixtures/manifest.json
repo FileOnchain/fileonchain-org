@@ -53,6 +53,11 @@
       "description": "Unknown extension namespace preserved"
     },
     {
+      "file": "whole-number-keys.json",
+      "expectedStatus": "valid-with-warnings",
+      "description": "Claims with whole-number keys, digested and signed in UTF-16 code unit order"
+    },
+    {
       "file": "duplicate-key-wire.json",
       "expectedStatus": "invalid",
       "description": "Duplicate JSON key in the wire form — humans read one value, parsers keep another"

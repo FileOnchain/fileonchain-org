@@ -3,8 +3,8 @@ title: How to store a file on a blockchain
 seo: How to Store a File on a Blockchain
 description: Split the file into chunks, put the bytes in transactions, and keep the file's CID to read it back. Includes transactions per MB for twelve chain families.
 answer: Split the file into chunks, write each chunk's bytes into a transaction, and record a final entry that names the whole file. How practical that is depends on the network: 1 MiB takes 16 chunks on Autonomys and 4,096 on Solana. If you only need to prove the file existed, record its hash instead and keep the bytes yourself.
-updated: 2026-12-23
-related: /tools/storage-calculator, /integrations/substrate, /compare/fileonchain-vs-ipfs, /guides/prove-a-file-existed-on-a-date
+updated: 2026-12-30
+related: /compare/fileonchain-vs-arweave, /tools/storage-calculator, /integrations/substrate, /compare/fileonchain-vs-ipfs, /guides/prove-a-file-existed-on-a-date
 ---
 
 ## Decide whether the bytes belong on chain

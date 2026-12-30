@@ -3,8 +3,8 @@ title: FileOnChain vs IPFS
 seo: FileOnChain vs IPFS: Storage or Evidence?
 description: IPFS moves files by content address but does not record time or keep files alive by itself. FileOnChain records evidence. How they differ and combine.
 answer: IPFS is a way to fetch files by their content. FileOnChain is a way to show that a file existed, has not changed, and was signed. An IPFS address tells you whether you received the right bytes. It carries no date and no signature, and the file stays available only while someone keeps hosting it.
-related: /glossary/cid, /guides/store-a-file-on-chain, /glossary/storage-receipt, /tools/storage-calculator
-updated: 2026-12-23
+related: /compare/fileonchain-vs-arweave, /glossary/cid, /guides/store-a-file-on-chain, /glossary/storage-receipt, /tools/storage-calculator
+updated: 2026-12-30
 ---
 
 ## Side by side

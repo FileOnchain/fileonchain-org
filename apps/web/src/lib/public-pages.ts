@@ -73,6 +73,15 @@ export const PUBLIC_PAGES: readonly PublicPage[] = [
     changeFrequency: "hourly",
   },
   {
+    path: "/tools",
+    title: "Free tools",
+    summary:
+      "Every free tool on the site in one list: file hashing, evidence verification, Merkle trees, canonical JSON, CIDs, and storage sizing.",
+    section: "Tools",
+    priority: 0.7,
+    changeFrequency: "monthly",
+  },
+  {
     path: "/tools/file-hash",
     title: "SHA-256 file hash checker",
     summary:
@@ -91,10 +100,37 @@ export const PUBLIC_PAGES: readonly PublicPage[] = [
     changeFrequency: "monthly",
   },
   {
+    path: "/tools/merkle-tree",
+    title: "Merkle tree calculator",
+    summary:
+      "Build a SHA-256 Merkle root from a list, get the inclusion proof for any item, and check a proof against a root, in the browser.",
+    section: "Tools",
+    priority: 0.8,
+    changeFrequency: "yearly",
+  },
+  {
+    path: "/tools/json-canonicalizer",
+    title: "JSON canonicalizer and hash",
+    summary:
+      "Turn JSON into its canonical form with sorted keys and no spaces, find duplicate keys, and get the SHA-256 of the result, in the browser.",
+    section: "Tools",
+    priority: 0.8,
+    changeFrequency: "yearly",
+  },
+  {
+    path: "/tools/cid-decoder",
+    title: "CID decoder",
+    summary:
+      "Read the version, codec, hash function, and hex digest inside an IPFS CID, convert CIDv0 to CIDv1 and back, or make a CID from a SHA-256.",
+    section: "Tools",
+    priority: 0.8,
+    changeFrequency: "yearly",
+  },
+  {
     path: "/guides",
     title: "Guides",
     summary:
-      "Step-by-step guides: prove a file existed on a date, store a file on a blockchain, verify evidence offline, read a report, and seal a release.",
+      "Step-by-step guides: prove a file existed on a date, store a file on a blockchain, verify evidence offline, check a backup, find out why a checksum fails, and seal a release.",
     section: "Guides and reference",
     priority: 0.8,
     changeFrequency: "weekly",
@@ -103,7 +139,7 @@ export const PUBLIC_PAGES: readonly PublicPage[] = [
     path: "/compare",
     title: "Comparisons",
     summary:
-      "FileOnChain next to OpenTimestamps, C2PA, Sigstore, RFC 3161 timestamping, IPFS, and AI observability tools, with when to choose each.",
+      "FileOnChain next to OpenTimestamps, C2PA, Sigstore, GitHub attestations, RFC 3161 timestamping, IPFS, Arweave, and AI observability tools, with when to choose each.",
     section: "Guides and reference",
     priority: 0.8,
     changeFrequency: "monthly",
@@ -112,7 +148,7 @@ export const PUBLIC_PAGES: readonly PublicPage[] = [
     path: "/glossary",
     title: "Glossary",
     summary:
-      "Plain definitions of evidence envelopes, artifact and envelope signatures, settlement receipts, CIDs, Merkle roots, canonical JSON, and anchoring.",
+      "Plain definitions of evidence envelopes, artifact and envelope signatures, settlement receipts, proof of existence, trusted timestamps, CIDs, Merkle roots, and anchoring.",
     section: "Guides and reference",
     priority: 0.7,
     changeFrequency: "monthly",
@@ -201,6 +237,15 @@ export const PUBLIC_PAGES: readonly PublicPage[] = [
     section: "Project",
     priority: 0.6,
     changeFrequency: "weekly",
+  },
+  {
+    path: "/about",
+    title: "About",
+    summary:
+      "What FileOnChain is, who builds it, how it is paid for, how the site is kept accurate, and what the project does not claim.",
+    section: "Project",
+    priority: 0.5,
+    changeFrequency: "monthly",
   },
   {
     path: "/contact",

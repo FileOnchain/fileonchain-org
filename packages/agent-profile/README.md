@@ -15,6 +15,10 @@ Profile documentation:
 
 ## Install
 
+Not on npm yet. Until it is, install from packed tarballs as described in
+[Install from the repository](../sdk/README.md#install-from-the-repository).
+Once published:
+
 ```bash
 pnpm add @fileonchain/agent-profile   # brings @fileonchain/protocol
 ```

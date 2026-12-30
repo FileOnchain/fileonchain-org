@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHeader } from "@/components/layout/PageHeader";
+import PageJsonLd from "@/components/PageJsonLd";
 import { Card } from "@/components/ui/Card";
 import ContactForm from "@/components/contact/ContactForm";
 import { pageMetadata } from "@/lib/seo";
@@ -44,6 +45,7 @@ const linkClass = "text-sm text-primary underline underline-offset-2";
  *  `POST /api/contact`) plus pointers to the public channels. */
 const ContactPage = () => (
   <PageShell size="wide" padding="lg" atmosphere>
+    <PageJsonLd path="/contact" type="ContactPage" />
     <PageHeader
       className="mb-8"
       index="13"

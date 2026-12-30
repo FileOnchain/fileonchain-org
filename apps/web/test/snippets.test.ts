@@ -12,6 +12,12 @@ import { MCP_CLAUDE_CODE_SNIPPET, MCP_CONFIG_SNIPPET, MCP_QUICKSTART_SNIPPET } f
  */
 const examplePath = path.resolve(__dirname, "../src/lib/snippets/sdk-quickstart.example.ts");
 
+/** The file a package's bin points at, so the from-repo paths cannot go stale. */
+const packageBin = (dir: string, bin: string): string => {
+  const manifest = path.resolve(__dirname, `../../../packages/${dir}/package.json`);
+  return JSON.parse(readFileSync(manifest, "utf8")).bin[bin].replace(/^\.\//, "");
+};
+
 describe("developer quickstart snippets", () => {
   it("extracts only the part of the SDK example below the marker", () => {
     const snippet = extractSnippet(readFileSync(examplePath, "utf8"));
@@ -29,15 +35,21 @@ describe("developer quickstart snippets", () => {
     expect(() => extractSnippet("const x = 1;")).toThrow(/marker/);
   });
 
-  it("uses the published verify bin and the verifier's own status words", () => {
-    expect(CLI_QUICKSTART_SNIPPET).toContain("npx -p @fileonchain/verify fileonchain verify evidence.json");
+  it("runs the built verify bin and the verifier's own status words", () => {
+    expect(CLI_QUICKSTART_SNIPPET).toContain("node packages/verify/dist/cli.js verify evidence.json");
+    expect(packageBin("verify", "fileonchain")).toBe("dist/cli.js");
     expect(CLI_QUICKSTART_SNIPPET).toMatch(/result: (VALID|VALID-WITH-WARNINGS|INCOMPLETE|INVALID)/);
     expect(CLI_QUICKSTART_SNIPPET).not.toMatch(/\bverified\b/i);
   });
 
-  it("names the real MCP package, tools, and env var", () => {
-    expect(MCP_CLAUDE_CODE_SNIPPET).toBe("claude mcp add fileonchain -- npx -y @fileonchain/mcp");
-    expect(JSON.parse(MCP_CONFIG_SNIPPET).mcpServers.fileonchain.args).toEqual(["-y", "@fileonchain/mcp"]);
+  it("names the real MCP entry file, tools, and env var", () => {
+    expect(MCP_CLAUDE_CODE_SNIPPET).toContain(
+      'claude mcp add fileonchain -- node "$PWD/packages/mcp/dist/index.js"',
+    );
+    expect(packageBin("mcp", "fileonchain-mcp")).toBe("dist/index.js");
+    expect(JSON.parse(MCP_CONFIG_SNIPPET).mcpServers.fileonchain.args).toEqual([
+      "/absolute/path/to/fileonchain-org/packages/mcp/dist/index.js",
+    ]);
     expect(MCP_QUICKSTART_SNIPPET).toContain("verify_evidence");
     expect(MCP_QUICKSTART_SNIPPET).toContain("FILEONCHAIN_API_KEY");
   });

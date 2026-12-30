@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CHAINS } from "@fileonchain/sdk";
 import { PageShell } from "@/components/layout/PageShell";
+import PageJsonLd from "@/components/PageJsonLd";
 import { PageHeader } from "@/components/layout/PageHeader";
 import DonationsFeed from "@/components/donations/DonationsFeed";
 import DonateButton from "@/components/donations/DonateButton";
@@ -60,6 +61,7 @@ export default async function DonationsPage() {
 
   return (
     <PageShell size="wide" padding="lg" atmosphere>
+      <PageJsonLd path="/donations" />
       <PageHeader
         className="mb-8"
         index="04"

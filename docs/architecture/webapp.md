@@ -25,7 +25,13 @@ rules every session needs. Keep this current when the code changes.
   is listed on the index only), `/integrations/[family]` (one page per
   chain family from the registry + `lib/networks/families.ts`; `noindex`
   and out of the sitemap until one of its chains is `active`),
-  `/tools/file-hash` and `/tools/storage-calculator` (fully client-side),
+  `/tools` (index, generated from the `Tools` section of
+  `lib/public-pages.ts`) with `/tools/{file-hash,storage-calculator,
+  merkle-tree,json-canonicalizer,cid-decoder}` (fully client-side; one
+  template in `components/tools/ToolPage.tsx`, pure logic in `lib/tools/`),
+  `/about`, `/<kind>/<slug>.md` (Markdown version of every guide,
+  comparison, glossary, and blog page: `lib/markdown.ts`, served by
+  `app/md/[kind]/[slug]` through a rewrite in `next.config.ts`),
   `/contact` (public form; `POST /api/contact`
   validates with `lib/contact.ts`, rate-limits per IP, and emails the
   team through Resend via `lib/server/resend.ts`; needs `RESEND_API_KEY`

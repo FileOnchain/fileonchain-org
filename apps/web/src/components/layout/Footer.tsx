@@ -18,6 +18,7 @@ const PRODUCT_LINKS = [
   { href: "/verify", label: "Verify a package" },
   { href: "/integrations", label: "Integrations" },
   { href: "/explorer", label: "Explorer" },
+  { href: "/leaderboard", label: "Leaderboard" },
   { href: "/dashboard", label: "Dashboard" },
 ] as const;
 
@@ -25,8 +26,8 @@ const LEARN_LINKS = [
   { href: "/guides", label: "Guides" },
   { href: "/compare", label: "Comparisons" },
   { href: "/glossary", label: "Glossary" },
+  { href: "/tools", label: "Free tools" },
   { href: "/tools/file-hash", label: "File hash checker" },
-  { href: "/tools/storage-calculator", label: "Storage calculator" },
   { href: "/blog", label: "Blog" },
   { href: "/#faq", label: "FAQ" },
 ] as const;
@@ -41,6 +42,7 @@ const RESOURCE_LINKS = [
   },
   { href: GITHUB_REPO, label: "GitHub repository" },
   { href: "/changelog", label: "Changelog", internal: true },
+  { href: "/about", label: "About", internal: true },
   { href: "/contact", label: "Contact", internal: true },
 ] as const;
 
@@ -50,13 +52,13 @@ const ORG_SOCIALS = [
 ] as const;
 
 const AUTHOR_LINKS = [
-  { href: "https://github.com/marc-aurele-besner", label: "Marc-Aurèle on GitHub", Icon: FaGithub },
+  { href: siteConfig.author.github, label: "Marc-Aurèle on GitHub", Icon: FaGithub },
   {
-    href: "https://www.linkedin.com/in/marc-aurele-besner/",
+    href: siteConfig.author.linkedin,
     label: "Marc-Aurèle on LinkedIn",
     Icon: FaLinkedin,
   },
-  { href: "https://x.com/marcaureleb", label: "Marc-Aurèle on X", Icon: FaTwitter },
+  { href: siteConfig.author.twitter, label: "Marc-Aurèle on X", Icon: FaTwitter },
 ] as const;
 
 const columnHeading =
@@ -217,7 +219,7 @@ const Footer = () => (
           evidence envelopes · independently verifiable
         </p>
         <div className="flex items-center gap-3">
-          <span>Built by Marc-Aurèle Besner</span>
+          <span>Built by {siteConfig.author.name}</span>
           {AUTHOR_LINKS.map(({ href, label, Icon }) => (
             <a
               key={label}
