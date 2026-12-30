@@ -101,7 +101,7 @@ endpoint in this group.
   (caller-supplied, no DB lookup).
 - **Retention** — `GET /api/v1/retention` returns the effective
   window for the org; `PATCH /api/v1/retention` upserts (org-scoped API
-  key). The dashboard editor at `apps/web/src/app/cloud/retention`
+  key of an org owner or admin; project keys are refused). The dashboard editor at `apps/web/src/app/cloud/retention`
   writes through the session-authed
   `PATCH /api/organizations/:id/retention` (owner/admin). Default
   window: 180 days. New envelopes are stamped with `expires_at` at
@@ -142,7 +142,10 @@ They are *additive* — none of the existing surfaces change.
   `evidence.sealed`, `evidence.verified`, `evidence.expired`,
   `agent_run.sealed`, `anchor.job.settled`, `signer.rotated`,
   `signer.revoked`, `compliance_report.generated`. v1 routes at
-  `/api/v1/webhooks*` + dashboard at `/cloud/webhooks`.
+  `/api/v1/webhooks*` + dashboard at `/cloud/webhooks`. An endpoint
+  receives events from the whole org, so creating, editing, disabling,
+  and rotating need the org-scoped key of an org owner or admin; project
+  keys are refused. Reads and redelivery work with any org key.
 
 - **Bulk `.evidence.json` exports** — gated on
   `FILEONCHAIN_CLOUD_EXPORTS_ENABLED`. New `export_job` table. The
@@ -192,7 +195,7 @@ POST /api/v1/agent-runs             sealAgentRun as a service (Agent Evidence Pr
 GET  /api/v1/agent-runs/:runId      run-centric view: envelopes for a run/session
 POST /api/v1/verify                 run the open verifier server-side, return the report
 GET  /api/v1/retention              effective retention window for the org
-PATCH /api/v1/retention             upsert the org's retention window (days)
+PATCH /api/v1/retention             upsert the org's window (days); org owner/admin, no project keys
 GET  /api/v1/credits                credit balance and ledger        (exists)
 POST /api/v1/anchor                 settlement-only job              (exists)
 
@@ -207,7 +210,7 @@ DELETE /api/projects/:id/members/:userId            remove
 POST   /api/projects/:id/signer                     generate / rotate / revoke the project's service key
 POST   /api/v1/evidence?server_sign_project=1       project-attributed envelope sealing
 
-# Webhooks flag
+# Webhooks flag (writes except redeliver: org owner/admin, no project keys)
 GET    /api/v1/webhooks                             list endpoints
 POST   /api/v1/webhooks                             create (returns signing secret once)
 GET    /api/v1/webhooks/:id                         read
