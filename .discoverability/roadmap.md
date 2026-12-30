@@ -16,7 +16,7 @@ Updated 2026-12-23. Mode: run.
 ## Next
 | # | Skill | Why (evidence) | Pages or fixes | Potential | Confidence | Effort | Risk | Status |
 |---|-------|----------------|----------------|-----------|------------|--------|------|--------|
-| 8 | (packages) | `@fileonchain/*` returns 404 on npm while the site shows install commands | 1 | 3 | 3 | 2 | none | blocked: owner publishes |
+| 8 | (packages) | `@fileonchain/*` returns 404 on npm; the site now shows from-repo commands, see `docs/deploy/npm-publishing.md` | 1 | 3 | 3 | 2 | none | blocked: owner publishes |
 | 9 | discoverability-regression | Unit tests cover content; nothing checks rendered pages in CI | 1 workflow | 2 | 3 | 2 | none | todo |
 | 10 | how-to-pages | MCP setup guide for Claude and Cursor, once `@fileonchain/mcp` installs from npm | 1 | 2 | 2 | 1 | none | blocked by 8 |
 
