@@ -182,6 +182,11 @@ the same value. The rules:
    first unit (0xD800–0xDBFF) sorts *below* BMP characters above it,
    so e.g. the key U+10000 sorts before U+FB00. Implementations in
    other languages **MUST** reproduce UTF-16 code unit order exactly.
+   Keys that look like whole numbers are ordinary strings: `"10"` sorts
+   before `"9"`. ECMAScript objects enumerate such keys first, in
+   numeric order, so an implementation **MUST NOT** rely on object
+   enumeration (e.g. `JSON.stringify` of an object built in sorted
+   order) to write them.
 2. Arrays **MUST** be serialized in place; element order is
    significant.
 3. There **MUST** be no insignificant whitespace.
@@ -675,6 +680,14 @@ verbatim as legacy records under `extensions["org.fileonchain.legacy"]`
 alongside a migration statement, and the migrated envelope carries no
 artifact signatures of its own.
 
+Legacy signing payloads keep the encoder they were signed with. It
+differs from §6 in one ordering rule: within an object, integer-like
+keys (`"0"` through `"4294967294"`, no leading zeros) come first, in
+ascending numeric order, and all other keys follow in UTF-16 code unit
+order. In practice this concerns keys in `artifact.metadata`. An
+independent legacy verifier **MUST** reproduce this order; it never
+applies to protocol envelopes.
+
 ## 16. Security considerations
 
 ### 16.1 Canonicalization ambiguity
@@ -881,8 +894,10 @@ agent signers; a fully-receipted, envelope-signed envelope; tampered
 and removed receipts (envelope digest mismatch → `invalid`); a wrong
 subject digest; a bit-flipped ed25519 signature (`invalid`); an
 unregistered profile and an unknown extension (both preserved,
-`valid-with-warnings`); and a `legacy-evidence-v1` package with its
-migrated counterpart.
+`valid-with-warnings`); a signed envelope whose claims use whole-number
+keys, which fails its digest and signature checks in any implementation
+that orders those keys numerically (§6 rule 1); and a
+`legacy-evidence-v1` package with its migrated counterpart.
 
 A conforming verifier **MUST** reproduce every `expectedStatus` in the
 manifest.
