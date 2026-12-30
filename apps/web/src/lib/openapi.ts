@@ -122,6 +122,8 @@ const PUBLIC: Json[] = [];
 
 const BAD_KEY = error("Missing, invalid, or revoked API key.");
 const ORG_KEY_REQUIRED = error("The key is personal; this endpoint needs an organization or project key (`org_scoped_key_required`).");
+const ORG_ADMIN_KEY_REQUIRED = error("The key's owner is not an owner or admin of the organization, or the key is limited to a project.");
+const NOT_A_MEMBER = "The key's owner is no longer a member of the organization.";
 const BAD_ORG_KEY = error("Missing, invalid, or revoked API key, or a personal key where an organization or project key is needed.");
 const RATE_LIMITED = error("Rate limit exceeded (`rate_limited`).");
 const INTERNAL = error("Unexpected server error. On most endpoints this is also the answer when a rate limit is exceeded.");
@@ -403,7 +405,8 @@ const paths: Record<string, Record<string, Operation>> = {
         "200": json("The saved window.", ref("RetentionPolicy")),
         "400": error("`windowDays` is not a positive integer."),
         "401": BAD_KEY,
-        "403": ORG_KEY_REQUIRED,
+        "403": error("The key is personal (`org_scoped_key_required`) or limited to a project, or its owner is not an owner or admin of the organization."),
+        "404": error(NOT_A_MEMBER),
         "503": EVIDENCE_OFF,
       },
     }),
@@ -538,6 +541,8 @@ const paths: Record<string, Record<string, Operation>> = {
         ),
         "400": error("Invalid `url` or no known event in `events`."),
         "401": BAD_ORG_KEY,
+        "403": ORG_ADMIN_KEY_REQUIRED,
+        "404": error(NOT_A_MEMBER),
         "503": WEBHOOKS_OFF,
       },
     }),
@@ -577,7 +582,8 @@ const paths: Record<string, Record<string, Operation>> = {
         "200": json("The updated endpoint.", object({ endpoint: ref("WebhookEndpoint") })),
         "400": error("Invalid `url`."),
         "401": BAD_ORG_KEY,
-        "404": error("Webhook not found."),
+        "403": ORG_ADMIN_KEY_REQUIRED,
+        "404": error(`Webhook not found, or: ${NOT_A_MEMBER}`),
         "503": WEBHOOKS_OFF,
       },
     }),
@@ -590,7 +596,8 @@ const paths: Record<string, Record<string, Operation>> = {
       responses: {
         "200": json("Done.", ref("Ok")),
         "401": BAD_ORG_KEY,
-        "404": error("Webhook not found."),
+        "403": ORG_ADMIN_KEY_REQUIRED,
+        "404": error(`Webhook not found, or: ${NOT_A_MEMBER}`),
         "503": WEBHOOKS_OFF,
       },
     }),
@@ -605,7 +612,8 @@ const paths: Record<string, Record<string, Operation>> = {
       responses: {
         "200": json("The new secret, which is not shown again.", object({ secret: string, secretPreview: string })),
         "401": BAD_ORG_KEY,
-        "404": error("Webhook not found."),
+        "403": ORG_ADMIN_KEY_REQUIRED,
+        "404": error(`Webhook not found, or: ${NOT_A_MEMBER}`),
         "503": WEBHOOKS_OFF,
       },
     }),
