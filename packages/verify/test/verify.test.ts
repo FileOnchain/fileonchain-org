@@ -13,6 +13,7 @@ import {
   type EvidenceEnvelope,
   type SubjectDescriptor,
 } from "@fileonchain/protocol";
+import { signingPayload } from "@fileonchain/utils";
 import { verifyEnvelope, verifyEvidenceJson } from "../src/index";
 
 const fixturesDir = resolve(dirname(fileURLToPath(import.meta.url)), "../../protocol/fixtures");
@@ -43,6 +44,27 @@ describe("conformance fixtures", () => {
     const report = await verifyEvidenceJson(raw, { subjectBytes: bytes });
     expect(report.checks.find((c) => c.name === "subject-sha256")?.status).toBe("pass");
     expect(report.ok).toBe(true);
+  });
+});
+
+describe("whole-number keys", () => {
+  it("digests and signs protocol envelopes with keys in string order", async () => {
+    const raw = readFileSync(resolve(fixturesDir, "whole-number-keys.json"), "utf8");
+    const report = await verifyEvidenceJson(raw);
+    const signatures = report.checks.filter((c) => /^(envelope-)?signature\[\d+\]$/.test(c.name));
+    expect(signatures.map((c) => c.status)).toEqual(["pass", "pass", "pass"]);
+  });
+
+  it("keeps the numeric order legacy signatures were made over", () => {
+    // Frozen: legacy packages must verify forever, so these bytes never change.
+    const payload = signingPayload({
+      p: "fileonchain-evidence",
+      v: 1,
+      artifact: { cid: "c", sha256: "s", metadata: { "9": "b", "10": "a", "01": "c" } },
+    });
+    expect(payload).toBe(
+      '{"artifact":{"cid":"c","metadata":{"9":"b","10":"a","01":"c"},"sha256":"s"},"p":"fileonchain-evidence","v":1}',
+    );
   });
 });
 

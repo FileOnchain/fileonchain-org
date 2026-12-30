@@ -20,7 +20,7 @@ verifier, fixtures, hosted API) already speaks JSON.
 ## Decision
 
 Protocol version 1 computes all digests and signing payloads over
-**canonical JSON**: object keys sorted by Unicode code point at every
+**canonical JSON**: object keys sorted by UTF-16 code unit at every
 depth, arrays in place, no insignificant whitespace, UTF-8 bytes;
 `undefined` members omitted, `undefined` array elements and non-finite
 numbers rejected; strings not Unicode-normalized; numbers preferably

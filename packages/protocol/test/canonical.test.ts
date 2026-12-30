@@ -73,6 +73,20 @@ describe("canonicalStringify", () => {
     );
   });
 
+  it("sorts whole-number keys as strings, not numerically", () => {
+    // JavaScript objects enumerate "9" before "10" whatever the insertion
+    // order, so these bytes cannot come from JSON.stringify of an object.
+    expect(canonicalStringify({ "9": 2, "10": 1 })).toBe('{"10":1,"9":2}');
+    expect(canonicalStringify({ a: [{ "2": "b", "-1": "a", "10": { "3": 0, "20": 1 } }] })).toBe(
+      '{"a":[{"-1":"a","10":{"20":1,"3":0},"2":"b"}]}',
+    );
+  });
+
+  it("rejects holes in sparse arrays", () => {
+    // eslint-disable-next-line no-sparse-arrays
+    expect(() => canonicalStringify([1, , 2])).toThrow(/array element/);
+  });
+
   it("is stable regardless of insertion order", () => {
     const a = canonicalStringify({ x: 1, y: [true, null], z: "s" });
     const b = canonicalStringify({ z: "s", y: [true, null], x: 1 });

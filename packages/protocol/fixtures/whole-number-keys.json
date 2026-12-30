@@ -1,0 +1,76 @@
+{
+  "protocol": "fileonchain-evidence",
+  "version": 1,
+  "subject": {
+    "type": "artifact",
+    "digests": {
+      "sha256": "cf3315e196480491a6eb663f80effcca46536d8c9a9a181ff49d900a4253e3de"
+    },
+    "mediaType": "text/plain",
+    "size": 41,
+    "name": "run-42.txt"
+  },
+  "claims": {
+    "com.example.batch": {
+      "steps": {
+        "2": "hash",
+        "9": "sign",
+        "10": "anchor",
+        "100": "verify",
+        "01": "intake",
+        "total": 5
+      }
+    }
+  },
+  "signatures": [
+    {
+      "signer": {
+        "kind": "wallet",
+        "publicKey": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "scheme": "eip191"
+      },
+      "payloadDigest": "281ae720534304ce65ae13fb188597c7bfedf3d196eda02d33ff58662f396778",
+      "signature": "0xaa90a3afc5d17ce42b10529c5164d3a1b90b3a5a481d413bd0a8bfae8714d9a27618ecc9e01b0af1430606c542f8d937fa12d15b4ddd6a7c121ffc2f05d95b4d1c",
+      "signedAt": "2026-07-11T12:00:00Z"
+    },
+    {
+      "signer": {
+        "kind": "agent",
+        "id": "agent://reporter-1",
+        "publicKey": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+        "scheme": "ed25519",
+        "onBehalfOf": {
+          "kind": "organization",
+          "id": "example.org"
+        }
+      },
+      "payloadDigest": "281ae720534304ce65ae13fb188597c7bfedf3d196eda02d33ff58662f396778",
+      "signature": "c1bed4893433d574a1a61a46d5bf3bbc17a369857dd7a3147ce6220467cc37e2c003aa383050669022785a1d819520d180afaa87f51048a2ddbc6287288be007",
+      "signedAt": "2026-07-11T12:00:00Z"
+    }
+  ],
+  "receipts": {
+    "storage": [],
+    "settlement": [],
+    "inclusion": []
+  },
+  "createdAt": "2026-07-11T12:00:00Z",
+  "envelope": {
+    "digest": {
+      "sha256": "6fac0d72635856f8e35eea3531dc25c2862074a0e85902edb6a845747a707ee9"
+    },
+    "signatures": [
+      {
+        "signer": {
+          "kind": "organization",
+          "id": "example.org",
+          "publicKey": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+          "scheme": "ed25519"
+        },
+        "payloadDigest": "289a01e0bc46dd22ddb5a8848d04377aa5ba71576f9734dafbe0217c122a2aef",
+        "signature": "3d1d2cb9cf943a3ce854d21444054c766f0444b7494de237b807adc292ecdc71633a6926fdfca2e9f41929afee2a4af92071885fed96835593a64a24a430ef0e",
+        "signedAt": "2026-07-11T12:00:00Z"
+      }
+    ]
+  }
+}
