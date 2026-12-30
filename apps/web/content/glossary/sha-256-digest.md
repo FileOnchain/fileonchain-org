@@ -5,7 +5,7 @@ aliases: SHA-256 hash, file hash, checksum
 description: A SHA-256 digest is a 64-character fingerprint of a file's exact bytes. What it shows, what changes it, and how it differs from a CID or a signature.
 answer: A SHA-256 digest is a 64-character fingerprint of a file's exact bytes. The same bytes always give the same digest, and changing a single byte gives a completely different one. You cannot rebuild the file from it.
 related: /tools/file-hash, /glossary/cid, /guides/prove-a-file-existed-on-a-date, /glossary/canonical-json
-updated: 2026-12-23
+updated: 2026-12-30
 ---
 
 ## See it for yourself
@@ -23,6 +23,8 @@ One capital letter, and nothing in common. Try your own file in the [file hash c
 - Uploading a photo to a service that recompresses it
 - Converting line endings when text moves between Windows and other systems
 
+If a checksum fails and you do not know why, work through [the usual causes](/guides/why-a-sha-256-checksum-does-not-match).
+
 Renaming a file does not change its digest. The name is not part of the bytes.
 
 ## Digest, CID, or signature?
@@ -33,4 +35,4 @@ Renaming a file does not change its digest. The name is not part of the bytes.
 
 ## In an evidence envelope
 
-The digest sits in `subject.digests.sha256`. Every verifier has to support SHA-256. Other algorithms may appear next to it.
+The digest sits in `subject.digests.sha256`. Every verifier has to support SHA-256, for which nobody has published a [collision](/glossary/hash-collision). Other algorithms may appear next to it.

@@ -3,8 +3,8 @@ title: FileOnChain vs RFC 3161 timestamping
 seo: Blockchain vs RFC 3161 Timestamping
 description: RFC 3161 relies on a trusted authority to sign the time. Blockchain anchoring relies on a public network. Compare trust, cost, privacy, and acceptance.
 answer: With RFC 3161, a named timestamping authority signs your file's hash and the time. With blockchain anchoring, a public network records the hash in a block. Choose the authority when a rule or a counterparty asks for one. Choose a public network when you do not want the proof to rest on a single organization.
-related: /compare/fileonchain-vs-opentimestamps, /guides/prove-a-file-existed-on-a-date, /glossary/settlement-receipt, /glossary/anchoring
-updated: 2026-12-23
+related: /glossary/trusted-timestamp, /compare/fileonchain-vs-opentimestamps, /guides/prove-a-file-existed-on-a-date, /glossary/settlement-receipt, /glossary/anchoring
+updated: 2026-12-30
 ---
 
 ## Side by side

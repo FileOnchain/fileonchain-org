@@ -18,6 +18,7 @@ const PRODUCT_LINKS = [
   { href: "/verify", label: "Verify a package" },
   { href: "/integrations", label: "Integrations" },
   { href: "/explorer", label: "Explorer" },
+  { href: "/leaderboard", label: "Leaderboard" },
   { href: "/dashboard", label: "Dashboard" },
 ] as const;
 
