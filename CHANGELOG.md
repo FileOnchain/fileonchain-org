@@ -37,6 +37,12 @@ format regular:
   `@fileonchain/verify`, so `node packages/mcp/dist/index.js` stopped with
   a module error at startup
 
+### Cloud
+
+- Removing someone from an organization, or leaving it, revokes the
+  organization and project API keys they made there. Those keys kept
+  working before. Keys of people who were removed earlier are refused too
+
 ### Webapp
 
 - Install snippets for the SDK, the verifier CLI, and the MCP server now

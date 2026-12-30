@@ -267,6 +267,9 @@ Using Cloud changes *who does the work*, not *what the evidence is*:
   jobs store digests and metadata, never content.
 - API keys are stored hashed; BYOK provider credentials are sealed
   with a server-side encryption key.
+- Organization and project API keys work only while the person who made
+  them is a member of the organization. Removing a member, or leaving,
+  revokes them; personal keys are not affected.
 - Account data (auth identities, wallets, credit ledger, activity
   logs, job records) lives in FileOnChain's database and is not part
   of any envelope unless you put it in claims.
