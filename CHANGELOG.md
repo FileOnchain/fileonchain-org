@@ -50,6 +50,9 @@ format regular:
   project-scoped keys are refused. Any member's key was accepted before.
   Reading them and redelivering a webhook still work with any
   organization key
+- Removing someone from an organization, or leaving it, revokes the
+  organization and project API keys they made there. Those keys kept
+  working before. Keys of people who were removed earlier are refused too
 
 ### Webapp
 

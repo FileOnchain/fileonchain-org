@@ -1,7 +1,8 @@
 import "server-only";
 
-import { and, count, desc, eq } from "drizzle-orm";
+import { and, count, desc, eq, isNull } from "drizzle-orm";
 import {
+  apiKeys,
   db,
   organizationMembers,
   organizations,
@@ -254,6 +255,11 @@ export const addOrganizationMember = async (
   };
 };
 
+/**
+ * Remove a member, or leave (self). Their org and project keys for this
+ * organization are revoked with the membership, so access ends at once and
+ * does not come back if they are added again later.
+ */
 export const removeOrganizationMember = async (
   userId: string,
   orgId: string,
@@ -273,12 +279,25 @@ export const removeOrganizationMember = async (
   if (!isSelf && !canRemoveOthers)
     throw new OrgError(403, "Not allowed to remove that member");
 
-  await db
-    .delete(organizationMembers)
-    .where(
-      and(
-        eq(organizationMembers.orgId, orgId),
-        eq(organizationMembers.userId, targetUserId),
-      ),
-    );
+  await db.transaction(async (tx) => {
+    await tx
+      .delete(organizationMembers)
+      .where(
+        and(
+          eq(organizationMembers.orgId, orgId),
+          eq(organizationMembers.userId, targetUserId),
+        ),
+      );
+    // Project keys carry the parent orgId too, so this covers both scopes.
+    await tx
+      .update(apiKeys)
+      .set({ revokedAt: new Date() })
+      .where(
+        and(
+          eq(apiKeys.orgId, orgId),
+          eq(apiKeys.userId, targetUserId),
+          isNull(apiKeys.revokedAt),
+        ),
+      );
+  });
 };
