@@ -44,6 +44,12 @@ format regular:
   project-scoped keys are refused. A key from any member was accepted
   before. Signed-in owners and admins can use it too: their changes were
   silently dropped
+- `PATCH /api/v1/retention` and creating, editing, disabling, or rotating
+  the secret of a webhook under `/api/v1/webhooks` have the same check:
+  the API key must belong to an organization owner or admin, and
+  project-scoped keys are refused. Any member's key was accepted before.
+  Reading them and redelivering a webhook still work with any
+  organization key
 
 ### Webapp
 
