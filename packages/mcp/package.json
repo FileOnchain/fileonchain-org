@@ -15,6 +15,9 @@
   "bin": {
     "fileonchain-mcp": "dist/index.js"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup",
     "lint": "tsc --noEmit",

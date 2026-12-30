@@ -8,7 +8,15 @@ export default defineConfig({
   // Inline the workspace packages: their workspace exports point at .ts
   // sources, so a non-bundled dist would be unrunnable straight from the
   // repo (`node packages/mcp/dist/index.js`).
-  noExternal: ["@fileonchain/utils", "@fileonchain/api"],
+  // Every @fileonchain package reached from src must be listed, including
+  // the ones @fileonchain/verify pulls in.
+  noExternal: [
+    "@fileonchain/utils",
+    "@fileonchain/api",
+    "@fileonchain/verify",
+    "@fileonchain/protocol",
+    "@fileonchain/agent-profile",
+  ],
   dts: false,
   sourcemap: true,
   clean: true,

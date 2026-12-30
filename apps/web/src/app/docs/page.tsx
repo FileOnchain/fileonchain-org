@@ -9,6 +9,7 @@ import CodeBlock from "@/components/docs/CodeBlock";
 import { CHAIN_FAMILIES } from "@fileonchain/sdk";
 import { FAMILY_TRANSPORTS } from "@/lib/networks/families";
 import { pageMetadata } from "@/lib/seo";
+import { SDK_INSTALL_SNIPPET } from "@/lib/snippets/install";
 import { MCP_CLAUDE_CODE_SNIPPET, MCP_CONFIG_SNIPPET } from "@/lib/snippets/mcp";
 
 export const metadata: Metadata = pageMetadata({
@@ -25,12 +26,6 @@ const GITHUB_PACKAGES = "https://github.com/FileOnchain/fileonchain-org/tree/mai
 /* ------------------------------------------------------------------ */
 /* Code snippets, kept as constants so the JSX below stays readable. */
 /* ------------------------------------------------------------------ */
-
-const INSTALL_SNIPPET = `pnpm add @fileonchain/sdk
-# EVM chains additionally need:       pnpm add viem
-# Substrate chains additionally need: pnpm add @polkadot/api
-# Solana chains additionally need:    pnpm add @solana/web3.js
-# The other nine families are dependency-free.`;
 
 const REGISTRY_SNIPPET = `import { CHAINS, getChain, getChainsByFamily, buildTxUrl, isValidCID } from "@fileonchain/sdk";
 
@@ -286,7 +281,7 @@ const DocsPage = () => (
           </Card>
         </div>
 
-        <CodeBlock title="terminal" language="sh" code={INSTALL_SNIPPET} />
+        <CodeBlock title="terminal" language="sh" code={SDK_INSTALL_SNIPPET} />
       </section>
 
       {/* ------------------------------------------------------------ */}
@@ -541,11 +536,12 @@ const DocsPage = () => (
           <code className="font-mono text-xs">get_credits</code>) spend account
           credits through the hosted API, the server never holds private keys.
         </p>
-        <CodeBlock title="mcp-config.json" language="json" code={MCP_CONFIG_SNIPPET} />
-        <p className="max-w-[70ch] text-sm leading-relaxed text-muted md:text-base">
-          Or with the Claude Code CLI:
-        </p>
         <CodeBlock title="terminal" language="sh" code={MCP_CLAUDE_CODE_SNIPPET} />
+        <p className="max-w-[70ch] text-sm leading-relaxed text-muted md:text-base">
+          Cursor, Claude Desktop, and other JSON-configured clients use the same
+          build. Replace the path with the location of your clone:
+        </p>
+        <CodeBlock title="mcp-config.json" language="json" code={MCP_CONFIG_SNIPPET} />
         <p className="max-w-[70ch] text-sm leading-relaxed text-muted md:text-base">
           <code className="font-mono text-xs">FILEONCHAIN_API_KEY</code> is required
           only for the anchoring tools;{" "}

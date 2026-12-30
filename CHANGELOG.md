@@ -18,8 +18,17 @@ format regular:
 
 ## Unreleased
 
+### SDK
+
+- The MCP server runs from a built clone again: its bundle was missing
+  `@fileonchain/verify`, so `node packages/mcp/dist/index.js` stopped with
+  a module error at startup
+
 ### Webapp
 
+- Install snippets for the SDK, the verifier CLI, and the MCP server now
+  build from the repository. They used npm commands for packages that are
+  not on npm yet
 - The homepage hero is now a live 3D digest: type any text and the 256
   sapphire blades of a turned seal redraw its real SHA-256, hashed in the
   browser. The seal assembles as the page opens and comes apart in layers
