@@ -47,6 +47,14 @@ format regular:
 - Removing someone from an organization, or leaving it, revokes the
   organization and project API keys they made there. Those keys kept
   working before. Keys of people who were removed earlier are refused too
+- Removing someone from an organization, or leaving it, also ends their
+  project roles. A removed project lead could still change quotas and
+  members, rotate the project signer, and delete the project. A project
+  left without a lead goes to the organization's owner. A database
+  migration applies both rules to people who were removed earlier
+- Removing someone from a project revokes the API keys they made for it,
+  which kept sealing into the project before. A project API key can no
+  longer be created under an organization the project is not part of
 
 ### Webapp
 
