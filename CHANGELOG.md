@@ -39,6 +39,11 @@ format regular:
 
 ### Cloud
 
+- `PATCH /api/v1/sla` checks the role of the person behind an API key:
+  only organization owners and admins can change the tier and limits, and
+  project-scoped keys are refused. A key from any member was accepted
+  before. Signed-in owners and admins can use it too: their changes were
+  silently dropped
 - Removing someone from an organization, or leaving it, revokes the
   organization and project API keys they made there. Those keys kept
   working before. Keys of people who were removed earlier are refused too

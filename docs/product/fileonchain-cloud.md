@@ -229,7 +229,7 @@ GET    /api/v1/compliance-reports                   list recent reports
 POST   /api/v1/compliance-reports                   on-demand generation
 GET    /api/v1/compliance-reports/:id               fetch the signed envelope
 GET    /api/v1/sla                                  current tier + limits
-PATCH  /api/v1/sla                                  admin-only tier change
+PATCH  /api/v1/sla                                  tier + limits; org owner/admin, no project keys
 ```
 
 Design commitments for this surface, stated now: every write endpoint
