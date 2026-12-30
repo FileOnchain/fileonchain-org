@@ -146,6 +146,11 @@ They are *additive* — none of the existing surfaces change.
   receives events from the whole org, so creating, editing, disabling,
   and rotating need the org-scoped key of an org owner or admin; project
   keys are refused. Reads and redelivery work with any org key.
+  The URL must be `https://` on a public host. The rule is checked when
+  the URL is saved and again at each delivery, against the addresses the
+  name resolves to. A `307` or `308` redirect is followed if its target
+  passes the same check; any other redirect counts as a failed attempt.
+  Under `next dev` only, `http://localhost` is accepted too.
 
 - **Bulk `.evidence.json` exports** — gated on
   `FILEONCHAIN_CLOUD_EXPORTS_ENABLED`. New `export_job` table. The

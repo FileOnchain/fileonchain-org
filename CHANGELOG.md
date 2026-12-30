@@ -50,6 +50,13 @@ format regular:
   project-scoped keys are refused. Any member's key was accepted before.
   Reading them and redelivering a webhook still work with any
   organization key
+- Webhooks are delivered to public `https://` addresses only. The host is
+  checked when the URL is saved, at every delivery, and on every redirect,
+  so a webhook can no longer reach internal addresses. Editing a webhook
+  now has the same URL rule as creating one; it used to accept any
+  `http://` URL. Deliveries to an `http://` URL saved that way fail until
+  it is changed. `307` and `308` redirects are followed, others count as a
+  failed attempt
 - Removing someone from an organization, or leaving it, revokes the
   organization and project API keys they made there. Those keys kept
   working before. Keys of people who were removed earlier are refused too

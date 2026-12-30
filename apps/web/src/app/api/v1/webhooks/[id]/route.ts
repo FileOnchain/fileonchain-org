@@ -10,6 +10,7 @@ import {
   isCloudWebhooksEnabled,
 } from "@/lib/server/cloud-feature";
 import { logActivity } from "@/lib/server/activity";
+import { requireWebhookUrl } from "@/lib/server/webhook-request";
 
 /**
  * `GET    /api/v1/webhooks/[id]`     read one endpoint + its event list
@@ -101,15 +102,7 @@ export async function PATCH(
     const endpoint = await getEndpointOrThrow(apiKey, id);
     const updates: Partial<typeof webhookEndpoints.$inferInsert> = {};
     if (typeof body?.url === "string") {
-      try {
-        const u = new URL(body.url);
-        if (u.protocol !== "https:" && u.protocol !== "http:") {
-          throw new Error("protocol");
-        }
-      } catch {
-        throw new HttpError(400, "url must be http(s)", "bad_request");
-      }
-      updates.url = body.url;
+      updates.url = requireWebhookUrl(body.url);
     }
     if (typeof body?.description === "string") {
       updates.description = body.description.slice(0, 200);

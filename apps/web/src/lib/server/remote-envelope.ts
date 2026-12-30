@@ -3,6 +3,7 @@ import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
 import { parseEnvelope, type EvidenceEnvelope } from "@fileonchain/sdk/protocol";
 import type { VerificationReport } from "@fileonchain/verify";
+import { isForbiddenHostname, isPublicAddress } from "@/lib/server/public-address";
 import { decodeEnvelopeParam, parseRemoteEnvelopeUrl } from "@/lib/verify/samples";
 import { summarizeReport, type ReportSummary } from "@/lib/verify/summary";
 import type { BadgeStatus } from "@/lib/verify/badge";
@@ -27,68 +28,6 @@ import type { BadgeStatus } from "@/lib/verify/badge";
 export const MAX_ENVELOPE_BYTES = 1_048_576; // 1 MiB — envelopes are hash-only, this is generous.
 export const FETCH_TIMEOUT_MS = 8_000;
 const MAX_REDIRECTS = 5;
-
-/* ------------------------------------------------------------------ */
-/* Public-address fence                                                */
-/* ------------------------------------------------------------------ */
-
-const parseV4 = (ip: string): number[] | null => {
-  const parts = ip.split(".").map(Number);
-  return parts.length === 4 && parts.every((n) => Number.isInteger(n) && n >= 0 && n <= 255)
-    ? parts
-    : null;
-};
-
-/** Is an IPv4 address publicly routable (not loopback/private/link-local/etc.)? */
-const isPublicV4 = (ip: string): boolean => {
-  const p = parseV4(ip);
-  if (!p) return false;
-  const [a, b] = p;
-  if (a === 0 || a === 10 || a === 127) return false; // "this", private, loopback
-  if (a === 100 && b >= 64 && b <= 127) return false; // CGNAT
-  if (a === 169 && b === 254) return false; // link-local (cloud metadata lives here)
-  if (a === 172 && b >= 16 && b <= 31) return false; // private
-  if (a === 192 && b === 168) return false; // private
-  if (a === 192 && b === 0 && p[2] === 0) return false; // IETF protocol assignments
-  if (a === 198 && (b === 18 || b === 19)) return false; // benchmarking
-  if (a >= 224) return false; // multicast + reserved + broadcast
-  return true;
-};
-
-/** Is an IPv6 address publicly routable? Handles IPv4-mapped forms. */
-const isPublicV6 = (ip: string): boolean => {
-  const lower = ip.toLowerCase();
-  const mapped = lower.match(/^(?:0*:)*ffff:(\d+\.\d+\.\d+\.\d+)$/);
-  if (mapped) return isPublicV4(mapped[1]);
-  if (lower === "::" || lower === "::1") return false;
-  if (/^fe[89ab]/.test(lower)) return false; // link-local fe80::/10
-  if (/^f[cd]/.test(lower)) return false; // unique local fc00::/7
-  if (lower.startsWith("ff")) return false; // multicast
-  if (lower.startsWith("::")) return false; // IPv4-compatible / deprecated
-  if (lower.startsWith("2001:db8")) return false; // documentation
-  return true;
-};
-
-/** Is an IP literal publicly routable? Unknown/invalid → false. */
-export const isPublicAddress = (ip: string): boolean => {
-  const version = isIP(ip);
-  if (version === 4) return isPublicV4(ip);
-  if (version === 6) return isPublicV6(ip);
-  return false;
-};
-
-/**
- * Hostname-level rejections that need no DNS: loopback names and the
- * reserved local-only TLDs. Everything else is decided by resolving it.
- */
-export const isForbiddenHostname = (hostname: string): boolean => {
-  const h = hostname.toLowerCase().replace(/\.$/, "");
-  if (h === "localhost" || h.endsWith(".localhost")) return true;
-  if (h.endsWith(".local") || h.endsWith(".internal") || h.endsWith(".home.arpa")) return true;
-  const literal = h.startsWith("[") && h.endsWith("]") ? h.slice(1, -1) : h;
-  if (isIP(literal)) return !isPublicAddress(literal);
-  return false;
-};
 
 /** Resolve a hostname and require every address to be public. */
 const assertPublicHost = async (hostname: string): Promise<void> => {
