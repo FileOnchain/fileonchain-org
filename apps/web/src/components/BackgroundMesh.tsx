@@ -7,12 +7,9 @@ interface BackgroundMeshProps {
 }
 
 /**
- * BackgroundMesh — slow ambient gradient mesh used behind the hero.
- *
- * Layered radial gradients drift on a 18s loop, producing a continuous,
- * low-effort "warm light moving across the page" effect without resorting
- * to a video background or canvas. The mesh is masked by a vertical
- * fade so it dissolves cleanly into the page background at the bottom.
+ * BackgroundMesh, the light behind the hero: one soft pool of the primary
+ * color under the 3D digest and a faint warm answer in the far corner, on
+ * otherwise plain paper. Two hues only; more of them mix to gray.
  */
 const BackgroundMesh = ({ className }: BackgroundMeshProps) => (
   <div
@@ -21,17 +18,13 @@ const BackgroundMesh = ({ className }: BackgroundMeshProps) => (
       "pointer-events-none absolute inset-0 -z-10 overflow-hidden " + (className ?? "")
     }
   >
-    {/* Soft warm-to-cool wash — sits behind everything, never reaches 100% saturation. */}
     <div
-      className="absolute inset-0 animate-mesh-drift"
+      className="absolute inset-0"
       style={{
         backgroundImage: `
-          radial-gradient(at 18% 22%, color-mix(in srgb, var(--mesh-a) 28%, transparent) 0px, transparent 50%),
-          radial-gradient(at 78% 18%, color-mix(in srgb, var(--mesh-b) 22%, transparent) 0px, transparent 55%),
-          radial-gradient(at 82% 78%, color-mix(in srgb, var(--mesh-c) 18%, transparent) 0px, transparent 55%),
-          radial-gradient(at 22% 82%, color-mix(in srgb, var(--mesh-d) 18%, transparent) 0px, transparent 55%)
+          radial-gradient(ellipse 46% 52% at 72% 36%, color-mix(in srgb, var(--mesh-a) 15%, transparent) 0%, transparent 100%),
+          radial-gradient(ellipse 38% 40% at 4% 0%, color-mix(in srgb, var(--mesh-b) 7%, transparent) 0%, transparent 100%)
         `,
-        filter: "blur(40px) saturate(1.05)",
       }}
     />
 

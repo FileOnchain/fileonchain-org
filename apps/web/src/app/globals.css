@@ -62,8 +62,6 @@
   /* Ambient mesh colors — used by the BackgroundMesh layer. */
   --mesh-a: #1652e0;
   --mesh-b: #c2410c;
-  --mesh-c: #0f766e;
-  --mesh-d: #f59e0b;
 
   /* Grid line color for hero — slightly warmer than border. */
   --grid-line: rgba(11, 13, 18, 0.05);
@@ -101,8 +99,6 @@
 
   --mesh-a: #5e8bff;
   --mesh-b: #fb923c;
-  --mesh-c: #2dd4bf;
-  --mesh-d: #f59e0b;
 
   --grid-line: rgba(255, 255, 255, 0.04);
 
@@ -229,22 +225,6 @@
   }
 }
 
-/* Ambient mesh background — slow, drift-y, multi-color. ~18s loop. */
-@keyframes mesh-drift {
-  0% {
-    transform: translate3d(-2%, -1%, 0) rotate(0deg) scale(1.05);
-  }
-  33% {
-    transform: translate3d(3%, -3%, 0) rotate(8deg) scale(1.12);
-  }
-  66% {
-    transform: translate3d(-3%, 2%, 0) rotate(-6deg) scale(0.98);
-  }
-  100% {
-    transform: translate3d(-2%, -1%, 0) rotate(0deg) scale(1.05);
-  }
-}
-
 /* Subtle vertical float used by the chunk-flow visual's pieces. */
 @keyframes float-y {
   0%,
@@ -323,10 +303,6 @@
   animation: pulse-soft 2.4s var(--ease-out) infinite;
 }
 
-.animate-mesh-drift {
-  animation: mesh-drift 18s var(--ease-in-out) infinite;
-}
-
 .animate-float {
   animation: float-y 5s var(--ease-in-out) infinite;
 }
@@ -393,7 +369,6 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-grid-pulse,
   .animate-pulse-soft,
-  .animate-mesh-drift,
   .animate-float,
   .animate-float-sm,
   .animate-marquee,

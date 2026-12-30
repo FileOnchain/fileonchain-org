@@ -3,7 +3,7 @@
 import * as React from "react";
 import { motion } from "motion/react";
 import { FiArrowRight } from "react-icons/fi";
-import ChunkFlowVisual from "@/components/ChunkFlowVisual";
+import HeroSeal from "@/components/seal/HeroSeal";
 import MagneticButton from "@/components/MagneticButton";
 import LiveLedgerTicker, {
   StatCounter,
@@ -94,7 +94,8 @@ interface RecentAnchorEvent {
  *   5. Live ledger ticker strip (real indexed anchors only)
  *   6. Stat row: networks live (registry) + live indexer totals;
  *      live tiles are dropped, not faked, while the indexer is empty
- *   7. Right side: animated ChunkFlowVisual SVG
+ *   7. Right side: `HeroSeal`, a live SHA-256 digest as a 3D seal (the
+ *      flat ChunkFlowVisual where WebGL or motion is off)
  */
 const Hero = ({
   // "Networks live" means open for anchoring, roadmap adapters don't count.
@@ -109,7 +110,8 @@ const Hero = ({
         {/* Rendered without an entrance on purpose: the headline and the
             intro paragraph are the phone LCP element, and an opacity-0
             start kept them invisible until the client JS had hydrated
-            (5.7 s on a throttled phone). Motion lives on the figure. */}
+            (5.7 s on a throttled phone). Motion lives on the figure,
+            which loads three.js only once the browser is idle. */}
         <div className="flex flex-col items-start gap-6">
           {/* Kicker */}
           <div
@@ -218,22 +220,8 @@ const Hero = ({
           </motion.div>
         </div>
 
-        {/* Visual column ---------------------------------------------------- */}
-        <motion.div
-          initial={{ opacity: 0, y: 16, rotateX: 6 }}
-          animate={{ opacity: 1, y: 0, rotateX: 0 }}
-          transition={{ duration: 0.75, delay: 0.25, ease: EASE_OUT }}
-          className="relative perspective-[1400px]"
-        >
-          <div className="transition-transform duration-slow ease-out-soft will-change-transform hover:transform-[rotateX(2deg)_rotateY(-2deg)]">
-            <ChunkFlowVisual />
-          </div>
-          {/* Backing plate behind the visual */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-2 -z-10 rounded-3xl border border-border bg-surface-elevated/60"
-          />
-        </motion.div>
+        {/* Visual column: the stage `SealCanvas` draws on, plus its input */}
+        <HeroSeal />
       </div>
     </section>
   );
