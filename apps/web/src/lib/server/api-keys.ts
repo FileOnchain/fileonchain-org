@@ -157,6 +157,9 @@ export const revokeApiKey = async (userId: string, id: string) => {
  * layer. The API-key bucket is only consulted after a valid key resolves
  * — the per-IP cap covers the unauthenticated case without needing a
  * dedicated anonymous counter.
+ *
+ * A key that carries an `orgId` resolves only while its owner is still a
+ * member of that organization; otherwise it is treated like a revoked key.
  */
 export const authenticateApiKey = async (request: Request) => {
   const endpoint = endpointKey(request);
@@ -171,12 +174,24 @@ export const authenticateApiKey = async (request: Request) => {
   if (!header.startsWith("Bearer fok_")) return null;
   const secret = header.slice("Bearer ".length).trim();
 
-  const [row] = await db
-    .select()
+  const [match] = await db
+    .select({ key: apiKeys, memberId: organizationMembers.userId })
     .from(apiKeys)
+    .leftJoin(
+      organizationMembers,
+      and(
+        eq(organizationMembers.orgId, apiKeys.orgId),
+        eq(organizationMembers.userId, apiKeys.userId),
+      ),
+    )
     .where(and(eq(apiKeys.keyHash, hashKey(secret)), isNull(apiKeys.revokedAt)))
     .limit(1);
-  if (!row) return null;
+  if (!match) return null;
+  // An org or project key is only as good as its owner's membership.
+  // Removal revokes these keys, but keys of people removed before that
+  // was the case are still unrevoked in the table.
+  if (match.key.orgId && !match.memberId) return null;
+  const row = match.key;
 
   await db
     .update(apiKeys)
