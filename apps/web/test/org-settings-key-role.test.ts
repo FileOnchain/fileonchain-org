@@ -196,3 +196,22 @@ describe("reading with a plain member's key", () => {
     expect((await webhook.GET(request("GET"), params)).status).toBe(200);
   });
 });
+
+describe("the webhook URL rule", () => {
+  const url = "http://example.com/hook";
+  it("is the same for creating and editing", async () => {
+    state.apiKey = orgKey("olivia");
+    const answers = [
+      await webhooks.POST(request("POST", { url, events: ["evidence.sealed"] })),
+      await webhook.PATCH(request("PATCH", { url }), params),
+    ];
+    for (const answer of answers) {
+      expect(answer.status).toBe(400);
+      expect(await answer.json()).toEqual({
+        error: "url must be an https:// URL on a public host",
+        code: "bad_request",
+      });
+    }
+    expect(changed()).toBe(false);
+  });
+});

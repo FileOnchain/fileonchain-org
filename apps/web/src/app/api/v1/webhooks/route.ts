@@ -9,6 +9,7 @@ import {
   CLOUD_WEBHOOKS_DISABLED_BODY,
   isCloudWebhooksEnabled,
 } from "@/lib/server/cloud-feature";
+import { requireWebhookUrl } from "@/lib/server/webhook-request";
 import { mintWebhookSecret } from "@/lib/server/webhooks";
 import { logActivity } from "@/lib/server/activity";
 
@@ -38,26 +39,6 @@ const VALID_EVENT_TYPES: ReadonlySet<WebhookEventType> = new Set([
 
 const isEventType = (s: unknown): s is WebhookEventType =>
   typeof s === "string" && VALID_EVENT_TYPES.has(s as WebhookEventType);
-
-const isValidUrl = (s: unknown): s is string => {
-  if (typeof s !== "string") return false;
-  try {
-    const u = new URL(s);
-    // HTTPS is the only scheme a production receiver should advertise.
-    // http:// is allowed only for localhost / 127.0.0.1 / ::1 so dev
-    // tooling (ngrok, local tunnels) can wire up without a proxy —
-    // a public http:// endpoint would be a downgrade + MITM risk for
-    // the HMAC-signed delivery.
-    if (u.protocol === "https:") return true;
-    if (u.protocol === "http:") {
-      const host = u.hostname.toLowerCase();
-      return host === "localhost" || host === "127.0.0.1" || host === "::1";
-    }
-    return false;
-  } catch {
-    return false;
-  }
-};
 
 const listOrg = async (orgId: string) => {
   const rows = await db
@@ -109,13 +90,7 @@ export async function POST(request: Request) {
       description?: unknown;
       events?: unknown;
     } | null;
-    if (!isValidUrl(body?.url)) {
-      throw new HttpError(
-        400,
-        "url must be an https:// URL (or http://localhost for dev)",
-        "bad_request",
-      );
-    }
+    const url = requireWebhookUrl(body?.url);
     const events: WebhookEventType[] = Array.isArray(body?.events)
       ? body.events.filter(isEventType)
       : [];
@@ -134,7 +109,7 @@ export async function POST(request: Request) {
       .insert(webhookEndpoints)
       .values({
         orgId: apiKey.orgId,
-        url: body.url,
+        url,
         description,
         encryptedSecret: minted.sealed,
         secretPreview: minted.preview,
