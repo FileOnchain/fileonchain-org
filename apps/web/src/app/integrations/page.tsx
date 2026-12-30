@@ -182,7 +182,7 @@ const IntegrationsPage = () => (
         ))}
       </div>
       <p className="mt-4 max-w-[70ch] text-sm text-muted">
-        Add the MCP server to Claude Code in one line (Cursor and other clients take the same
+        Build the MCP server and add it to Claude Code (Cursor and other clients take the same
         command as an <code className="font-mono text-xs">mcpServers</code> entry):
       </p>
       <CodeBlock className="mt-3" title="terminal" language="sh" code={MCP_CLAUDE_CODE_SNIPPET} />

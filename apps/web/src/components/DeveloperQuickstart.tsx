@@ -23,9 +23,9 @@ const TAB_NOTES: Record<QuickstartTabId, React.ReactNode> = {
     <>
       <code className="font-mono text-xs text-foreground">createEvidence</code> seals any file
       the same way, without the agent claims. Only digests enter the envelope; storing bytes
-      onchain is an explicit opt-in. Reference SDK on{" "}
-      <Link href="/docs#umbrella" className="text-primary underline underline-offset-2">
-        the docs page
+      onchain is an explicit opt-in. The SDK is not on npm yet:{" "}
+      <Link href="/docs#getting-started" className="text-primary underline underline-offset-2">
+        install it from the repository
       </Link>
       .
     </>
