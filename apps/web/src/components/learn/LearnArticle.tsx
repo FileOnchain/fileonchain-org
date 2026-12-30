@@ -39,7 +39,11 @@ export const learnMetadata = async (kind: LearnKind, slug: string): Promise<Meta
     path: doc.path,
     ogType: "article",
   });
-  return { ...base, openGraph: { ...base.openGraph, type: "article", modifiedTime: doc.updated } };
+  return {
+    ...base,
+    alternates: { ...base.alternates, types: { "text/markdown": `${doc.path}.md` } },
+    openGraph: { ...base.openGraph, type: "article", modifiedTime: doc.updated },
+  };
 };
 
 const jsonLdFor = (doc: LearnDoc, crumbs: Crumbs): JsonLdNode[] => {
