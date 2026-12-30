@@ -3,7 +3,8 @@ import { and, desc, eq, isNull } from "drizzle-orm";
 import { db, webhookEndpoints, webhookSubscriptions, type WebhookEventType } from "@/lib/db";
 import { authenticateApiKey } from "@/lib/server/api-keys";
 import { asRouteError } from "@/lib/auth";
-import { HttpError } from "@/lib/server/http-error";
+import { HttpError, orgWideKeyRequired } from "@/lib/server/http-error";
+import { requireOrgRole } from "@/lib/server/organizations";
 import {
   CLOUD_WEBHOOKS_DISABLED_BODY,
   isCloudWebhooksEnabled,
@@ -16,8 +17,12 @@ import { logActivity } from "@/lib/server/activity";
  * `POST /api/v1/webhooks`              create an endpoint
  *
  * Auth: org-scoped API key (`scope = "org"`). The Cloud never lets a
- * personal key talk to webhook config. Tenant auth lives in
- * `requireOrgApiKey`-equivalent helpers below.
+ * personal key talk to webhook config.
+ *
+ * An endpoint receives events from the whole org, so every change to one
+ * (create here; edit, delete, and rotate in the sibling routes) needs a
+ * key whose owner is an org owner or admin, and refuses project keys.
+ * Any org key may read endpoints and redeliver to an existing one.
  */
 
 const VALID_EVENT_TYPES: ReadonlySet<WebhookEventType> = new Set([
@@ -97,6 +102,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
   }
   try {
+    if (apiKey.scope === "project") throw orgWideKeyRequired();
+    await requireOrgRole(apiKey.userId, apiKey.orgId);
     const body = (await request.json().catch(() => null)) as {
       url?: unknown;
       description?: unknown;

@@ -60,6 +60,15 @@ export const orgScopedKeyRequired = (): HttpError =>
     "This endpoint requires an org-scoped API key (orgId != null).",
   );
 
+/** Convenience for org-wide settings reached with an API key: a project
+ *  key must not change what applies to every project of the org. */
+export const orgWideKeyRequired = (): HttpError =>
+  httpError(
+    403,
+    "forbidden",
+    "A project-scoped API key cannot change organization-wide settings",
+  );
+
 export class HttpError extends Error {
   constructor(
     public readonly status: number,
