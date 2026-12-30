@@ -308,7 +308,13 @@ semver ranges. Repo-level Claude Code skills live in `.claude/skills/`
   is listed on the index only), `/integrations/[family]` (one page per
   chain family from the registry + `lib/networks/families.ts`; `noindex`
   and out of the sitemap until one of its chains is `active`),
-  `/tools/file-hash` and `/tools/storage-calculator` (fully client-side),
+  `/tools` (index, generated from the `Tools` section of
+  `lib/public-pages.ts`) with `/tools/{file-hash,storage-calculator,
+  merkle-tree,json-canonicalizer,cid-decoder}` (fully client-side; one
+  template in `components/tools/ToolPage.tsx`, pure logic in `lib/tools/`),
+  `/about`, `/<kind>/<slug>.md` (Markdown version of every guide,
+  comparison, glossary, and blog page: `lib/markdown.ts`, served by
+  `app/md/[kind]/[slug]` through a rewrite in `next.config.ts`),
   `/contact` (public form; `POST /api/contact`
   validates with `lib/contact.ts`, rate-limits per IP, and emails the
   team through Resend via `lib/server/resend.ts`; needs `RESEND_API_KEY`
@@ -486,6 +492,17 @@ newest changelog release), never the build time. Page-level JSON-LD goes
 through `components/JsonLd.tsx` + `src/lib/structured-data.ts` (links to
 the root Organization/WebSite by `@id`, escapes `<`); only mark up what
 the page visibly shows.
+Top-level pages without a richer type of their own use
+`components/PageJsonLd.tsx`, which reads `lib/public-pages.ts`.
+`.github/workflows/discoverability.yml` builds the webapp on pull requests
+and compares what a crawler sees with `.discoverability/baseline.json`
+(titles, canonicals, `noindex`, JSON-LD, robots, sitemap, feeds). New pages
+never fail it. For an intended change or a batch of new pages, build and
+start the webapp with `NEXT_PUBLIC_SITE_URL=https://fileonchain.org` and no
+database, then refresh the baseline in the same PR:
+`python3 -I scripts/check_discoverability.py snapshot --server
+http://localhost:3000 --base-url https://fileonchain.org --out
+.discoverability/baseline.json`.
 The root layout deliberately sets no `alternates.canonical` (it would be
 inherited by 404s and nested workspace pages); the homepage sets its own
 in `app/page.tsx`. `/dashboard`, `/login`, `/profile`, and the signed-in

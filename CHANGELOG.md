@@ -37,6 +37,16 @@ format regular:
   pipeline story. Reduced motion, data saver, and browsers without WebGL2
   keep the flat diagram, and three.js loads only after the page is idle
 - Section entrances on the homepage play again as you scroll to them
+- Three more free tools at `/tools`: a Merkle tree calculator with proof
+  checking, a JSON canonicalizer with SHA-256, and a CID decoder. All run
+  in the browser and send nothing out
+- Three new guides (why a checksum does not match, checking a backup, and
+  hash vs signature vs timestamp), two comparisons (Arweave and GitHub
+  artifact attestations), seven glossary terms, and an `/about` page
+- Every guide, comparison, glossary, and blog page is also available as
+  plain Markdown: add `.md` to its address
+- Blog posts link to related guides and posts, and `/upload-file` explains
+  what happens to a file before you sign
 - New `/guides`: six step-by-step guides on proving a file existed on a
   date, storing a file on a blockchain, checking evidence offline, reading
   a report, sealing a GitHub release, and timestamping many files at once
