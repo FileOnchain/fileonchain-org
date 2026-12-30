@@ -16,6 +16,19 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_BUILD_ID: buildId,
   },
+  // `/guides/<slug>.md` and friends: the content pages as plain Markdown,
+  // rendered by `app/md/[kind]/[slug]/route.ts`. Before the file system, so
+  // the `[slug]` pages do not answer first with a 404.
+  rewrites: async () => ({
+    beforeFiles: [
+      {
+        source: "/:kind(guides|compare|glossary|blog)/:slug([a-z0-9-]+)\\.md",
+        destination: "/md/:kind/:slug",
+      },
+    ],
+    afterFiles: [],
+    fallback: [],
+  }),
   // `/changelog` and its feed read the repository CHANGELOG.md (two
   // directories up) at build time; `/blog`, its posts, its feed, and the
   // sitemap read `content/blog/*.md`; the guides, comparisons, and glossary
@@ -27,7 +40,7 @@ const nextConfig: NextConfig = {
     "/changelog": ["../../CHANGELOG.md"],
     "/changelog/feed.xml": ["../../CHANGELOG.md"],
     "/blog": ["./content/blog/*.md"],
-    "/blog/[slug]": ["./content/blog/*.md", "./content/glossary/*.md"],
+    "/blog/[slug]": ["./content/{guides,compare,glossary,blog}/*.md"],
     "/blog/feed.xml": ["./content/blog/*.md"],
     "/guides": ["./content/guides/*.md"],
     "/guides/[slug]": ["./content/{guides,compare,glossary,blog}/*.md"],
@@ -36,6 +49,7 @@ const nextConfig: NextConfig = {
     "/glossary": ["./content/glossary/*.md"],
     "/glossary/[slug]": ["./content/{guides,compare,glossary,blog}/*.md"],
     "/sitemap.xml": ["./content/**/*.md", "../../CHANGELOG.md"],
+    "/md/[kind]/[slug]": ["./content/**/*.md"],
     "/llms.txt": ["./content/**/*.md"],
     "/llms-full.txt": [
       "./content/**/*.md",

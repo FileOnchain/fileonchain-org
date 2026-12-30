@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
-import { PageShell } from "@/components/layout/PageShell";
-import JsonLd from "@/components/JsonLd";
 import PostBody from "@/components/blog/PostBody";
-import Breadcrumbs, { type Crumbs } from "@/components/learn/Breadcrumbs";
-import RelatedLinks from "@/components/learn/RelatedLinks";
 import StorageCalculator from "@/components/tools/StorageCalculator";
+import ToolPage from "@/components/tools/ToolPage";
 import { parseBlocks } from "@/lib/blog/parse";
 import { SAMPLE_SIZES, chunksFor, storageRows } from "@/lib/networks/pages";
 import { pageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site";
-import { ORGANIZATION_ID, breadcrumbList } from "@/lib/structured-data";
 
+const PATH = "/tools/storage-calculator";
 const TITLE = "Onchain storage calculator";
 const DESCRIPTION =
   "How many chunks does it take to store a file on Autonomys, Solana, EVM, NEAR, Sui, and other blockchains? Enter a size, or read the table by file size.";
@@ -18,14 +14,8 @@ const DESCRIPTION =
 export const metadata: Metadata = pageMetadata({
   title: "Onchain Storage Calculator by Network",
   description: DESCRIPTION,
-  path: "/tools/storage-calculator",
+  path: PATH,
 });
-
-const CRUMBS: Crumbs = [
-  ["Home", "/"],
-  ["Guides", "/guides"],
-  [TITLE, "/tools/storage-calculator"],
-];
 
 const count = (value: number | null): string => (value === null ? "Hash only" : value.toLocaleString("en-US"));
 
@@ -91,39 +81,20 @@ const RELATED = [
 /** Chunk counts per network family, from the SDK's own transport limits. */
 export default function StorageCalculatorPage() {
   return (
-    <PageShell size="narrow" padding="lg" atmosphere>
-      <JsonLd
-        data={[
-          {
-            "@type": "WebApplication",
-            "@id": `${siteConfig.url}/tools/storage-calculator#app`,
-            name: TITLE,
-            url: `${siteConfig.url}/tools/storage-calculator`,
-            description: DESCRIPTION,
-            applicationCategory: "UtilitiesApplication",
-            operatingSystem: "Any (runs in a web browser)",
-            isAccessibleForFree: true,
-            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-            publisher: { "@id": ORGANIZATION_ID },
-          },
-          breadcrumbList(CRUMBS),
-        ]}
-      />
-      <Breadcrumbs items={CRUMBS} />
-      <header className="mb-8 mt-6">
-        <h1 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{TITLE}</h1>
-        <p className="mt-4 text-pretty text-lg leading-relaxed text-foreground/90">
-          Storing 1 MB takes 16 chunks on Autonomys or an EVM chain and 4,096 on Solana. Enter a file size to see every
-          network family.
-        </p>
-      </header>
+    <ToolPage
+      path={PATH}
+      title={TITLE}
+      description={DESCRIPTION}
+      category="UtilitiesApplication"
+      lede="Storing 1 MB takes 16 chunks on Autonomys or an EVM chain and 4,096 on Solana. Enter a file size to see every network family."
+      body={BODY}
+      related={RELATED}
+    >
       <StorageCalculator />
       <section className="mt-12">
         <h2 className="text-2xl font-semibold tracking-tight text-foreground">Chunks by file size</h2>
         <PostBody blocks={[SIZE_TABLE]} />
       </section>
-      <PostBody blocks={BODY} />
-      <RelatedLinks links={RELATED} title="Read next" />
-    </PageShell>
+    </ToolPage>
   );
 }

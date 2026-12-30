@@ -3,8 +3,8 @@ title: How to add verifiable evidence to a GitHub release
 seo: Seal a GitHub Release With Evidence
 description: Add one workflow step that hashes your release files, seals them in an evidence envelope, attaches it to the GitHub Release, and adds a status badge.
 answer: Add the FileOnChain seal-release action to a workflow that runs when you publish a release. It hashes your build files into one manifest, seals the manifest in an evidence envelope, verifies the result, and attaches both files to the release with a badge that readers can click to check it themselves.
-updated: 2026-12-23
-related: /compare/fileonchain-vs-sigstore, /guides/timestamp-many-files-at-once, /guides/verify-an-evidence-package-offline, /docs
+updated: 2026-12-30
+related: /compare/fileonchain-vs-github-artifact-attestations, /compare/fileonchain-vs-sigstore, /guides/timestamp-many-files-at-once, /guides/verify-an-evidence-package-offline, /docs
 ---
 
 ## Before you start

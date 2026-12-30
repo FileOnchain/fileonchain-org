@@ -6,14 +6,16 @@ import { FiArrowLeft } from "react-icons/fi";
 import { PageShell } from "@/components/layout/PageShell";
 import PostBody from "@/components/blog/PostBody";
 import PostMeta from "@/components/blog/PostMeta";
+import RelatedLinks from "@/components/learn/RelatedLinks";
 import TermLinks from "@/components/learn/TermLinks";
 import { loadPost, loadPosts } from "@/lib/blog/load";
-import { loadLearnDocs } from "@/lib/learn/load";
+import { readNext } from "@/lib/blog/related";
+import { loadAllLearnDocs } from "@/lib/learn/load";
 import { blockText, termsMentioned } from "@/lib/learn/parse";
 import JsonLd from "@/components/JsonLd";
 import { pageMetadata, pageOgImageUrl } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
-import { ORGANIZATION_ID, WEBSITE_ID, breadcrumbList } from "@/lib/structured-data";
+import { ORGANIZATION_ID, WEBSITE_ID, authorNode, breadcrumbList } from "@/lib/structured-data";
 
 /** Every post is prerendered; an unknown slug is a 404, not a runtime render. */
 export const dynamicParams = false;
@@ -49,7 +51,10 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     },
     alternates: {
       ...base.alternates,
-      types: { "application/rss+xml": "/blog/feed.xml" },
+      types: {
+        "application/rss+xml": "/blog/feed.xml",
+        "text/markdown": `/blog/${post.slug}.md`,
+      },
     },
   };
 }
@@ -58,9 +63,10 @@ const BlogPostPage = async ({ params }: PostPageProps) => {
   const post = await loadPost((await params).slug);
   if (!post) notFound();
 
+  const docs = await loadAllLearnDocs();
   const terms = termsMentioned(
     [post.title, ...post.blocks.map(blockText)].join("\n"),
-    (await loadLearnDocs("glossary")).filter((term) => term.hasPage),
+    docs.filter((doc) => doc.kind === "glossary" && doc.hasPage),
   );
 
   const url = `${siteConfig.url}/blog/${post.slug}`;
@@ -72,7 +78,8 @@ const BlogPostPage = async ({ params }: PostPageProps) => {
       description: post.description,
       datePublished: post.date,
       dateModified: post.updated ?? post.date,
-      author: { "@type": "Person", name: post.author },
+      author:
+        post.author === siteConfig.author.name ? authorNode() : { "@type": "Person", name: post.author },
       publisher: { "@id": ORGANIZATION_ID },
       isPartOf: { "@id": WEBSITE_ID },
       image: pageOgImageUrl(post.title, post.description),
@@ -110,6 +117,7 @@ const BlogPostPage = async ({ params }: PostPageProps) => {
         <PostBody blocks={post.blocks} />
       </article>
       <TermLinks terms={terms} />
+      <RelatedLinks links={readNext(post, await loadPosts(), docs)} title="Read next" />
     </PageShell>
   );
 };

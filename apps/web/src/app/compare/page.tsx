@@ -13,7 +13,7 @@ import { WEBSITE_ID, breadcrumbList } from "@/lib/structured-data";
 export const metadata: Metadata = pageMetadata({
   title: "FileOnChain Alternatives and Comparisons",
   description:
-    "How FileOnChain compares with OpenTimestamps, C2PA, Sigstore, RFC 3161 timestamps, IPFS, and AI observability tools, and when to pick each one.",
+    "How FileOnChain compares with OpenTimestamps, C2PA, Sigstore, GitHub attestations, RFC 3161, IPFS, Arweave, and AI observability tools.",
   path: "/compare",
 });
 

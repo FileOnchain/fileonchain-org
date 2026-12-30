@@ -12,7 +12,7 @@ import { WEBSITE_ID, breadcrumbList } from "@/lib/structured-data";
 export const metadata: Metadata = pageMetadata({
   title: "Guides: Prove, Store and Verify Files",
   description:
-    "Step-by-step guides: prove a file existed on a date, store a file onchain, verify an evidence package offline, read a report, and seal a release.",
+    "Step-by-step guides: prove a file existed on a date, store a file onchain, verify evidence offline, check a backup, and find why a checksum fails.",
   path: "/guides",
 });
 
@@ -53,8 +53,8 @@ export default async function GuidesPage() {
         Choosing between approaches? See how FileOnChain{" "}
         <Link href="/compare" className={inlineLink}>compares with other tools</Link>. Meeting a word for the
         first time? The <Link href="/glossary" className={inlineLink}>glossary</Link> defines it. To work on a
-        file now, use the <Link href="/tools/file-hash" className={inlineLink}>SHA-256 file hash checker</Link> or
-        the <Link href="/tools/storage-calculator" className={inlineLink}>onchain storage calculator</Link>.
+        file now, open the <Link href="/tools" className={inlineLink}>free tools</Link>, starting with the{" "}
+        <Link href="/tools/file-hash" className={inlineLink}>SHA-256 file hash checker</Link>.
       </p>
     </PageShell>
   );

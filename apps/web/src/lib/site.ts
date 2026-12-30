@@ -26,6 +26,13 @@ export const siteConfig = {
     twitter: "https://x.com/fileonchain",
     github: "https://github.com/FileOnchain",
   },
+  /** Maintainer and blog author, as already credited in the footer. */
+  author: {
+    name: "Marc-Aurèle Besner",
+    github: "https://github.com/marc-aurele-besner",
+    linkedin: "https://www.linkedin.com/in/marc-aurele-besner/",
+    twitter: "https://x.com/marcaureleb",
+  },
 } as const;
 
 /** Google Analytics 4 measurement id (e.g. `G-XXXXXXXXXX`), empty when unset. */

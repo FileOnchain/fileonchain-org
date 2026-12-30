@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CHAINS, CHAIN_FAMILIES, isStorageCapable } from "@fileonchain/sdk";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHeader } from "@/components/layout/PageHeader";
+import PageJsonLd from "@/components/PageJsonLd";
 import { Card } from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import NetworkTable from "@/components/integrations/NetworkTable";
@@ -86,6 +87,7 @@ const PLANNED_OBSERVABILITY = [
  */
 const IntegrationsPage = () => (
   <PageShell size="wide" padding="lg" atmosphere>
+    <PageJsonLd path="/integrations" type="CollectionPage" />
     <PageHeader
       className="mb-8"
       figure="status"

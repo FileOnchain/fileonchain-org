@@ -3,7 +3,7 @@ title: How to timestamp many files with one transaction
 seo: Timestamp Many Files With One Transaction
 description: List every file's SHA-256 in a manifest, seal only the manifest, and prove any single file later. Works for datasets, photo archives, and case folders.
 answer: Write the SHA-256 digest of every file into one text file, called a manifest, and timestamp only the manifest. Any file whose digest is in the manifest existed by the time the manifest was recorded. Ten files or ten thousand still take one timestamp.
-updated: 2026-12-23
+updated: 2026-12-30
 related: /guides/prove-a-file-existed-on-a-date, /glossary/merkle-root, /blog/an-inclusion-receipt-carries-one-leafs-path, /guides/seal-a-github-release
 ---
 
@@ -41,7 +41,7 @@ A manifest has one drawback. To prove one file, you hand over the whole list, in
 | --- | --- | --- |
 | Timestamps needed | One | One |
 | Shown to prove one file | The full list | That file's proof only |
-| Tools needed | Standard command-line tools | The SDK's `buildMerkleTree` |
+| Tools needed | Standard command-line tools | The [Merkle tree calculator](/tools/merkle-tree) or the SDK's `buildMerkleTree` |
 | Proof size for 10,000 files | About 10,000 lines | 14 hashes at most |
 | Best for | Releases, datasets, internal archives | Files belonging to different people |
 

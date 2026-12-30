@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageJsonLd from "@/components/PageJsonLd";
 import { pageMetadata } from "@/lib/seo";
 
 // The cache page itself is a Client Component, so its metadata lives here in a
@@ -16,5 +17,10 @@ export default function CacheLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <PageJsonLd path="/cache" />
+      {children}
+    </>
+  );
 }

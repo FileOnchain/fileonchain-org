@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHeader } from "@/components/layout/PageHeader";
+import PageJsonLd from "@/components/PageJsonLd";
 import { Card } from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -98,6 +99,7 @@ const envelope = await sealAgentRun({
  */
 const AgentEvidencePage = () => (
   <PageShell size="wide" padding="lg" atmosphere>
+    <PageJsonLd path="/agent-evidence" />
     <PageHeader
       className="mb-8"
       figure="agent"

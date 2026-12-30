@@ -11,7 +11,7 @@ import { GLOSSARY_ID, ORGANIZATION_ID, breadcrumbList } from "@/lib/structured-d
 export const metadata: Metadata = pageMetadata({
   title: "Glossary of Verifiable Evidence Terms",
   description:
-    "Plain definitions for evidence envelopes, artifact and envelope signatures, settlement receipts, CIDs, Merkle roots, canonical JSON, and anchoring.",
+    "Plain definitions for evidence envelopes, signatures, settlement receipts, proof of existence, trusted timestamps, CIDs, Merkle roots, and anchoring.",
   path: "/glossary",
 });
 

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHeader } from "@/components/layout/PageHeader";
+import PageJsonLd from "@/components/PageJsonLd";
 import { Card } from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import { pageMetadata } from "@/lib/seo";
@@ -91,6 +92,7 @@ const linkCard =
  */
 const DocumentsPage = () => (
   <PageShell size="wide" padding="lg" atmosphere>
+    <PageJsonLd path="/whitepaper" type="CollectionPage" />
     <PageHeader
       className="mb-8"
       index="08"

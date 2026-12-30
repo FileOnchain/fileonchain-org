@@ -4,9 +4,11 @@ import Link from "next/link";
 import { FiRss } from "react-icons/fi";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHeader } from "@/components/layout/PageHeader";
+import PageJsonLd from "@/components/PageJsonLd";
 import PostMeta from "@/components/blog/PostMeta";
 import { loadPosts } from "@/lib/blog/load";
 import { pageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
 
 const DESCRIPTION =
   "Notes from building FileOnChain: the Evidence Protocol, the Agent Evidence Profile, the open verifier, and what we learn shipping portable, verifiable evidence.";
@@ -37,6 +39,19 @@ const BlogPage = async () => {
   const posts = await loadPosts();
   return (
     <PageShell size="default" padding="lg" atmosphere>
+      <PageJsonLd
+        path="/blog"
+        type="Blog"
+        extra={{
+          blogPost: posts.map((post) => ({
+            "@type": "BlogPosting",
+            "@id": `${siteConfig.url}/blog/${post.slug}#article`,
+            headline: post.title,
+            datePublished: post.date,
+            url: `${siteConfig.url}/blog/${post.slug}`,
+          })),
+        }}
+      />
       <PageHeader
         className="mb-6"
         index="12"
