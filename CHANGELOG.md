@@ -37,6 +37,14 @@ format regular:
   `@fileonchain/verify`, so `node packages/mcp/dist/index.js` stopped with
   a module error at startup
 
+### Cloud
+
+- `PATCH /api/v1/sla` checks the role of the person behind an API key:
+  only organization owners and admins can change the tier and limits, and
+  project-scoped keys are refused. A key from any member was accepted
+  before. Signed-in owners and admins can use it too: their changes were
+  silently dropped
+
 ### Webapp
 
 - Install snippets for the SDK, the verifier CLI, and the MCP server now

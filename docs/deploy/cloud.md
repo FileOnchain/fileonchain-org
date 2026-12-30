@@ -299,7 +299,8 @@ this (`apps/web/src/lib/server/cloud-feature.ts:31-32`).
 1. `pnpm build` green.
 2. Flip `FILEONCHAIN_CLOUD_COMPLIANCE_ENABLED=1` in Vercel prod.
 3. `GET /api/v1/sla` returns the canary org's tier (default
-   `free`). `PATCH /api/v1/sla` is admin-only.
+   `free`). `PATCH /api/v1/sla` needs an org owner or admin,
+   by session or by their org-scoped key; a member's key gets 403.
 4. `POST /api/v1/compliance-reports` (empty body) generates an
    on-demand report for the current period. Confirm the response
    carries an `EvidenceEnvelope` whose `envelope.envelope.signatures`
