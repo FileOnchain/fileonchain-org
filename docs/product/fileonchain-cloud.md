@@ -145,7 +145,10 @@ They are *additive* — none of the existing surfaces change.
   `/api/v1/webhooks*` + dashboard at `/cloud/webhooks`. An endpoint
   receives events from the whole org, so creating, editing, disabling,
   and rotating need the org-scoped key of an org owner or admin; project
-  keys are refused. Reads and redelivery work with any org key.
+  keys are refused. Reads and redelivery work with any org key. The
+  dashboard creates, rotates, and disables through its own session routes,
+  `/api/organizations/:id/webhooks*` (owner/admin); plain members see the
+  list without controls.
   The URL must be `https://` on a public host. The rule is checked when
   the URL is saved and again at each delivery, against the addresses the
   name resolves to. A `307` or `308` redirect is followed if its target
@@ -224,6 +227,9 @@ DELETE /api/v1/webhooks/:id                         soft-disable
 POST   /api/v1/webhooks/:id/rotate_secret           mint a fresh signing secret
 GET    /api/v1/webhooks/:id/deliveries              recent delivery audit
 POST   /api/v1/webhooks/deliveries/:id/redeliver    force a replay
+POST   /api/organizations/:id/webhooks              create, by session (dashboard)
+DELETE /api/organizations/:id/webhooks/:webhookId   soft-disable, by session
+POST   /api/organizations/:id/webhooks/:webhookId/rotate_secret   new secret, by session
 
 # Exports flag
 POST   /api/v1/exports                              start a build
