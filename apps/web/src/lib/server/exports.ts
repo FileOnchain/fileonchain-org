@@ -1,6 +1,6 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { and, desc, eq, inArray, isNotNull, isNull, lte, sql, type SQL } from "drizzle-orm";
+import { and, desc, eq, inArray, isNotNull, lte, sql, type SQL } from "drizzle-orm";
 import {
   db,
   evidenceEnvelopes,
@@ -97,7 +97,8 @@ const tarEntry = (name: string, body: Buffer): Buffer =>
     Buffer.alloc((TAR_BLOCK_SIZE - (body.length % TAR_BLOCK_SIZE)) % TAR_BLOCK_SIZE),
   ]);
 
-/** The envelopes a job covers. `requestedAt` keeps envelopes submitted
+/** The envelopes a job covers: the job's project, or with none the whole
+ *  org, envelopes of every project included. `requestedAt` keeps envelopes submitted
  *  after the request out, so every download covers the same set. */
 const exportScope = (
   orgId: string,
@@ -107,9 +108,7 @@ const exportScope = (
 ): SQL | undefined =>
   and(
     eq(evidenceEnvelopes.orgId, orgId),
-    projectId
-      ? eq(evidenceEnvelopes.projectId, projectId)
-      : isNull(evidenceEnvelopes.projectId),
+    projectId ? eq(evidenceEnvelopes.projectId, projectId) : undefined,
     sql`${evidenceEnvelopes.createdAt} <= ${requestedAt}`,
     filter.from
       ? sql`${evidenceEnvelopes.createdAt} >= ${new Date(filter.from).toISOString()}::timestamptz`

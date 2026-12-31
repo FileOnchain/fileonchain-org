@@ -160,7 +160,8 @@ They are *additive* — none of the existing surfaces change.
   job stores the scope and filter, not an archive: the download streams
   a cursor-paginated read of `evidence_envelope` rows as a TAR (one file
   per envelope, named `<envelopeId>.evidence.json`), so any server
-  instance can answer it. It covers the envelopes that existed at the
+  instance can answer it. A job with no project covers the whole org,
+  envelopes of every project included. It covers the envelopes that existed at the
   request, minus those deleted since. `filter.signerIds` keeps envelopes
   signed by any of the listed ids. A ready job's `GET /api/v1/exports/:id` returns a `downloadToken`,
   which the download call needs next to the API key. A project key

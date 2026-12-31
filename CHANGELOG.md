@@ -94,6 +94,8 @@ format regular:
 - Deleting an export removes the job, also through
   `DELETE /api/v1/exports/{id}`. The job used to stay listed as ready with
   nothing left to download
+- A bulk export with no project covers the whole organization, envelopes
+  of its projects included. It used to leave those out
 
 ### Webapp
 
