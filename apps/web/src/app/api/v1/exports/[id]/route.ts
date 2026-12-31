@@ -70,8 +70,7 @@ export async function DELETE(
       return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
     }
     const { id } = await params;
-    const row = await getExportJob(apiKey.orgId, id, apiKey.projectId);
-    await deleteExportJob(row.id);
+    await deleteExportJob(apiKey.orgId, id, apiKey.projectId);
     return NextResponse.json({ ok: true });
   } catch (error) {
     return asRouteError(error);

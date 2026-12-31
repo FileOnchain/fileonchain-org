@@ -4,21 +4,37 @@ import { HttpError } from "@/lib/server/http-error";
 import { POST as createJob } from "@/app/api/v1/exports/route";
 import { DELETE as deleteJob, GET as getJob } from "@/app/api/v1/exports/[id]/route";
 import { GET as download } from "@/app/api/v1/exports/[id]/download/route";
+import { DELETE as sessionDelete } from "@/app/api/organizations/[id]/exports/[exportId]/route";
+import {
+  GET as sessionDownload,
+  HEAD as sessionCheck,
+} from "@/app/api/organizations/[id]/exports/[exportId]/download/route";
 
 /**
  * An export must be downloadable with what the API hands out, by the keys
- * that may read it, from any server instance. Only authentication and the
- * database connection are replaced: the routes and the service are real,
- * and the queries they send are kept in `state.queries`.
+ * that may read it, and from the dashboard by a signed-in owner or admin,
+ * on any server instance. Only authentication and the database connection
+ * are replaced: the routes and the service are real, and the queries they
+ * send are kept in `state.queries`.
  */
 
 const state = vi.hoisted(() => ({
   apiKey: null as unknown,
+  /** The signed-in user, for the session routes. */
+  userId: null as string | null,
   job: {} as Record<string, unknown>,
+  deleted: false,
   /** Envelope pages, handed out in order. */
   pages: [] as unknown[][][],
   queries: [] as { sql: string; params: unknown[] }[],
 }));
+
+const ROLES: Record<string, string> = {
+  "olivia:org-1": "owner",
+  "adam:org-1": "admin",
+  "mia:org-1": "member",
+  "olivia:org-2": "owner",
+};
 
 vi.mock("@/lib/server/cloud-feature", () => ({
   CLOUD_EXPORTS_DISABLED_BODY: {},
@@ -28,8 +44,25 @@ vi.mock("@/lib/server/api-keys", () => ({
   authenticateApiKey: async () => state.apiKey,
 }));
 vi.mock("@/lib/server/projects", () => ({ getProjectOrgId: async () => "org-1" }));
+vi.mock("@/lib/server/organizations", () => ({
+  requireOrgRole: async (
+    userId: string,
+    orgId: string,
+    allowed: string[] = ["owner", "admin"],
+  ) => {
+    const role = ROLES[`${userId}:${orgId}`];
+    if (!role) throw new HttpError(404, "Organization not found");
+    if (!allowed.includes(role)) throw new HttpError(403, "Forbidden");
+    return role;
+  },
+}));
 vi.mock("@/lib/auth", () => ({
+  requireUser: async () => {
+    if (!state.userId) throw Response.json({}, { status: 401 });
+    return state.userId;
+  },
   asRouteError: (error: unknown) => {
+    if (error instanceof Response) return error;
     if (error instanceof HttpError) return error.toResponse();
     throw error;
   },
@@ -41,8 +74,10 @@ vi.mock("@/lib/db", async () => {
   const { drizzle } = await import("drizzle-orm/pg-proxy");
   const db = drizzle(async (sql, params) => {
     state.queries.push({ sql, params });
+    if (sql.startsWith("delete")) state.deleted = true;
     if (!sql.startsWith("select")) return { rows: [] };
     if (/ from "evidence_envelope"/.test(sql)) return { rows: state.pages.shift() ?? [] };
+    if (state.deleted || !params.includes(state.job.orgId)) return { rows: [] };
     const columns = Object.keys(getTableColumns(schema.exportJobs));
     return { rows: [columns.map((column) => state.job[column] ?? null)] };
   });
@@ -71,6 +106,8 @@ const lastQuery = (start: string) =>
 
 beforeEach(() => {
   state.apiKey = ORG_KEY;
+  state.userId = null;
+  state.deleted = false;
   state.queries = [];
   state.pages = [[envelopeRow("env-1")]];
   state.job = {
@@ -133,14 +170,6 @@ describe("export download", () => {
     expect((await readJob()).status).toBe(404);
     expect((await fetchArchive("token-1")).status).toBe(404);
   });
-
-  it("deletes the job, and its token with it", async () => {
-    await deleteJob(new Request("http://test/", { method: "DELETE" }), params);
-    expect(lastQuery("delete")).toEqual({
-      sql: 'delete from "export_job" where "export_job"."id" = $1',
-      params: ["job-1"],
-    });
-  });
 });
 
 describe("export creation", () => {
@@ -174,5 +203,94 @@ describe("export creation", () => {
   ])("refuses the filter %j instead of exporting more", async (filter) => {
     expect((await post({ filter })).status).toBe(400);
     expect(state.queries).toEqual([]);
+  });
+});
+
+/** What the /cloud/exports page sends: a session, never an API key. */
+const sessionParams = (orgId = "org-1") => ({
+  params: Promise.resolve({ id: orgId, exportId: "job-1" }),
+});
+const sessionRequest = (method: string) =>
+  new Request("http://test/api/organizations/org-1/exports/job-1", { method });
+const SESSION_CALLS = [
+  ["GET download", (orgId?: string) => sessionDownload(sessionRequest("GET"), sessionParams(orgId))],
+  ["HEAD download", (orgId?: string) => sessionCheck(sessionRequest("HEAD"), sessionParams(orgId))],
+  ["DELETE", (orgId?: string) => sessionDelete(sessionRequest("DELETE"), sessionParams(orgId))],
+] as const;
+
+describe.each(SESSION_CALLS)("the dashboard's %s", (_name, send) => {
+  it.each([
+    ["someone signed out, API key or not", null, 401],
+    ["a plain member", "mia", 403],
+    ["someone outside the organization", "former", 404],
+  ])("refuses %s", async (_who, userId, status) => {
+    state.userId = userId;
+    expect((await send()).status).toBe(status);
+    expect(state.deleted).toBe(false);
+  });
+
+  it("does not reach another organization's export", async () => {
+    state.userId = "olivia";
+    expect((await send("org-2")).status).toBe(404);
+    expect(state.deleted).toBe(false);
+  });
+
+  it.each(["olivia", "adam"])("accepts %s", async (userId) => {
+    state.userId = userId;
+    expect((await send()).status).toBe(200);
+  });
+});
+
+describe("the dashboard download", () => {
+  beforeEach(() => {
+    state.userId = "olivia";
+  });
+
+  it("serves the whole archive as an attachment, without a token", async () => {
+    const response = await sessionDownload(sessionRequest("GET"), sessionParams());
+    expect(response.headers.get("content-disposition")).toContain("attachment");
+    const archive = Buffer.from(await response.arrayBuffer());
+    const names = execFileSync("tar", ["-tf", "-"], { input: archive });
+    expect(names.toString().trim()).toBe("env-1.evidence.json");
+    expect(lastQuery("update")?.params).toContain(archive.length);
+  });
+
+  it("is checked first without building the archive", async () => {
+    const response = await sessionCheck(sessionRequest("HEAD"), sessionParams());
+    expect(response.headers.get("content-disposition")).toContain("attachment");
+    expect(state.queries.some((q) => q.sql.includes('"evidence_envelope"'))).toBe(false);
+  });
+
+  it.each([
+    ["not ready", { status: "building" }, 409],
+    ["past expiry", { expiresAt: new Date(0).toISOString() }, 410],
+    ["marked expired", { status: "expired" }, 410],
+  ])("refuses an export that is %s", async (_name, change, status) => {
+    Object.assign(state.job, change);
+    for (const send of [sessionDownload, sessionCheck]) {
+      expect((await send(sessionRequest("GET"), sessionParams())).status).toBe(status);
+    }
+  });
+});
+
+describe("deleting an export", () => {
+  it.each([
+    ["by session", () => sessionDelete(sessionRequest("DELETE"), sessionParams())],
+    ["by API key", () => deleteJob(new Request("http://test"), params)],
+  ])("removes the job, and its token with it, %s", async (_name, send) => {
+    state.userId = "olivia";
+    expect((await send()).status).toBe(200);
+    expect(lastQuery("delete")).toEqual({
+      sql: 'delete from "export_job" where "export_job"."id" = $1',
+      params: ["job-1"],
+    });
+    expect((await readJob()).status).toBe(404);
+    expect((await fetchArchive("token-1")).status).toBe(404);
+  });
+
+  it("does not let another project's key delete it", async () => {
+    state.apiKey = projectKey("project-2");
+    expect((await deleteJob(new Request("http://test"), params)).status).toBe(404);
+    expect(state.deleted).toBe(false);
   });
 });

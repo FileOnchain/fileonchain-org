@@ -5,18 +5,13 @@ import {
   CLOUD_EXPORTS_DISABLED_BODY,
   isCloudExportsEnabled,
 } from "@/lib/server/cloud-feature";
-import { authorizeDownload, streamExportArchive } from "@/lib/server/exports";
-import { logActivity } from "@/lib/server/activity";
+import { authorizeDownload, streamArchive } from "@/lib/server/exports";
 
 /**
  * `GET /api/v1/exports/[id]/download?token=…` — streams the TAR
  * archive. Authentication is the org-scoped API key (Bearer) plus the
  * token in the query string, read from `GET /api/v1/exports/[id]` once
  * the job is ready.
- *
- * The archive is built from the database as the client reads it: `pull`
- * asks for the next envelope only when there is room. If the build fails
- * midway the connection breaks, so a cut archive is not a finished one.
  */
 
 /** Seconds a large archive may take to stream. */
@@ -52,27 +47,7 @@ export async function GET(
       apiKey.orgId,
       apiKey.projectId,
     );
-    await logActivity(apiKey.userId, "export_downloaded", {
-      exportId: row.id,
-    });
-    const archive = streamExportArchive(row);
-    const webStream = new ReadableStream<Uint8Array>({
-      async pull(controller) {
-        const { value, done } = await archive.next();
-        if (done) controller.close();
-        else controller.enqueue(new Uint8Array(value));
-      },
-      async cancel() {
-        await archive.return();
-      },
-    });
-    return new Response(webStream, {
-      status: 200,
-      headers: {
-        "content-type": "application/x-tar",
-        "content-disposition": `attachment; filename="evidence-export-${row.id}.tar"`,
-      },
-    });
+    return await streamArchive(row, apiKey.userId);
   } catch (error) {
     return asRouteError(error);
   }

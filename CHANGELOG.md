@@ -74,8 +74,14 @@ format regular:
   archive is built from the database while it is downloaded, so
   `POST /api/v1/exports` answers `ready` instead of `pending`, and
   `byteSize` is `null` until a first complete download. The `signerIds`
-  filter is applied (it was accepted and ignored), an invalid filter
-  answers 400, and deleting an export removes it
+  filter is applied (it was accepted and ignored), and an invalid filter
+  answers 400
+- The `/cloud/exports` page can download and delete exports. Download only
+  showed API instructions, and delete was always refused. Organization
+  owners and admins get the controls; other members see the list
+- Deleting an export removes the job, also through
+  `DELETE /api/v1/exports/{id}`. The job used to stay listed as ready with
+  nothing left to download
 
 ### Webapp
 

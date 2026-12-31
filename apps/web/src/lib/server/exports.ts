@@ -33,7 +33,8 @@ import { logActivity } from "@/lib/server/activity";
  * The row carries an opaque `download_token`, which
  * `GET /api/v1/exports/[id]` returns while the job is downloadable. The
  * download route at `/api/v1/exports/[id]/download?token=<token>`
- * checks it.
+ * checks it. The `/cloud/exports` page downloads through a session route
+ * instead, where the organization role stands in for the token.
  *
  * Expiry: 24 hours after the request. Past expiry the download route
  * returns 410 Gone, and the daily `exports-sweep` cron route
@@ -162,7 +163,7 @@ export const createExportJob = async (
 
 /** The job's TAR archive, read from the database as it is consumed. The
  *  archive's size is only known at the end, and is saved on the row then. */
-export async function* streamExportArchive(
+async function* streamExportArchive(
   job: ExportJobRow,
 ): AsyncGenerator<Buffer, void, undefined> {
   // Read from the row, not `job.createdAt`: a Date drops the microseconds.
@@ -256,6 +257,12 @@ export const authorizeDownload = async (
   if (row.downloadToken !== token) {
     throw new HttpError(403, "Invalid download token", "forbidden");
   }
+  await requireDownloadable(row);
+  return row;
+};
+
+/** Refuse a job that cannot be downloaded (any more). */
+const requireDownloadable = async (row: ExportJobRow): Promise<void> => {
   if (row.status === "expired") {
     throw new HttpError(410, "Export expired", "not_found");
   }
@@ -270,12 +277,57 @@ export const authorizeDownload = async (
       .where(eq(exportJobs.id, row.id));
     throw new HttpError(410, "Export expired", "not_found");
   }
+};
+
+/** The job for a signed-in download from the dashboard. The caller checks
+ *  the organization role, which stands in for the download token. */
+export const getDownloadableExport = async (
+  orgId: string,
+  jobId: string,
+): Promise<ExportJobRow> => {
+  const row = await getExportJob(orgId, jobId, null);
+  await requireDownloadable(row);
   return row;
 };
 
-/** Delete a job. Its download token stops working with it. */
-export const deleteExportJob = async (jobId: string): Promise<void> => {
-  await db.delete(exportJobs).where(eq(exportJobs.id, jobId));
+/** Response headers for a job's archive. There is no `content-length`: the
+ *  size is only known once the archive has been built. */
+export const archiveHeaders = (row: ExportJobRow): Record<string, string> => ({
+  "content-type": "application/x-tar",
+  "content-disposition": `attachment; filename="evidence-export-${row.id}.tar"`,
+});
+
+/** Record the download and answer with the job's archive, built as the
+ *  client reads it: `pull` asks for the next envelope only when there is
+ *  room. If the build fails midway the connection breaks, so a cut archive
+ *  is not a finished one. */
+export const streamArchive = async (
+  row: ExportJobRow,
+  userId: string,
+): Promise<Response> => {
+  await logActivity(userId, "export_downloaded", { exportId: row.id });
+  const archive = streamExportArchive(row);
+  const body = new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      const { value, done } = await archive.next();
+      if (done) controller.close();
+      else controller.enqueue(new Uint8Array(value));
+    },
+    async cancel() {
+      await archive.return();
+    },
+  });
+  return new Response(body, { headers: archiveHeaders(row) });
+};
+
+/** Delete a job, in any status. Its download token stops working with it. */
+export const deleteExportJob = async (
+  orgId: string,
+  jobId: string,
+  keyProjectId: string | null,
+): Promise<void> => {
+  const job = await getExportJob(orgId, jobId, keyProjectId);
+  await db.delete(exportJobs).where(eq(exportJobs.id, job.id));
 };
 
 /** Daily sweep. Deletes expired rows in batches, the same way
