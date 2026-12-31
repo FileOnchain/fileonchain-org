@@ -48,7 +48,7 @@ export default async function CloudExportsPage({ searchParams }: PageProps) {
         index="03.7"
         kicker="Cloud · Exports"
         title="Bulk envelope exports"
-        lede="Stream every envelope (or a filtered subset) into a signed download. The Cloud builds the archive server-side; download links expire 24 hours after the build completes."
+        lede="Stream every envelope (or a filtered subset) into a signed download. The Cloud builds the archive while you download it; an export expires 24 hours after it is requested."
         actions={<PlannedBadge />}
       />
 

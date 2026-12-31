@@ -11,8 +11,8 @@ import { asOrgError } from "../../../shared";
 type Params = { params: Promise<{ id: string; exportId: string }> };
 
 /**
- * `DELETE /api/organizations/[id]/exports/[exportId]`: delete a job and its
- * archive from the `/cloud/exports` page. Org owner or admin, by session;
+ * `DELETE /api/organizations/[id]/exports/[exportId]`: delete a job from
+ * the `/cloud/exports` page. Org owner or admin, by session;
  * `/api/v1/exports/[id]` is the same call for API keys.
  */
 export async function DELETE(_request: Request, { params }: Params) {

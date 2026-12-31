@@ -427,8 +427,9 @@ const paths: Record<string, Record<string, Operation>> = {
     post: op({
       tags: ["Exports"],
       operationId: "createExport",
-      summary: "Start a bulk export of envelopes",
-      description: "A project key exports its own project, whether or not the body names it.",
+      summary: "Create a bulk export of envelopes",
+      description:
+        "The export is ready at once and covers the envelopes that exist at the time of the request. A project key exports its own project, whether or not the body names it.",
       security: API_KEY,
       requestBody: body(
         object(
@@ -442,8 +443,8 @@ const paths: Record<string, Record<string, Operation>> = {
         ),
       ),
       responses: {
-        "200": json("The job was queued.", object({ jobId: string, status: { const: "pending" } })),
-        "400": error("A project key may only export its own project."),
+        "200": json("The job was created.", object({ jobId: string, status: { const: "ready" } })),
+        "400": error("The filter is not valid, or a project key named another project."),
         "401": BAD_ORG_KEY,
         "404": error("Project not found."),
         "503": EXPORTS_OFF,
@@ -489,7 +490,7 @@ const paths: Record<string, Record<string, Operation>> = {
     delete: op({
       tags: ["Exports"],
       operationId: "deleteExport",
-      summary: "Delete an export job and its archive",
+      summary: "Delete an export",
       security: API_KEY,
       parameters: [pathParam("id", "Export job id.")],
       responses: {
@@ -506,7 +507,7 @@ const paths: Record<string, Record<string, Operation>> = {
       operationId: "downloadExport",
       summary: "Download a finished export as a TAR archive",
       description:
-        "Needs the job's download token as well as the key: read `downloadToken` from `GET /api/v1/exports/{id}` once the job is ready.",
+        "Needs the job's download token as well as the key: read `downloadToken` from `GET /api/v1/exports/{id}`. The archive is built during the download, and leaves out envelopes deleted since the request.",
       security: API_KEY,
       parameters: [
         pathParam("id", "Export job id."),
@@ -522,7 +523,7 @@ const paths: Record<string, Record<string, Operation>> = {
         "403": error("Wrong token."),
         "404": error("Export not found."),
         "409": error("The export is not ready."),
-        "410": error("The export has expired or its archive is gone."),
+        "410": error("The export has expired."),
         "503": EXPORTS_OFF,
       },
     }),
@@ -971,14 +972,19 @@ const schemas: Record<string, Json> = {
   ),
   RetentionPolicy: object({ windowDays: integer, source: enumOf(["policy", "default"]) }),
   ExportFilter: object(
-    { from: string, to: string, profile: string, signerIds: array(string) },
+    {
+      from: string,
+      to: string,
+      profile: string,
+      signerIds: { ...array(string), description: "Keep envelopes signed by any of these signer ids. An empty list keeps all." },
+    },
     [],
   ),
   ExportJob: object({
     id: string,
     status: enumOf(EXPORT_STATUSES),
     envelopeCount: nullable(integer),
-    byteSize: nullable(integer),
+    byteSize: { ...nullable(integer), description: "Size of the archive, null until it was downloaded once." },
     projectId: nullable(string),
     includeAgentRunIndex: boolean,
     filter: ref("ExportFilter"),

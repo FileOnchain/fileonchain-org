@@ -14,6 +14,9 @@ import { authorizeDownload, streamArchive } from "@/lib/server/exports";
  * the job is ready.
  */
 
+/** Seconds a large archive may take to stream. */
+export const maxDuration = 300;
+
 const isNonEmptyString = (s: unknown): s is string =>
   typeof s === "string" && s.length > 0;
 

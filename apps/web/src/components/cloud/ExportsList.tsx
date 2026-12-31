@@ -25,7 +25,7 @@ const downloadError = (status: number): string => {
     case 404:
       return "This export no longer exists.";
     case 410:
-      return "This export has expired or its archive is gone. Start a new one.";
+      return "This export has expired. Start a new one.";
     default:
       return `Download failed (${status})`;
   }
@@ -112,7 +112,8 @@ export const ExportsList = ({
               <p className="font-mono text-xs">{j.id.slice(0, 12)}…</p>
               <p className="text-xs text-muted">
                 status {j.status} · {j.envelopeCount} envelope
-                {j.envelopeCount === 1 ? "" : "s"} · {j.byteSize} bytes
+                {j.envelopeCount === 1 ? "" : "s"}
+                {j.byteSize > 0 && ` · ${j.byteSize} bytes`}
                 {j.expiresAt && ` · expires ${j.expiresAt}`}
                 {j.error && ` · ${j.error.slice(0, 60)}`}
               </p>

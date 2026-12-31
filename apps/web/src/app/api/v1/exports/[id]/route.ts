@@ -13,7 +13,7 @@ import {
 
 /**
  * `GET   /api/v1/exports/[id]`           job status (no file bytes)
- * `DELETE /api/v1/exports/[id]`          delete the job and its archive
+ * `DELETE /api/v1/exports/[id]`          delete the job and its token
  * `GET   /api/v1/exports/[id]/download?token=…` — streams the tar
  *                                         (sibling route file)
  *
@@ -41,7 +41,7 @@ export async function GET(
         id: row.id,
         status: row.status,
         envelopeCount: row.envelopeCount,
-        byteSize: row.byteSize,
+        byteSize: row.byteSize || null,
         projectId: row.projectId,
         includeAgentRunIndex: row.includeAgentRunIndex,
         filter: row.filter,

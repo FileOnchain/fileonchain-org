@@ -14,6 +14,9 @@ import { asOrgError } from "../../../../shared";
 
 type Params = { params: Promise<{ id: string; exportId: string }> };
 
+/** Seconds a large archive may take to stream. */
+export const maxDuration = 300;
+
 /**
  * `GET /api/organizations/[id]/exports/[exportId]/download`: stream the TAR
  * to the `/cloud/exports` page. Org owner or admin, by session. An export
@@ -43,7 +46,7 @@ export async function HEAD(_request: Request, { params }: Params) {
     const { id: orgId, exportId } = await params;
     await requireOrgRole(userId, orgId);
     const job = await getDownloadableExport(orgId, exportId);
-    return new Response(null, { headers: await archiveHeaders(job) });
+    return new Response(null, { headers: archiveHeaders(job) });
   } catch (error) {
     return new Response(null, { status: asOrgError(error).status });
   }

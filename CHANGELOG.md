@@ -78,12 +78,18 @@ format regular:
   returned before, and the archive now has valid TAR header checksums. A
   project key starts, reads, lists, deletes, and downloads exports of its
   own project only, and its agent run index lists that project's runs
+- Bulk exports no longer depend on the server's temp directory. The
+  archive is built from the database while it is downloaded, so
+  `POST /api/v1/exports` answers `ready` instead of `pending`, and
+  `byteSize` is `null` until a first complete download. The `signerIds`
+  filter is applied (it was accepted and ignored), and an invalid filter
+  answers 400
 - The `/cloud/exports` page can download and delete exports. Download only
   showed API instructions, and delete was always refused. Organization
   owners and admins get the controls; other members see the list
-- Deleting an export removes the job as well as its archive, also through
+- Deleting an export removes the job, also through
   `DELETE /api/v1/exports/{id}`. The job used to stay listed as ready with
-  nothing left to download. A download whose archive is gone answers 410
+  nothing left to download
 
 ### Webapp
 
