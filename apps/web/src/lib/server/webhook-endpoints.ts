@@ -2,6 +2,7 @@ import "server-only";
 import { and, desc, eq, isNull } from "drizzle-orm";
 import {
   db,
+  webhookDeliveries,
   webhookEndpoints,
   webhookSubscriptions,
   type WebhookEventType,
@@ -65,6 +66,65 @@ export const listWebhooks = async (orgId: string) => {
     createdAt: row.createdAt.toISOString(),
     disabledAt: null as string | null,
   }));
+};
+
+/** What the `/cloud/webhooks` page shows: every endpoint of the org, disabled
+ *  ones included, and the latest deliveries across all of them. */
+export const getWebhookOverview = async (orgId: string) => {
+  const ofOrg = eq(webhookEndpoints.orgId, orgId);
+  const [rows, subscriptions, deliveries] = await Promise.all([
+    db
+      .select()
+      .from(webhookEndpoints)
+      .where(ofOrg)
+      .orderBy(desc(webhookEndpoints.createdAt)),
+    db
+      .select({
+        endpointId: webhookSubscriptions.endpointId,
+        eventType: webhookSubscriptions.eventType,
+      })
+      .from(webhookSubscriptions)
+      .innerJoin(
+        webhookEndpoints,
+        eq(webhookEndpoints.id, webhookSubscriptions.endpointId),
+      )
+      .where(ofOrg),
+    db
+      .select({
+        id: webhookDeliveries.id,
+        endpointUrl: webhookEndpoints.url,
+        eventType: webhookDeliveries.eventType,
+        eventId: webhookDeliveries.eventId,
+        attempts: webhookDeliveries.attempts,
+        deliveredAt: webhookDeliveries.deliveredAt,
+        lastError: webhookDeliveries.lastError,
+      })
+      .from(webhookDeliveries)
+      .innerJoin(
+        webhookEndpoints,
+        eq(webhookEndpoints.id, webhookDeliveries.endpointId),
+      )
+      .where(ofOrg)
+      .orderBy(desc(webhookDeliveries.createdAt))
+      .limit(25),
+  ]);
+  return {
+    endpoints: rows.map((row) => ({
+      id: row.id,
+      url: row.url,
+      description: row.description,
+      secretPreview: row.secretPreview,
+      disabledAt: row.disabledAt?.toISOString() ?? null,
+      createdAt: row.createdAt.toISOString(),
+      events: subscriptions
+        .filter((s) => s.endpointId === row.id)
+        .map((s) => s.eventType),
+    })),
+    deliveries: deliveries.map((d) => ({
+      ...d,
+      deliveredAt: d.deliveredAt?.toISOString() ?? null,
+    })),
+  };
 };
 
 /** One endpoint and its event list. */
