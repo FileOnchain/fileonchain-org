@@ -6,6 +6,7 @@ import {
   apiKeys,
   organizationMembers,
   projectMembers,
+  projects,
 } from "@/lib/db";
 import { HttpError } from "@/lib/server/http-error";
 import {
@@ -60,19 +61,22 @@ const assertOrgMembership = async (
 };
 
 /**
- * Verify that the user is a project member. Project scope implies org
- * scope; we re-check org membership so a user that has been removed from
- * the org can no longer seal into the project.
+ * Verify that the project belongs to `orgId` and that the user is one of its
+ * members. Without the org check, a key could name one org and a project of
+ * another. Org membership itself is `assertOrgMembership`'s job.
  */
 const assertProjectMembership = async (
   userId: string,
+  orgId: string,
   projectId: string,
 ): Promise<void> => {
   const [row] = await db
     .select({ userId: projectMembers.userId })
     .from(projectMembers)
+    .innerJoin(projects, eq(projects.id, projectMembers.projectId))
     .where(
       and(
+        eq(projects.orgId, orgId),
         eq(projectMembers.projectId, projectId),
         eq(projectMembers.userId, userId),
       ),
@@ -109,7 +113,7 @@ export const createApiKey = async ({
         "bad_request",
       );
     }
-    await assertProjectMembership(userId, projectId);
+    await assertProjectMembership(userId, orgId, projectId);
   }
   const scope =
     projectId && orgId
@@ -157,6 +161,11 @@ export const revokeApiKey = async (userId: string, id: string) => {
  * layer. The API-key bucket is only consulted after a valid key resolves
  * — the per-IP cap covers the unauthenticated case without needing a
  * dedicated anonymous counter.
+ *
+ * A key that carries an `orgId` resolves only while its owner is still a
+ * member of that organization, and a key that carries a `projectId` only
+ * while its owner is also a member of that project. Otherwise it is treated
+ * like a revoked key.
  */
 export const authenticateApiKey = async (request: Request) => {
   const endpoint = endpointKey(request);
@@ -171,12 +180,43 @@ export const authenticateApiKey = async (request: Request) => {
   if (!header.startsWith("Bearer fok_")) return null;
   const secret = header.slice("Bearer ".length).trim();
 
-  const [row] = await db
-    .select()
+  const [match] = await db
+    .select({
+      key: apiKeys,
+      memberId: organizationMembers.userId,
+      projectMemberId: projectMembers.userId,
+    })
     .from(apiKeys)
+    .leftJoin(
+      organizationMembers,
+      and(
+        eq(organizationMembers.orgId, apiKeys.orgId),
+        eq(organizationMembers.userId, apiKeys.userId),
+      ),
+    )
+    .leftJoin(
+      projects,
+      and(
+        eq(projects.id, apiKeys.projectId),
+        eq(projects.orgId, apiKeys.orgId),
+      ),
+    )
+    .leftJoin(
+      projectMembers,
+      and(
+        eq(projectMembers.projectId, projects.id),
+        eq(projectMembers.userId, apiKeys.userId),
+      ),
+    )
     .where(and(eq(apiKeys.keyHash, hashKey(secret)), isNull(apiKeys.revokedAt)))
     .limit(1);
-  if (!row) return null;
+  if (!match) return null;
+  // An org or project key is only as good as its owner's membership.
+  // Removal revokes these keys, but keys of people removed before that
+  // was the case are still unrevoked in the table.
+  if (match.key.orgId && !match.memberId) return null;
+  if (match.key.projectId && !match.projectMemberId) return null;
+  const row = match.key;
 
   await db
     .update(apiKeys)

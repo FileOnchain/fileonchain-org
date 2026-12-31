@@ -44,11 +44,11 @@ export async function POST(request: Request) {
   if (!isCloudEvidenceEnabled()) {
     return NextResponse.json(CLOUD_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey) {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey) {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     const json = (await request.json().catch(() => null)) as Record<string, unknown> | null;
     if (!json) throw new HttpError(400, "Body must be JSON", "bad_request");
 

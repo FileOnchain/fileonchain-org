@@ -455,7 +455,7 @@ export const uploadJobs = pgTable(
  * Per-org tenancy: every envelope and every agent run belongs to exactly one
  * org. The Cloud-only fields (orgId, expiresAt, verificationCount,
  * lastVerifiedAt, apiKeyId, userId) live in DB columns only — they MUST
- * NEVER be inserted into the envelope JSON itself (CLAUDE.md:411-413). */
+ * NEVER be inserted into the envelope JSON itself (CLAUDE.md claims policy). */
 /* ------------------------------------------------------------------ */
 
 export interface EvidenceClaimSummary {
@@ -670,7 +670,7 @@ export const cloudSigners = pgTable(
  * evidence_envelope / upload_job / api_key / cloud_signer, quota
  * counters read from those columns, project-scoped Cloud signers) live in
  * DB columns only — they are NEVER inserted into the envelope JSON
- * itself (CLAUDE.md:411-413). The same rule that applies to org tenancy
+ * itself (CLAUDE.md claims policy). The same rule that applies to org tenancy
  * extends one level down.                                         */
 /* ------------------------------------------------------------------ */
 
@@ -849,11 +849,10 @@ export const webhookDeliveries = pgTable(
 /* Bulk `.evidence.json` exports (gated behind FILEONCHAIN_CLOUD_EXPORTS_ENABLED).
  *
  * A request becomes a build job (cursor-paginated reads of
- * `evidence_envelope`, streamed into a server-local .zip). When the
- * build is complete the row carries a one-time download token; the
- * route at `/api/v1/exports/[id]/download` validates the token and
- * streams the file. A daily cron sweeps rows past `expires_at` and
- * deletes their server-local files.                                  */
+ * `evidence_envelope`). The row carries a download token; the route at
+ * `/api/v1/exports/[id]/download` validates it and streams a TAR built
+ * from the database. No archive is stored. A daily cron deletes rows
+ * past `expires_at`.                                                 */
 /* ------------------------------------------------------------------ */
 
 export type ExportJobStatus =
@@ -871,6 +870,7 @@ export interface ExportJobFilter {
   from?: string;
   to?: string;
   profile?: string;
+  /** Keeps envelopes signed by any of these ids. */
   signerIds?: string[];
 }
 
@@ -895,11 +895,11 @@ export const exportJobs = pgTable(
       .default(false),
     status: text("status").$type<ExportJobStatus>().notNull().default("pending"),
     envelopeCount: integer("envelope_count").notNull().default(0),
+    /** Archive size, 0 until a first complete download measures it. */
     byteSize: bigint("byte_size", { mode: "number" }).notNull().default(0),
-    /** Server-local file path on the worker's filesystem (per-row;
-     *  cleaned up by `exports-sweep`). */
+    /** Unused: archives are no longer written to disk. */
     filePath: text("file_path"),
-    /** Opaque single-use token the download route checks against the
+    /** Opaque token the download route checks against the
      *  URL path so the link is not guessable. */
     downloadToken: text("download_token"),
     expiresAt: timestamp("expires_at", { withTimezone: true }),

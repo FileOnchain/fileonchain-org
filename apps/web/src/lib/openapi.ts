@@ -25,11 +25,7 @@ export const OPENAPI_PATH = "/openapi.json";
  * Handlers that exist but are deliberately not published, as
  * `"METHOD /path"`. The test reads this, so nothing drops out silently.
  */
-export const UNPUBLISHED_OPERATIONS: ReadonlySet<string> = new Set([
-  // Changes an organization's plan limits: an administrative call, not
-  // part of the integrator API.
-  "PATCH /api/v1/sla",
-]);
+export const UNPUBLISHED_OPERATIONS: ReadonlySet<string> = new Set();
 
 type Json = Record<string, unknown>;
 
@@ -122,11 +118,19 @@ const PUBLIC: Json[] = [];
 
 const BAD_KEY = error("Missing, invalid, or revoked API key.");
 const ORG_KEY_REQUIRED = error("The key is personal; this endpoint needs an organization or project key (`org_scoped_key_required`).");
-const ORG_ADMIN_KEY_REQUIRED = error("The key's owner is not an owner or admin of the organization, or the key is limited to a project.");
-const NOT_A_MEMBER = "The key's owner is no longer a member of the organization.";
 const BAD_ORG_KEY = error("Missing, invalid, or revoked API key, or a personal key where an organization or project key is needed.");
 const RATE_LIMITED = error("Rate limit exceeded (`rate_limited`).");
-const INTERNAL = error("Unexpected server error. On most endpoints this is also the answer when a rate limit is exceeded.");
+const QUOTA_OR_RATE_LIMITED = error(
+  "Rate limit exceeded (`rate_limited`), or the project's monthly envelope quota is used up (`project_quota_exceeded`).",
+);
+/** Org-wide data: a project key stops at its own project. */
+const PROJECT_KEY_REFUSED = error("A project key.");
+/** Org-wide settings: any member can create a key, so the owner's role is checked too. */
+const ADMIN_KEY_REQUIRED = error(
+  "A project key, or a key whose owner is not an organization owner or admin.",
+);
+const ORG_NOT_FOUND = error("Organization not found.");
+const INTERNAL = error("Unexpected server error.");
 
 const disabled = (surface: string): Json => error(`${surface} is not enabled on this deployment (\`not_implemented\`).`);
 const EVIDENCE_OFF = disabled("The Cloud evidence surface");
@@ -145,10 +149,17 @@ interface Operation {
   responses: Record<string, Json>;
 }
 
-/** Every handler can fail unexpectedly, so 500 is added here once. */
+/**
+ * Every handler can fail unexpectedly, and every API key check is rate
+ * limited first, so 500 and 429 are added here once.
+ */
 const op = (operation: Operation): Operation => ({
   ...operation,
-  responses: { "500": INTERNAL, ...operation.responses },
+  responses: {
+    "500": INTERNAL,
+    ...(operation.security.some((scheme) => "apiKey" in scheme) && { "429": RATE_LIMITED }),
+    ...operation.responses,
+  },
 });
 
 const SERVER_SIGN_PARAMS: Json[] = [
@@ -259,7 +270,7 @@ const paths: Record<string, Record<string, Operation>> = {
         "403": ORG_KEY_REQUIRED,
         "404": error("Project not found."),
         "409": error("Server signing was requested but there is no active Cloud signer."),
-        "429": error("The project's monthly envelope quota is used up (`project_quota_exceeded`)."),
+        "429": QUOTA_OR_RATE_LIMITED,
         "503": EVIDENCE_OFF,
       },
     }),
@@ -267,7 +278,7 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Evidence"],
       operationId: "searchEvidence",
       summary: "Search the organization's envelopes",
-      description: "Searches claim keys, signer ids, profiles, and subject digests. An empty query lists the most recent envelopes.",
+      description: "Searches claim keys, signer ids, profiles, and subject digests. An empty query lists the most recent envelopes. A project key searches its own project only.",
       security: API_KEY,
       parameters: [
         queryParam("query", "Web-search syntax: quoted phrases, OR, and -negation."),
@@ -286,6 +297,7 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Evidence"],
       operationId: "getEvidence",
       summary: "Read one stored envelope",
+      description: "A project key reads its own project's envelopes only.",
       security: API_KEY,
       parameters: [pathParam("id", "Envelope id returned when it was stored.")],
       responses: {
@@ -304,7 +316,7 @@ const paths: Record<string, Record<string, Operation>> = {
         ),
         "401": BAD_KEY,
         "403": ORG_KEY_REQUIRED,
-        "404": error("No such envelope in this organization."),
+        "404": error("No such envelope in the key's organization or project."),
         "503": EVIDENCE_OFF,
       },
     }),
@@ -315,7 +327,7 @@ const paths: Record<string, Record<string, Operation>> = {
       operationId: "verifyEvidence",
       summary: "Run the open verifier on an envelope",
       description:
-        "Send a stored envelope's id or a whole envelope. The report is the one `@fileonchain/verify` produces, so you can also run the same checks locally without an account. Looking up an id needs an organization or project key.",
+        "Send a stored envelope's id or a whole envelope. The report is the one `@fileonchain/verify` produces, so you can also run the same checks locally without an account. Looking up an id needs an organization or project key, and a project key reaches its own project's envelopes only.",
       security: API_KEY,
       requestBody: body({
         anyOf: [ref("VerifyByEnvelopeId"), ref("VerifyByEnvelope")],
@@ -325,7 +337,7 @@ const paths: Record<string, Record<string, Operation>> = {
         "400": error("The body is not JSON, or has neither `envelopeId` nor `envelope`."),
         "401": BAD_KEY,
         "403": ORG_KEY_REQUIRED,
-        "404": error("No such envelope in this organization."),
+        "404": error("No such envelope in the key's organization or project."),
         "503": EVIDENCE_OFF,
       },
     }),
@@ -346,7 +358,7 @@ const paths: Record<string, Record<string, Operation>> = {
         "401": BAD_KEY,
         "403": ORG_KEY_REQUIRED,
         "409": error("Already recorded, or server signing was requested with no active Cloud signer."),
-        "429": error("The project's monthly envelope quota is used up (`project_quota_exceeded`)."),
+        "429": QUOTA_OR_RATE_LIMITED,
         "503": EVIDENCE_OFF,
       },
     }),
@@ -356,6 +368,7 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Agent runs"],
       operationId: "getAgentRun",
       summary: "Read a run and its envelopes",
+      description: "Envelopes are listed newest first. A project key gets its own project's envelopes only.",
       security: API_KEY,
       parameters: [pathParam("runId", "The `runId` claim of the run.")],
       responses: {
@@ -377,7 +390,7 @@ const paths: Record<string, Record<string, Operation>> = {
         ),
         "401": BAD_KEY,
         "403": ORG_KEY_REQUIRED,
-        "404": error("No such run in this organization."),
+        "404": error("No such run in the key's organization or project."),
         "503": EVIDENCE_OFF,
       },
     }),
@@ -399,14 +412,17 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Retention"],
       operationId: "setRetention",
       summary: "Set how long new envelopes are kept",
+      description: "The key's owner must be an organization owner or admin. Project keys are refused.",
       security: API_KEY,
       requestBody: body(object({ windowDays: { type: "integer", minimum: 1 } })),
       responses: {
         "200": json("The saved window.", ref("RetentionPolicy")),
         "400": error("`windowDays` is not a positive integer."),
         "401": BAD_KEY,
-        "403": error("The key is personal (`org_scoped_key_required`) or limited to a project, or its owner is not an owner or admin of the organization."),
-        "404": error(NOT_A_MEMBER),
+        "403": error(
+          "A personal key (`org_scoped_key_required`), a project key, or a key whose owner is not an organization owner or admin.",
+        ),
+        "404": ORG_NOT_FOUND,
         "503": EVIDENCE_OFF,
       },
     }),
@@ -415,7 +431,9 @@ const paths: Record<string, Record<string, Operation>> = {
     post: op({
       tags: ["Exports"],
       operationId: "createExport",
-      summary: "Start a bulk export of envelopes",
+      summary: "Create a bulk export of envelopes",
+      description:
+        "The export is ready at once and covers the envelopes that exist at the time of the request: the named project's, or with no project every envelope of the organization, those of its projects included. A project key exports its own project, whether or not the body names it.",
       security: API_KEY,
       requestBody: body(
         object(
@@ -429,8 +447,8 @@ const paths: Record<string, Record<string, Operation>> = {
         ),
       ),
       responses: {
-        "200": json("The job was queued.", object({ jobId: string, status: { const: "pending" } })),
-        "400": error("A project key may only export its own project."),
+        "200": json("The job was created.", object({ jobId: string, status: { const: "ready" } })),
+        "400": error("The filter is not valid, or a project key named another project."),
         "401": BAD_ORG_KEY,
         "404": error("Project not found."),
         "503": EXPORTS_OFF,
@@ -440,6 +458,7 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Exports"],
       operationId: "listExports",
       summary: "List recent export jobs",
+      description: "A project key lists its own project's jobs only.",
       security: API_KEY,
       parameters: [queryParam("limit", "Maximum number of jobs.", { type: "integer", minimum: 1, maximum: 100, default: 20 })],
       responses: {
@@ -454,10 +473,19 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Exports"],
       operationId: "getExport",
       summary: "Read one export job",
+      description:
+        "While the job is ready and unexpired, `downloadToken` holds the token for the download call. A project key reads its own project's jobs only.",
       security: API_KEY,
       parameters: [pathParam("id", "Export job id.")],
       responses: {
-        "200": json("The job.", object({ job: ref("ExportJob") })),
+        "200": json(
+          "The job.",
+          object({
+            job: {
+              allOf: [ref("ExportJob"), object({ downloadToken: nullable(string) })],
+            },
+          }),
+        ),
         "401": BAD_ORG_KEY,
         "404": error("Export not found."),
         "503": EXPORTS_OFF,
@@ -466,7 +494,7 @@ const paths: Record<string, Record<string, Operation>> = {
     delete: op({
       tags: ["Exports"],
       operationId: "deleteExport",
-      summary: "Cancel or purge an export",
+      summary: "Delete an export",
       security: API_KEY,
       parameters: [pathParam("id", "Export job id.")],
       responses: {
@@ -483,11 +511,11 @@ const paths: Record<string, Record<string, Operation>> = {
       operationId: "downloadExport",
       summary: "Download a finished export as a TAR archive",
       description:
-        "Needs the job's download token as well as the key. No endpoint returns that token yet, so this call cannot currently be completed over the API.",
+        "Needs the job's download token as well as the key: read `downloadToken` from `GET /api/v1/exports/{id}`. The archive is built during the download, and leaves out envelopes deleted since the request.",
       security: API_KEY,
       parameters: [
         pathParam("id", "Export job id."),
-        queryParam("token", "The job's download token.", string, true),
+        queryParam("token", "The job's `downloadToken`.", string, true),
       ],
       responses: {
         "200": {
@@ -509,6 +537,7 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Webhooks"],
       operationId: "listWebhooks",
       summary: "List active webhook endpoints",
+      description: "Needs an organization key: project keys are refused.",
       security: API_KEY,
       responses: {
         "200": json(
@@ -516,6 +545,7 @@ const paths: Record<string, Record<string, Operation>> = {
           object({ endpoints: array(ref("WebhookEndpoint")) }),
         ),
         "401": BAD_ORG_KEY,
+        "403": PROJECT_KEY_REFUSED,
         "503": WEBHOOKS_OFF,
       },
     }),
@@ -523,11 +553,13 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Webhooks"],
       operationId: "createWebhook",
       summary: "Create a webhook endpoint",
+      description:
+        "The key's owner must be an organization owner or admin; project keys are refused. Deliveries go to public HTTPS hosts only, and follow 307 and 308 redirects.",
       security: API_KEY,
       requestBody: body(
         object(
           {
-            url: { type: "string", format: "uri", description: "HTTPS, or HTTP on localhost." },
+            url: { type: "string", format: "uri", description: "An https:// URL on a public host." },
             description: { type: "string", description: "Cut to 200 characters." },
             events: { type: "array", minItems: 1, items: ref("WebhookEventType") },
           },
@@ -541,8 +573,8 @@ const paths: Record<string, Record<string, Operation>> = {
         ),
         "400": error("Invalid `url` or no known event in `events`."),
         "401": BAD_ORG_KEY,
-        "403": ORG_ADMIN_KEY_REQUIRED,
-        "404": error(NOT_A_MEMBER),
+        "403": ADMIN_KEY_REQUIRED,
+        "404": ORG_NOT_FOUND,
         "503": WEBHOOKS_OFF,
       },
     }),
@@ -552,11 +584,13 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Webhooks"],
       operationId: "getWebhook",
       summary: "Read a webhook endpoint",
+      description: "Needs an organization key: project keys are refused.",
       security: API_KEY,
       parameters: [pathParam("id", "Webhook endpoint id.")],
       responses: {
         "200": json("The endpoint.", object({ endpoint: ref("WebhookEndpoint") })),
         "401": BAD_ORG_KEY,
+        "403": PROJECT_KEY_REFUSED,
         "404": error("Webhook not found."),
         "503": WEBHOOKS_OFF,
       },
@@ -565,13 +599,13 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Webhooks"],
       operationId: "updateWebhook",
       summary: "Change a webhook's URL, description, or events",
-      description: "Fields you leave out keep their value. `events` replaces the whole subscription list.",
+      description: "Fields you leave out keep their value. `events` replaces the whole subscription list. The key's owner must be an organization owner or admin; project keys are refused.",
       security: API_KEY,
       parameters: [pathParam("id", "Webhook endpoint id.")],
       requestBody: body(
         object(
           {
-            url: { type: "string", format: "uri" },
+            url: { type: "string", format: "uri", description: "An https:// URL on a public host." },
             description: string,
             events: array(ref("WebhookEventType")),
           },
@@ -582,8 +616,8 @@ const paths: Record<string, Record<string, Operation>> = {
         "200": json("The updated endpoint.", object({ endpoint: ref("WebhookEndpoint") })),
         "400": error("Invalid `url`."),
         "401": BAD_ORG_KEY,
-        "403": ORG_ADMIN_KEY_REQUIRED,
-        "404": error(`Webhook not found, or: ${NOT_A_MEMBER}`),
+        "403": ADMIN_KEY_REQUIRED,
+        "404": error("Webhook or organization not found."),
         "503": WEBHOOKS_OFF,
       },
     }),
@@ -591,13 +625,14 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Webhooks"],
       operationId: "disableWebhook",
       summary: "Disable a webhook endpoint",
+      description: "The key's owner must be an organization owner or admin. Project keys are refused.",
       security: API_KEY,
       parameters: [pathParam("id", "Webhook endpoint id.")],
       responses: {
         "200": json("Done.", ref("Ok")),
         "401": BAD_ORG_KEY,
-        "403": ORG_ADMIN_KEY_REQUIRED,
-        "404": error(`Webhook not found, or: ${NOT_A_MEMBER}`),
+        "403": ADMIN_KEY_REQUIRED,
+        "404": error("Webhook or organization not found."),
         "503": WEBHOOKS_OFF,
       },
     }),
@@ -607,13 +642,14 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Webhooks"],
       operationId: "rotateWebhookSecret",
       summary: "Replace a webhook's signing secret",
+      description: "The key's owner must be an organization owner or admin. Project keys are refused.",
       security: API_KEY,
       parameters: [pathParam("id", "Webhook endpoint id.")],
       responses: {
         "200": json("The new secret, which is not shown again.", object({ secret: string, secretPreview: string })),
         "401": BAD_ORG_KEY,
-        "403": ORG_ADMIN_KEY_REQUIRED,
-        "404": error(`Webhook not found, or: ${NOT_A_MEMBER}`),
+        "403": ADMIN_KEY_REQUIRED,
+        "404": error("Webhook or organization not found."),
         "503": WEBHOOKS_OFF,
       },
     }),
@@ -623,6 +659,7 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Webhooks"],
       operationId: "listWebhookDeliveries",
       summary: "List recent deliveries to an endpoint",
+      description: "Needs an organization key: project keys are refused.",
       security: API_KEY,
       parameters: [
         pathParam("id", "Webhook endpoint id."),
@@ -631,6 +668,7 @@ const paths: Record<string, Record<string, Operation>> = {
       responses: {
         "200": json("Deliveries, newest first.", object({ deliveries: array(ref("WebhookDelivery")) })),
         "401": BAD_ORG_KEY,
+        "403": PROJECT_KEY_REFUSED,
         "404": error("Webhook not found."),
         "503": WEBHOOKS_OFF,
       },
@@ -641,11 +679,13 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Webhooks"],
       operationId: "redeliverWebhook",
       summary: "Send a delivery again",
+      description: "Needs an organization key: project keys are refused.",
       security: API_KEY,
       parameters: [pathParam("id", "Delivery id.")],
       responses: {
         "200": json("The attempt was made; `ok` says whether the receiver accepted it.", object({ ok: boolean, deliveryId: string })),
         "401": BAD_ORG_KEY,
+        "403": PROJECT_KEY_REFUSED,
         "404": error("Delivery not found."),
         "409": error("The delivery was not dispatched."),
         "503": WEBHOOKS_OFF,
@@ -657,15 +697,15 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Compliance"],
       operationId: "listComplianceReports",
       summary: "List recent compliance reports",
+      description: "A report covers the whole organization, so project keys are refused.",
       security: API_KEY_OR_SESSION,
       parameters: [ORG_ID_PARAM, queryParam("limit", "Maximum number of reports.", { type: "integer", default: 20 })],
       responses: {
         "200": json("Recent reports.", object({ reports: array(ref("ComplianceReportSummary")) })),
         "400": error("Missing `orgId`."),
         "401": error("No valid API key or session."),
-        "403": error("Your role in the organization does not allow this."),
+        "403": error("A project key, or your role in the organization does not allow this."),
         "404": error("Organization not found."),
-        "429": RATE_LIMITED,
         "503": COMPLIANCE_OFF,
       },
     }),
@@ -692,6 +732,7 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Compliance"],
       operationId: "getComplianceReport",
       summary: "Read one report with its signed envelope",
+      description: "A report covers the whole organization, so project keys are refused.",
       security: API_KEY_OR_SESSION,
       parameters: [pathParam("id", "Report id."), ORG_ID_PARAM],
       responses: {
@@ -705,9 +746,8 @@ const paths: Record<string, Record<string, Operation>> = {
         ),
         "400": error("Missing `orgId`."),
         "401": error("No valid API key or session."),
-        "403": error("Your role in the organization does not allow this."),
+        "403": error("A project key, or your role in the organization does not allow this."),
         "404": error("Report or organization not found."),
-        "429": RATE_LIMITED,
         "503": COMPLIANCE_OFF,
       },
     }),
@@ -725,7 +765,40 @@ const paths: Record<string, Record<string, Operation>> = {
         "401": error("No valid API key or session."),
         "403": error("Your role in the organization does not allow this."),
         "404": error("Organization not found."),
-        "429": RATE_LIMITED,
+        "503": COMPLIANCE_OFF,
+      },
+    }),
+    patch: op({
+      tags: ["Compliance"],
+      operationId: "updateSla",
+      summary: "Change the organization's service levels",
+      description:
+        "Organization owners and admins only, by their organization key or a dashboard session. Project keys are refused. Fields you leave out keep their value, and so does an unrecognized `tier`.",
+      security: API_KEY_OR_SESSION,
+      requestBody: body(
+        object(
+          {
+            orgId: { type: "string", description: "Required with a dashboard session, ignored with an organization key." },
+            tier: enumOf(ORG_TIERS),
+            monthlyEnvelopesLimit: integer,
+            monthlyAnchorsLimit: integer,
+            monthlyUptimePct: {
+              type: "integer",
+              minimum: 0,
+              maximum: 10000,
+              description: "Hundredths of a percent: 9900 is 99%.",
+            },
+            settlementLatencyP95Ms: { type: "integer", minimum: 0 },
+          },
+          [],
+        ),
+      ),
+      responses: {
+        "200": json("The saved terms.", object({ sla: ref("Sla") })),
+        "400": error("Missing `orgId`, or a value out of range."),
+        "401": error("No valid API key or session."),
+        "403": error("A project key, or not an owner or admin of the organization."),
+        "404": ORG_NOT_FOUND,
         "503": COMPLIANCE_OFF,
       },
     }),
@@ -913,14 +986,19 @@ const schemas: Record<string, Json> = {
   ),
   RetentionPolicy: object({ windowDays: integer, source: enumOf(["policy", "default"]) }),
   ExportFilter: object(
-    { from: string, to: string, profile: string, signerIds: array(string) },
+    {
+      from: string,
+      to: string,
+      profile: string,
+      signerIds: { ...array(string), description: "Keep envelopes signed by any of these signer ids. An empty list keeps all." },
+    },
     [],
   ),
   ExportJob: object({
     id: string,
     status: enumOf(EXPORT_STATUSES),
     envelopeCount: nullable(integer),
-    byteSize: nullable(integer),
+    byteSize: { ...nullable(integer), description: "Size of the archive, null until it was downloaded once." },
     projectId: nullable(string),
     includeAgentRunIndex: boolean,
     filter: ref("ExportFilter"),
@@ -1027,11 +1105,13 @@ const DESCRIPTION = [
   "The hosted HTTP API of FileOnChain Cloud: anchoring, evidence storage and search, agent runs, hosted verification, and the organization features around them.",
   "You do not need this API to create or verify evidence: the open protocol, SDK, and verifier work without FileOnChain.",
   "",
-  `Authenticate with \`Authorization: Bearer fok_…\`; create keys at ${siteConfig.url}/dashboard/keys. Organization and project keys are needed for the evidence surface.`,
+  `Authenticate with \`Authorization: Bearer fok_…\`; create keys at ${siteConfig.url}/dashboard/keys. Organization and project keys are needed for the evidence surface, and stop working when their owner leaves the organization.`,
+  "",
+  "Changing what applies to a whole organization (retention, webhooks, service levels) is reserved to its owners and admins, and refused to project keys. Project keys cannot read webhooks or compliance reports either: both cover every project.",
   "",
   "Each Cloud feature can be switched off on a deployment, and then answers 503 with `code: not_implemented`.",
   "",
-  "Requests are rate limited per key and per IP address. The compliance endpoints answer 429 when a limit is exceeded; the other endpoints currently answer 500.",
+  "Requests are rate limited per key and per IP address. Limits are counted per minute, and a request over a limit answers 429 with `code: rate_limited`.",
 ].join("\n");
 
 export const buildOpenApiDocument = () => ({

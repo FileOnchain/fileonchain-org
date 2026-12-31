@@ -11,7 +11,7 @@ import {
 /**
  * `GET /api/v1/agent-runs/:runId` — run-centric view: returns the agent
  * run plus every envelope sealed under it. 404 when no row exists for
- * the caller's org.
+ * the caller's org. A project key sees its own project's envelopes only.
  */
 
 const asOrgApiKey = (row: NonNullable<Awaited<ReturnType<typeof authenticateApiKey>>>): OrgApiKey => ({
@@ -29,11 +29,11 @@ export async function GET(
   if (!isCloudEvidenceEnabled()) {
     return NextResponse.json(CLOUD_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey) {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey) {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     const { runId } = await params;
     const result = await getAgentRun(asOrgApiKey(apiKey), runId);
     return NextResponse.json({

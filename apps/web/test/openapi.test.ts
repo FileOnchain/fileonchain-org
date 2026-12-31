@@ -100,12 +100,15 @@ describe("openapi.json matches the /api/v1 route files", () => {
     ];
     // The feature-flag short circuit, and the guards that throw from a service.
     if (/isCloud\w+Enabled\(\)/.test(handler.source)) statuses.push("503");
-    if (/requireOrgApiKey\(/.test(handler.source)) statuses.push("403");
+    if (/(requireOrgApiKey|orgWideKeyRequired)\(/.test(handler.source)) statuses.push("403");
     if (/requireOrgRole\(/.test(handler.source)) statuses.push("403", "404");
     expect(Object.keys(op.responses)).toEqual(expect.arrayContaining(sorted(statuses)));
 
     const schemes: string[] = [];
-    if (handler.source.includes("authenticateApiKey(")) schemes.push("apiKey");
+    if (handler.source.includes("authenticateApiKey(")) {
+      schemes.push("apiKey");
+      expect(op.responses).toHaveProperty("429");
+    }
     if (handler.source.includes("requireUser(")) schemes.push("sessionCookie");
     expect(sorted(op.security.flatMap(Object.keys))).toEqual(sorted(schemes));
     if (schemes.length) expect(op.responses).toHaveProperty("401");
