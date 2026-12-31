@@ -163,7 +163,9 @@ They are *additive* — none of the existing surfaces change.
   reaches only its own project's exports. Jobs expire 24h after they
   are requested; the daily `/api/cron/exports-sweep` cleans up rows
   + files past expiry. v1 routes at `/api/v1/exports*` + dashboard at
-  `/cloud/exports`.
+  `/cloud/exports`. The dashboard downloads and deletes through its own
+  session routes, `/api/organizations/:id/exports*` (owner/admin, no
+  token); plain members see the list without controls.
 
 - **Compliance reports + SLAs** — gated on
   `FILEONCHAIN_CLOUD_COMPLIANCE_ENABLED`. New `org_sla` table
@@ -231,8 +233,10 @@ POST   /api/v1/webhooks/deliveries/:id/redeliver    force a replay
 POST   /api/v1/exports                              start a build
 GET    /api/v1/exports                              list recent
 GET    /api/v1/exports/:id                          status
-DELETE /api/v1/exports/:id                          cancel / purge
+DELETE /api/v1/exports/:id                          delete the job + its archive
 GET    /api/v1/exports/:id/download?token=…         stream the TAR
+DELETE /api/organizations/:id/exports/:exportId     delete, by session (dashboard)
+GET    /api/organizations/:id/exports/:exportId/download   stream the TAR, by session
 
 # Compliance flag
 GET    /api/v1/compliance-reports                   list recent reports
