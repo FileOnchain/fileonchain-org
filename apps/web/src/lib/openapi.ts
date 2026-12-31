@@ -489,7 +489,7 @@ const paths: Record<string, Record<string, Operation>> = {
     delete: op({
       tags: ["Exports"],
       operationId: "deleteExport",
-      summary: "Cancel or purge an export",
+      summary: "Delete an export job and its archive",
       security: API_KEY,
       parameters: [pathParam("id", "Export job id.")],
       responses: {
@@ -522,7 +522,7 @@ const paths: Record<string, Record<string, Operation>> = {
         "403": error("Wrong token."),
         "404": error("Export not found."),
         "409": error("The export is not ready."),
-        "410": error("The export has expired."),
+        "410": error("The export has expired or its archive is gone."),
         "503": EXPORTS_OFF,
       },
     }),

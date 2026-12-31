@@ -70,6 +70,12 @@ format regular:
   returned before, and the archive now has valid TAR header checksums. A
   project key starts, reads, lists, deletes, and downloads exports of its
   own project only, and its agent run index lists that project's runs
+- The `/cloud/exports` page can download and delete exports. Download only
+  showed API instructions, and delete was always refused. Organization
+  owners and admins get the controls; other members see the list
+- Deleting an export removes the job as well as its archive, also through
+  `DELETE /api/v1/exports/{id}`. The job used to stay listed as ready with
+  nothing left to download. A download whose archive is gone answers 410
 
 ### Webapp
 
