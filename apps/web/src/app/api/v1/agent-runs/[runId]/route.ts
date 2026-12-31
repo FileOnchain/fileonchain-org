@@ -11,7 +11,7 @@ import {
 /**
  * `GET /api/v1/agent-runs/:runId` — run-centric view: returns the agent
  * run plus every envelope sealed under it. 404 when no row exists for
- * the caller's org.
+ * the caller's org. A project key sees its own project's envelopes only.
  */
 
 const asOrgApiKey = (row: NonNullable<Awaited<ReturnType<typeof authenticateApiKey>>>): OrgApiKey => ({

@@ -276,7 +276,7 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Evidence"],
       operationId: "searchEvidence",
       summary: "Search the organization's envelopes",
-      description: "Searches claim keys, signer ids, profiles, and subject digests. An empty query lists the most recent envelopes.",
+      description: "Searches claim keys, signer ids, profiles, and subject digests. An empty query lists the most recent envelopes. A project key searches its own project only.",
       security: API_KEY,
       parameters: [
         queryParam("query", "Web-search syntax: quoted phrases, OR, and -negation."),
@@ -295,6 +295,7 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Evidence"],
       operationId: "getEvidence",
       summary: "Read one stored envelope",
+      description: "A project key reads its own project's envelopes only.",
       security: API_KEY,
       parameters: [pathParam("id", "Envelope id returned when it was stored.")],
       responses: {
@@ -313,7 +314,7 @@ const paths: Record<string, Record<string, Operation>> = {
         ),
         "401": BAD_KEY,
         "403": ORG_KEY_REQUIRED,
-        "404": error("No such envelope in this organization."),
+        "404": error("No such envelope in the key's organization or project."),
         "503": EVIDENCE_OFF,
       },
     }),
@@ -324,7 +325,7 @@ const paths: Record<string, Record<string, Operation>> = {
       operationId: "verifyEvidence",
       summary: "Run the open verifier on an envelope",
       description:
-        "Send a stored envelope's id or a whole envelope. The report is the one `@fileonchain/verify` produces, so you can also run the same checks locally without an account. Looking up an id needs an organization or project key.",
+        "Send a stored envelope's id or a whole envelope. The report is the one `@fileonchain/verify` produces, so you can also run the same checks locally without an account. Looking up an id needs an organization or project key, and a project key reaches its own project's envelopes only.",
       security: API_KEY,
       requestBody: body({
         anyOf: [ref("VerifyByEnvelopeId"), ref("VerifyByEnvelope")],
@@ -334,7 +335,7 @@ const paths: Record<string, Record<string, Operation>> = {
         "400": error("The body is not JSON, or has neither `envelopeId` nor `envelope`."),
         "401": BAD_KEY,
         "403": ORG_KEY_REQUIRED,
-        "404": error("No such envelope in this organization."),
+        "404": error("No such envelope in the key's organization or project."),
         "503": EVIDENCE_OFF,
       },
     }),
@@ -365,6 +366,7 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Agent runs"],
       operationId: "getAgentRun",
       summary: "Read a run and its envelopes",
+      description: "Envelopes are listed newest first. A project key gets its own project's envelopes only.",
       security: API_KEY,
       parameters: [pathParam("runId", "The `runId` claim of the run.")],
       responses: {
@@ -386,7 +388,7 @@ const paths: Record<string, Record<string, Operation>> = {
         ),
         "401": BAD_KEY,
         "403": ORG_KEY_REQUIRED,
-        "404": error("No such run in this organization."),
+        "404": error("No such run in the key's organization or project."),
         "503": EVIDENCE_OFF,
       },
     }),

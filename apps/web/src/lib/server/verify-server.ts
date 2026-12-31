@@ -2,12 +2,11 @@ import "server-only";
 import { eq } from "drizzle-orm";
 import type { EvidenceEnvelope, VerificationReport } from "@fileonchain/verify";
 import { verifyEnvelope, verifyEvidenceJson } from "@fileonchain/verify";
-import { HttpError } from "@/lib/server/http-error";
 import { logActivity } from "@/lib/server/activity";
 import { enqueueWebhookDeliveries } from "@/lib/server/webhooks";
 import { db, evidenceEnvelopes } from "@/lib/db";
 import {
-  requireOrgApiKey,
+  getEnvelopeById,
   type OrgApiKey,
 } from "@/lib/server/evidence";
 
@@ -15,7 +14,7 @@ import {
  * Server-side verification harness. Two request shapes:
  *  A. `{ envelopeId, subjectBytes?, checkReceiptsOnline? }` — the server
  *     fetches the envelope from `evidence_envelope`, enforces ownership
- *     against the API key's org, runs the open verifier, and increments
+ *     against the API key's org or project, runs the open verifier, and increments
  *     `verification_count` + stamps `last_verified_at` on the row.
  *  B. `{ envelope, subjectBytes?, checkReceiptsOnline? }` — the caller
  *     supplies the envelope; no DB lookup, no ownership check, no
@@ -54,18 +53,7 @@ export const runServerVerify = async (
   body: ServerVerifyBody,
 ): Promise<VerificationReport> => {
   if (isEnvelopeIdBody(body)) {
-    const orgId = requireOrgApiKey(apiKey);
-    const [row] = await db
-      .select()
-      .from(evidenceEnvelopes)
-      .where(
-        eq(evidenceEnvelopes.id, body.envelopeId),
-      )
-      .limit(1);
-    if (!row || row.orgId !== orgId) {
-      // No info leak across orgs — same shape as a genuine 404.
-      throw new HttpError(404, "Envelope not found", "not_found");
-    }
+    const row = await getEnvelopeById(apiKey, body.envelopeId);
 
     const report = await verifyEnvelope(row.envelope as EvidenceEnvelope, {
       ...(body.subjectBytes ? { subjectBytes: body.subjectBytes } : {}),
