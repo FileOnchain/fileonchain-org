@@ -62,6 +62,10 @@ format regular:
   `http://` URL. Deliveries to an `http://` URL saved that way fail until
   it is changed. `307` and `308` redirects are followed, others count as a
   failed attempt
+- The `/cloud/webhooks` page can create and disable webhooks and rotate
+  their secrets. Every one of these actions was refused before, because the
+  page called routes that accept API keys only. Organization owners and
+  admins get the controls; other members see the list
 - Removing someone from an organization, or leaving it, revokes the
   organization and project API keys they made there. Those keys kept
   working before. Keys of people who were removed earlier are refused too

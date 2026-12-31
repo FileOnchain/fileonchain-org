@@ -15,8 +15,9 @@ import { WebhookEditor } from "@/components/cloud/WebhookEditor";
 
 /**
  * /cloud/webhooks — endpoint list + delivery audit. Server component
- * reads the endpoints and their last 25 deliveries; the editor handles
- * CRUD via /api/v1/webhooks.
+ * reads the endpoints and their last 25 deliveries; the editor writes
+ * through the session-authed `/api/organizations/[id]/webhooks` routes
+ * (owner/admin only).
  */
 
 interface PageProps {
@@ -34,6 +35,8 @@ export default async function CloudWebhooksPage({ searchParams }: PageProps) {
     orgs.some((o) => o.id === params.orgId)
       ? params.orgId
       : orgs[0]?.id) ?? null;
+  const activeOrg = orgs.find((o) => o.id === effectiveOrgId) ?? null;
+  const canManage = activeOrg?.role === "owner" || activeOrg?.role === "admin";
 
   let endpoints: Array<{
     id: string;
@@ -150,13 +153,16 @@ export default async function CloudWebhooksPage({ searchParams }: PageProps) {
           <Card className="p-5">
             <h3 className="text-sm font-semibold">Endpoints</h3>
             <p className="mt-2 text-sm text-muted">
-              Manage receivers and event subscriptions. The signing
-              secret is shown once at creation; rotation re-shows it.
+              Receivers and the events they subscribe to. The signing
+              secret is shown once at creation; rotating it creates a
+              new one.
             </p>
             {effectiveOrgId ? (
               <WebhookEditor
+                key={effectiveOrgId}
                 orgId={effectiveOrgId}
                 endpoints={endpoints}
+                canManage={canManage}
               />
             ) : null}
           </Card>

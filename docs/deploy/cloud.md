@@ -27,7 +27,7 @@ which is the single source of truth for the gate.
 | --- | --- | --- |
 | `FILEONCHAIN_CLOUD_EVIDENCE_ENABLED` | `/api/v1/{evidence,agent-runs,verify,retention}` + the `/cloud/{signer,verify,retention,search}` pages | — |
 | `FILEONCHAIN_CLOUD_TENANCY_ENABLED` | `/api/organizations/:id/projects*`, `/api/projects/*`, project-scoped API keys, per-project Cloud signers, the `/cloud/projects/*` pages, the quota gates on `/api/v1/{evidence,agent-runs,anchor}` | Requires `FILEONCHAIN_CLOUD_EVIDENCE_ENABLED=1` |
-| `FILEONCHAIN_CLOUD_WEBHOOKS_ENABLED` | `/api/v1/webhooks/*`, `/cloud/webhooks`, the `webhooks-drain` cron | — |
+| `FILEONCHAIN_CLOUD_WEBHOOKS_ENABLED` | `/api/v1/webhooks/*`, `/api/organizations/:id/webhooks*`, `/cloud/webhooks`, the `webhooks-drain` cron | — |
 | `FILEONCHAIN_CLOUD_EXPORTS_ENABLED` | `/api/v1/exports/*`, `/api/organizations/:id/exports*`, `/cloud/exports`, the `exports-sweep` cron | — |
 | `FILEONCHAIN_CLOUD_COMPLIANCE_ENABLED` | `/api/v1/compliance-reports/*`, `/api/v1/sla`, `/cloud/compliance`, the `compliance-reports-build` cron | — |
 
