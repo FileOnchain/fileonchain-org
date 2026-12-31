@@ -25,11 +25,7 @@ export const OPENAPI_PATH = "/openapi.json";
  * Handlers that exist but are deliberately not published, as
  * `"METHOD /path"`. The test reads this, so nothing drops out silently.
  */
-export const UNPUBLISHED_OPERATIONS: ReadonlySet<string> = new Set([
-  // Changes an organization's plan limits: an administrative call, not
-  // part of the integrator API.
-  "PATCH /api/v1/sla",
-]);
+export const UNPUBLISHED_OPERATIONS: ReadonlySet<string> = new Set();
 
 type Json = Record<string, unknown>;
 
@@ -124,6 +120,11 @@ const BAD_KEY = error("Missing, invalid, or revoked API key.");
 const ORG_KEY_REQUIRED = error("The key is personal; this endpoint needs an organization or project key (`org_scoped_key_required`).");
 const BAD_ORG_KEY = error("Missing, invalid, or revoked API key, or a personal key where an organization or project key is needed.");
 const RATE_LIMITED = error("Rate limit exceeded (`rate_limited`).");
+/** Org-wide settings: any member can create a key, so the owner's role is checked too. */
+const ADMIN_KEY_REQUIRED = error(
+  "A project key, or a key whose owner is not an organization owner or admin.",
+);
+const ORG_NOT_FOUND = error("Organization not found.");
 const INTERNAL = error("Unexpected server error. On most endpoints this is also the answer when a rate limit is exceeded.");
 
 const disabled = (surface: string): Json => error(`${surface} is not enabled on this deployment (\`not_implemented\`).`);
@@ -397,13 +398,17 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Retention"],
       operationId: "setRetention",
       summary: "Set how long new envelopes are kept",
+      description: "The key's owner must be an organization owner or admin. Project keys are refused.",
       security: API_KEY,
       requestBody: body(object({ windowDays: { type: "integer", minimum: 1 } })),
       responses: {
         "200": json("The saved window.", ref("RetentionPolicy")),
         "400": error("`windowDays` is not a positive integer."),
         "401": BAD_KEY,
-        "403": ORG_KEY_REQUIRED,
+        "403": error(
+          "A personal key (`org_scoped_key_required`), a project key, or a key whose owner is not an organization owner or admin.",
+        ),
+        "404": ORG_NOT_FOUND,
         "503": EVIDENCE_OFF,
       },
     }),
@@ -520,11 +525,13 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Webhooks"],
       operationId: "createWebhook",
       summary: "Create a webhook endpoint",
+      description:
+        "The key's owner must be an organization owner or admin; project keys are refused. Deliveries go to public HTTPS hosts only, and follow 307 and 308 redirects.",
       security: API_KEY,
       requestBody: body(
         object(
           {
-            url: { type: "string", format: "uri", description: "HTTPS, or HTTP on localhost." },
+            url: { type: "string", format: "uri", description: "An https:// URL on a public host." },
             description: { type: "string", description: "Cut to 200 characters." },
             events: { type: "array", minItems: 1, items: ref("WebhookEventType") },
           },
@@ -538,6 +545,8 @@ const paths: Record<string, Record<string, Operation>> = {
         ),
         "400": error("Invalid `url` or no known event in `events`."),
         "401": BAD_ORG_KEY,
+        "403": ADMIN_KEY_REQUIRED,
+        "404": ORG_NOT_FOUND,
         "503": WEBHOOKS_OFF,
       },
     }),
@@ -560,13 +569,13 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Webhooks"],
       operationId: "updateWebhook",
       summary: "Change a webhook's URL, description, or events",
-      description: "Fields you leave out keep their value. `events` replaces the whole subscription list.",
+      description: "Fields you leave out keep their value. `events` replaces the whole subscription list. The key's owner must be an organization owner or admin; project keys are refused.",
       security: API_KEY,
       parameters: [pathParam("id", "Webhook endpoint id.")],
       requestBody: body(
         object(
           {
-            url: { type: "string", format: "uri" },
+            url: { type: "string", format: "uri", description: "An https:// URL on a public host." },
             description: string,
             events: array(ref("WebhookEventType")),
           },
@@ -577,7 +586,8 @@ const paths: Record<string, Record<string, Operation>> = {
         "200": json("The updated endpoint.", object({ endpoint: ref("WebhookEndpoint") })),
         "400": error("Invalid `url`."),
         "401": BAD_ORG_KEY,
-        "404": error("Webhook not found."),
+        "403": ADMIN_KEY_REQUIRED,
+        "404": error("Webhook or organization not found."),
         "503": WEBHOOKS_OFF,
       },
     }),
@@ -585,12 +595,14 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Webhooks"],
       operationId: "disableWebhook",
       summary: "Disable a webhook endpoint",
+      description: "The key's owner must be an organization owner or admin. Project keys are refused.",
       security: API_KEY,
       parameters: [pathParam("id", "Webhook endpoint id.")],
       responses: {
         "200": json("Done.", ref("Ok")),
         "401": BAD_ORG_KEY,
-        "404": error("Webhook not found."),
+        "403": ADMIN_KEY_REQUIRED,
+        "404": error("Webhook or organization not found."),
         "503": WEBHOOKS_OFF,
       },
     }),
@@ -600,12 +612,14 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Webhooks"],
       operationId: "rotateWebhookSecret",
       summary: "Replace a webhook's signing secret",
+      description: "The key's owner must be an organization owner or admin. Project keys are refused.",
       security: API_KEY,
       parameters: [pathParam("id", "Webhook endpoint id.")],
       responses: {
         "200": json("The new secret, which is not shown again.", object({ secret: string, secretPreview: string })),
         "401": BAD_ORG_KEY,
-        "404": error("Webhook not found."),
+        "403": ADMIN_KEY_REQUIRED,
+        "404": error("Webhook or organization not found."),
         "503": WEBHOOKS_OFF,
       },
     }),
@@ -717,6 +731,41 @@ const paths: Record<string, Record<string, Operation>> = {
         "401": error("No valid API key or session."),
         "403": error("Your role in the organization does not allow this."),
         "404": error("Organization not found."),
+        "429": RATE_LIMITED,
+        "503": COMPLIANCE_OFF,
+      },
+    }),
+    patch: op({
+      tags: ["Compliance"],
+      operationId: "updateSla",
+      summary: "Change the organization's service levels",
+      description:
+        "Organization owners and admins only, by their organization key or a dashboard session. Project keys are refused. Fields you leave out keep their value, and so does an unrecognized `tier`.",
+      security: API_KEY_OR_SESSION,
+      requestBody: body(
+        object(
+          {
+            orgId: { type: "string", description: "Required with a dashboard session, ignored with an organization key." },
+            tier: enumOf(ORG_TIERS),
+            monthlyEnvelopesLimit: integer,
+            monthlyAnchorsLimit: integer,
+            monthlyUptimePct: {
+              type: "integer",
+              minimum: 0,
+              maximum: 10000,
+              description: "Hundredths of a percent: 9900 is 99%.",
+            },
+            settlementLatencyP95Ms: { type: "integer", minimum: 0 },
+          },
+          [],
+        ),
+      ),
+      responses: {
+        "200": json("The saved terms.", object({ sla: ref("Sla") })),
+        "400": error("Missing `orgId`, or a value out of range."),
+        "401": error("No valid API key or session."),
+        "403": error("A project key, or not an owner or admin of the organization."),
+        "404": ORG_NOT_FOUND,
         "429": RATE_LIMITED,
         "503": COMPLIANCE_OFF,
       },
@@ -1019,7 +1068,9 @@ const DESCRIPTION = [
   "The hosted HTTP API of FileOnChain Cloud: anchoring, evidence storage and search, agent runs, hosted verification, and the organization features around them.",
   "You do not need this API to create or verify evidence: the open protocol, SDK, and verifier work without FileOnChain.",
   "",
-  `Authenticate with \`Authorization: Bearer fok_…\`; create keys at ${siteConfig.url}/dashboard/keys. Organization and project keys are needed for the evidence surface.`,
+  `Authenticate with \`Authorization: Bearer fok_…\`; create keys at ${siteConfig.url}/dashboard/keys. Organization and project keys are needed for the evidence surface, and stop working when their owner leaves the organization.`,
+  "",
+  "Changing what applies to a whole organization (retention, webhooks, service levels) is reserved to its owners and admins, and refused to project keys.",
   "",
   "Each Cloud feature can be switched off on a deployment, and then answers 503 with `code: not_implemented`.",
   "",
