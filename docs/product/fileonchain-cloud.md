@@ -99,6 +99,11 @@ endpoint in this group.
   server-side and returns the same `VerificationReport` shape. Accepts
   `{ envelopeId }` (server fetches + ownership-checks) or `{ envelope }`
   (caller-supplied, no DB lookup).
+- **Project keys read their own project only**: evidence reads and
+  search, `GET /api/v1/agent-runs/:runId`, and `POST /api/v1/verify` with
+  an `envelopeId` cover the whole org for an org key, and only the key's
+  project for a project key. Anything outside answers 404, like a missing
+  envelope or run.
 - **Retention** — `GET /api/v1/retention` returns the effective
   window for the org; `PATCH /api/v1/retention` upserts (org-scoped API
   key of an org owner or admin; project keys are refused). The dashboard editor at `apps/web/src/app/cloud/retention`
@@ -204,7 +209,7 @@ flags above:
 ```
 POST /api/v1/evidence               seal + settle an envelope (hash-only by default)
 GET  /api/v1/evidence/:id           fetch a sealed envelope (.evidence.json)
-GET  /api/v1/evidence?query=…       search claims/subjects across the org
+GET  /api/v1/evidence?query=…       search claims/subjects across the org (project key: its project)
 POST /api/v1/agent-runs             sealAgentRun as a service (Agent Evidence Profile)
 GET  /api/v1/agent-runs/:runId      run-centric view: envelopes for a run/session
 POST /api/v1/verify                 run the open verifier server-side, return the report
