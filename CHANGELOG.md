@@ -42,9 +42,34 @@ format regular:
 - The `/api/v1` endpoints are described in OpenAPI 3.1 at `/openapi.json`,
   linked from `/docs` and `llms.txt`. A test compares the description with
   the route files on pull requests
+- `PATCH /api/v1/sla` checks the role of the person behind an API key:
+  only organization owners and admins can change the tier and limits, and
+  project-scoped keys are refused. A key from any member was accepted
+  before. Signed-in owners and admins can use it too: their changes were
+  silently dropped
+- `PATCH /api/v1/retention` and creating, editing, disabling, or rotating
+  the secret of a webhook under `/api/v1/webhooks` have the same check:
+  the API key must belong to an organization owner or admin, and
+  project-scoped keys are refused. Any member's key was accepted before.
+  Reading them and redelivering a webhook still work with any
+  organization key
+- Webhooks are delivered to public `https://` addresses only. The host is
+  checked when the URL is saved, at every delivery, and on every redirect,
+  so a webhook can no longer reach internal addresses. Editing a webhook
+  now has the same URL rule as creating one; it used to accept any
+  `http://` URL. Deliveries to an `http://` URL saved that way fail until
+  it is changed. `307` and `308` redirects are followed, others count as a
+  failed attempt
+- Removing someone from an organization, or leaving it, revokes the
+  organization and project API keys they made there. Those keys kept
+  working before. Keys of people who were removed earlier are refused too
 
 ### Webapp
 
+- The status badge (`/api/badge`) and share card (`/api/og/verify`) connect
+  only to the addresses they checked. The host was resolved a second time
+  for the connection, so a DNS answer that changed in between could point
+  them at an internal address
 - Install snippets for the SDK, the verifier CLI, and the MCP server now
   build from the repository. They used npm commands for packages that are
   not on npm yet

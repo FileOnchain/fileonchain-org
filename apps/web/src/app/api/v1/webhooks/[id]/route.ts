@@ -3,17 +3,22 @@ import { and, eq } from "drizzle-orm";
 import { db, webhookEndpoints, webhookSubscriptions } from "@/lib/db";
 import { authenticateApiKey } from "@/lib/server/api-keys";
 import { asRouteError } from "@/lib/auth";
-import { HttpError } from "@/lib/server/http-error";
+import { HttpError, orgWideKeyRequired } from "@/lib/server/http-error";
+import { requireOrgRole } from "@/lib/server/organizations";
 import {
   CLOUD_WEBHOOKS_DISABLED_BODY,
   isCloudWebhooksEnabled,
 } from "@/lib/server/cloud-feature";
 import { logActivity } from "@/lib/server/activity";
+import { requireWebhookUrl } from "@/lib/server/webhook-request";
 
 /**
  * `GET    /api/v1/webhooks/[id]`     read one endpoint + its event list
  * `PATCH  /api/v1/webhooks/[id]`     update url / description / events
  * `DELETE /api/v1/webhooks/[id]`     disable the endpoint (soft delete)
+ *
+ * PATCH and DELETE need an org owner's or admin's org key (see
+ * `../route.ts`).
  *
  * The DELETE is a soft delete (`disabled_at = now()`) so signed URLs
  * already in flight stop receiving retries from the drain — the drain
@@ -86,6 +91,8 @@ export async function PATCH(
     return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
   }
   try {
+    if (apiKey.scope === "project") throw orgWideKeyRequired();
+    await requireOrgRole(apiKey.userId, apiKey.orgId);
     const { id } = await params;
     const body = (await request.json().catch(() => null)) as {
       url?: unknown;
@@ -95,15 +102,7 @@ export async function PATCH(
     const endpoint = await getEndpointOrThrow(apiKey, id);
     const updates: Partial<typeof webhookEndpoints.$inferInsert> = {};
     if (typeof body?.url === "string") {
-      try {
-        const u = new URL(body.url);
-        if (u.protocol !== "https:" && u.protocol !== "http:") {
-          throw new Error("protocol");
-        }
-      } catch {
-        throw new HttpError(400, "url must be http(s)", "bad_request");
-      }
-      updates.url = body.url;
+      updates.url = requireWebhookUrl(body.url);
     }
     if (typeof body?.description === "string") {
       updates.description = body.description.slice(0, 200);
@@ -176,6 +175,8 @@ export async function DELETE(
     return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
   }
   try {
+    if (apiKey.scope === "project") throw orgWideKeyRequired();
+    await requireOrgRole(apiKey.userId, apiKey.orgId);
     const { id } = await params;
     const endpoint = await getEndpointOrThrow(apiKey, id);
     const [updated] = await db

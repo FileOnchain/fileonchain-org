@@ -10,6 +10,7 @@ import {
 } from "@/lib/db";
 import { sealSecret, openSecret } from "@/lib/crypto/secretbox";
 import { isCloudWebhooksEnabled } from "@/lib/server/cloud-feature";
+import { postWebhook } from "@/lib/server/webhook-request";
 
 /**
  * Webhook delivery service. The outbox pattern: every Cloud event
@@ -27,6 +28,8 @@ import { isCloudWebhooksEnabled } from "@/lib/server/cloud-feature";
  *       X-FileOnChain-Delivery    <deliveryId>
  *       X-FileOnChain-Event       <eventType>
  *       User-Agent                FileOnChain-Webhooks/1
+ *   - The endpoint must be https on a public host, on every redirect hop
+ *     too (`webhook-request.ts`); anything else counts as a failure.
  *   - 2xx = success; the row's `delivered_at` is set and the drain
  *     skips it forever.
  *   - Non-2xx or network failure = retry; `next_attempt_at` is bumped
@@ -297,9 +300,10 @@ const postDelivery = async (
     signWebhookPayload(secret, timestamp, body),
   );
   try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: {
+    const { status, text } = await postWebhook(
+      url,
+      {
+        accept: "*/*",
         "content-type": "application/json",
         "user-agent": "FileOnChain-Webhooks/1",
         "x-fileonchain-timestamp": String(timestamp),
@@ -308,18 +312,13 @@ const postDelivery = async (
         "x-fileonchain-event": eventType,
       },
       body,
-      signal: AbortSignal.timeout(15_000),
-    });
-    if (res.status >= 200 && res.status < 300) return { ok: true };
-    const text = await res.text().catch(() => "");
-    return {
-      ok: false,
-      error: `HTTP ${res.status} ${text.slice(0, 200)}`,
-    };
+    );
+    if (status >= 200 && status < 300) return { ok: true };
+    return { ok: false, error: `HTTP ${status} ${text.slice(0, 200)}` };
   } catch (error) {
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "fetch failed",
+      error: error instanceof Error ? error.message : "request failed",
     };
   }
 };

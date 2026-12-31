@@ -455,7 +455,7 @@ export const uploadJobs = pgTable(
  * Per-org tenancy: every envelope and every agent run belongs to exactly one
  * org. The Cloud-only fields (orgId, expiresAt, verificationCount,
  * lastVerifiedAt, apiKeyId, userId) live in DB columns only — they MUST
- * NEVER be inserted into the envelope JSON itself (CLAUDE.md:411-413). */
+ * NEVER be inserted into the envelope JSON itself (CLAUDE.md claims policy). */
 /* ------------------------------------------------------------------ */
 
 export interface EvidenceClaimSummary {
@@ -670,7 +670,7 @@ export const cloudSigners = pgTable(
  * evidence_envelope / upload_job / api_key / cloud_signer, quota
  * counters read from those columns, project-scoped Cloud signers) live in
  * DB columns only — they are NEVER inserted into the envelope JSON
- * itself (CLAUDE.md:411-413). The same rule that applies to org tenancy
+ * itself (CLAUDE.md claims policy). The same rule that applies to org tenancy
  * extends one level down.                                         */
 /* ------------------------------------------------------------------ */
 

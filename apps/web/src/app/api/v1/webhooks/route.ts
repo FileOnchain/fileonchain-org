@@ -3,11 +3,13 @@ import { and, desc, eq, isNull } from "drizzle-orm";
 import { db, webhookEndpoints, webhookSubscriptions, type WebhookEventType } from "@/lib/db";
 import { authenticateApiKey } from "@/lib/server/api-keys";
 import { asRouteError } from "@/lib/auth";
-import { HttpError } from "@/lib/server/http-error";
+import { HttpError, orgWideKeyRequired } from "@/lib/server/http-error";
+import { requireOrgRole } from "@/lib/server/organizations";
 import {
   CLOUD_WEBHOOKS_DISABLED_BODY,
   isCloudWebhooksEnabled,
 } from "@/lib/server/cloud-feature";
+import { requireWebhookUrl } from "@/lib/server/webhook-request";
 import { mintWebhookSecret } from "@/lib/server/webhooks";
 import { logActivity } from "@/lib/server/activity";
 
@@ -16,8 +18,12 @@ import { logActivity } from "@/lib/server/activity";
  * `POST /api/v1/webhooks`              create an endpoint
  *
  * Auth: org-scoped API key (`scope = "org"`). The Cloud never lets a
- * personal key talk to webhook config. Tenant auth lives in
- * `requireOrgApiKey`-equivalent helpers below.
+ * personal key talk to webhook config.
+ *
+ * An endpoint receives events from the whole org, so every change to one
+ * (create here; edit, delete, and rotate in the sibling routes) needs a
+ * key whose owner is an org owner or admin, and refuses project keys.
+ * Any org key may read endpoints and redeliver to an existing one.
  */
 
 const VALID_EVENT_TYPES: ReadonlySet<WebhookEventType> = new Set([
@@ -33,26 +39,6 @@ const VALID_EVENT_TYPES: ReadonlySet<WebhookEventType> = new Set([
 
 const isEventType = (s: unknown): s is WebhookEventType =>
   typeof s === "string" && VALID_EVENT_TYPES.has(s as WebhookEventType);
-
-const isValidUrl = (s: unknown): s is string => {
-  if (typeof s !== "string") return false;
-  try {
-    const u = new URL(s);
-    // HTTPS is the only scheme a production receiver should advertise.
-    // http:// is allowed only for localhost / 127.0.0.1 / ::1 so dev
-    // tooling (ngrok, local tunnels) can wire up without a proxy —
-    // a public http:// endpoint would be a downgrade + MITM risk for
-    // the HMAC-signed delivery.
-    if (u.protocol === "https:") return true;
-    if (u.protocol === "http:") {
-      const host = u.hostname.toLowerCase();
-      return host === "localhost" || host === "127.0.0.1" || host === "::1";
-    }
-    return false;
-  } catch {
-    return false;
-  }
-};
 
 const listOrg = async (orgId: string) => {
   const rows = await db
@@ -97,18 +83,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
   }
   try {
+    if (apiKey.scope === "project") throw orgWideKeyRequired();
+    await requireOrgRole(apiKey.userId, apiKey.orgId);
     const body = (await request.json().catch(() => null)) as {
       url?: unknown;
       description?: unknown;
       events?: unknown;
     } | null;
-    if (!isValidUrl(body?.url)) {
-      throw new HttpError(
-        400,
-        "url must be an https:// URL (or http://localhost for dev)",
-        "bad_request",
-      );
-    }
+    const url = requireWebhookUrl(body?.url);
     const events: WebhookEventType[] = Array.isArray(body?.events)
       ? body.events.filter(isEventType)
       : [];
@@ -127,7 +109,7 @@ export async function POST(request: Request) {
       .insert(webhookEndpoints)
       .values({
         orgId: apiKey.orgId,
-        url: body.url,
+        url,
         description,
         encryptedSecret: minted.sealed,
         secretPreview: minted.preview,
