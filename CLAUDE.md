@@ -147,6 +147,8 @@ After changing an EVM contract, regenerate the SDK ABIs:
   through a dynamic `import()`.
 - No Edge middleware: the Neon driver is Node-only. Guard with the dashboard
   layout redirect and `requireUser()` in routes.
+- `/openapi.json` (`src/lib/openapi.ts`) describes `/api/v1`: change a v1
+  route and update it in the same PR (`test/openapi.test.ts` compares them).
 - After editing `src/lib/db/schema.ts`, run `db:generate` and commit the
   migration. Money is bigint micro-USDC. Read server env through
   `src/lib/env.ts` and document new vars in `apps/web/.env.example`.

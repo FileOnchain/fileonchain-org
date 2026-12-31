@@ -39,6 +39,9 @@ format regular:
 
 ### Cloud
 
+- The `/api/v1` endpoints are described in OpenAPI 3.1 at `/openapi.json`,
+  linked from `/docs` and `llms.txt`. A test compares the description with
+  the route files on pull requests
 - `PATCH /api/v1/sla` checks the role of the person behind an API key:
   only organization owners and admins can change the tier and limits, and
   project-scoped keys are refused. A key from any member was accepted
