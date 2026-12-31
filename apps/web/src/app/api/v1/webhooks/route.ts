@@ -30,11 +30,11 @@ export async function GET(request: Request) {
   if (!isCloudWebhooksEnabled()) {
     return NextResponse.json(CLOUD_WEBHOOKS_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey || !apiKey.orgId || apiKey.scope === "personal") {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey || !apiKey.orgId || apiKey.scope === "personal") {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     const endpoints = await listWebhooks(apiKey.orgId);
     return NextResponse.json({ endpoints });
   } catch (error) {
@@ -46,11 +46,11 @@ export async function POST(request: Request) {
   if (!isCloudWebhooksEnabled()) {
     return NextResponse.json(CLOUD_WEBHOOKS_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey || !apiKey.orgId || apiKey.scope === "personal") {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey || !apiKey.orgId || apiKey.scope === "personal") {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     if (apiKey.scope === "project") throw orgWideKeyRequired();
     await requireOrgRole(apiKey.userId, apiKey.orgId);
     const body = (await request.json().catch(() => null)) as WebhookInput;

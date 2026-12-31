@@ -35,19 +35,12 @@ export const ExportsList = ({ jobs }: { jobs: Job[] }) => {
                 type="button"
                 className="rounded border border-border px-2 py-1 text-xs"
                 disabled={busy === j.id}
-                onClick={async () => {
-                  setBusy(j.id);
-                  try {
-                    // Resolving the download URL needs the token from
-                    // the create response; for the UI we poll the
-                    // job's status endpoint and require operators to
-                    // grab the token from their create response.
-                    alert(
-                      "Use GET /api/v1/exports/[id] to retrieve the download token, then fetch /api/v1/exports/[id]/download?token=…",
-                    );
-                  } finally {
-                    setBusy(null);
-                  }
+                onClick={() => {
+                  // The archive is fetched with an API key, which the
+                  // dashboard session does not have.
+                  alert(
+                    `With your organization's API key, read downloadToken from GET /api/v1/exports/${j.id}, then fetch /api/v1/exports/${j.id}/download?token=<downloadToken>`,
+                  );
                 }}
               >
                 Download

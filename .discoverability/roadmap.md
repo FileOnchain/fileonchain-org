@@ -24,12 +24,12 @@ Updated 2026-12-30. Mode: iterate.
 | 16 | trust-signals, entity-disambiguation | No page said who builds the project | 1 | 2 | 2 | 1 | none | PR open |
 | 17 | machine-readable-content | Agents had to parse HTML or load the full text file | 58 Markdown versions | 2 | 2 | 1 | duplicates, handled by a canonical header | PR open |
 | 18 | related-content, structured-data | Posts linked to no other post, 12 top-level pages had no page node | 18 posts, 12 pages | 2 | 3 | 1 | none | PR open |
+| 19 | api-discoverability | `/api/v1` has no OpenAPI description for agents or integrators | 1 file, 1 page | 2 | 2 | 2 | must match the routes | PR open |
 
 ## Next
 | # | Skill | Why (evidence) | Pages or fixes | Potential | Confidence | Effort | Risk | Status |
 |---|-------|----------------|----------------|-----------|------------|--------|------|--------|
 | 8 | (packages) | `@fileonchain/*` returns 404 on npm; the site now shows from-repo commands, see `docs/deploy/npm-publishing.md` | 1 | 3 | 3 | 2 | none | blocked: owner publishes |
-| 19 | api-discoverability | `/api/v1` has no OpenAPI description for agents or integrators | 1 file, 1 page | 2 | 2 | 2 | must match the routes | todo |
 | 10 | how-to-pages | MCP setup guide for Claude and Cursor. The server runs from a clone since #601 | 1 | 2 | 2 | 1 | none | todo |
 
 ## Later and on a cadence

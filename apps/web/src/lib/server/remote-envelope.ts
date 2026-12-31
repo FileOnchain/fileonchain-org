@@ -1,9 +1,11 @@
 import "server-only";
-import { lookup } from "node:dns/promises";
-import { isIP } from "node:net";
+import { request as httpRequest, type IncomingMessage } from "node:http";
+import { request as httpsRequest } from "node:https";
+import { pipeline, type Readable } from "node:stream";
+import { createBrotliDecompress, createGunzip, createInflate } from "node:zlib";
 import { parseEnvelope, type EvidenceEnvelope } from "@fileonchain/sdk/protocol";
 import type { VerificationReport } from "@fileonchain/verify";
-import { isForbiddenHostname, isPublicAddress } from "@/lib/server/public-address";
+import { isForbiddenHostname, lookupPublic } from "@/lib/server/public-address";
 import { decodeEnvelopeParam, parseRemoteEnvelopeUrl } from "@/lib/verify/samples";
 import { summarizeReport, type ReportSummary } from "@/lib/verify/summary";
 import type { BadgeStatus } from "@/lib/verify/badge";
@@ -19,8 +21,9 @@ import type { BadgeStatus } from "@/lib/verify/badge";
  *
  * Fetching arbitrary URLs from the server is a server-side request
  * forgery surface, so the fetch is fenced: http(s) only, every hop of a
- * redirect chain is resolved through DNS and rejected unless every
- * address is publicly routable, responses are capped in size and time.
+ * redirect chain is rejected unless every address its host resolves to is
+ * publicly routable, the socket connects to those same addresses, and
+ * responses are capped in size and time.
  * The verifier runs offline (structural receipt checks) — the badge and
  * card say what the local verifier says, and nothing more.
  */
@@ -28,22 +31,6 @@ import type { BadgeStatus } from "@/lib/verify/badge";
 export const MAX_ENVELOPE_BYTES = 1_048_576; // 1 MiB — envelopes are hash-only, this is generous.
 export const FETCH_TIMEOUT_MS = 8_000;
 const MAX_REDIRECTS = 5;
-
-/** Resolve a hostname and require every address to be public. */
-const assertPublicHost = async (hostname: string): Promise<void> => {
-  if (isForbiddenHostname(hostname)) throw new RemoteEnvelopeError("unreachable", "host is not public");
-  const literal = hostname.startsWith("[") ? hostname.slice(1, -1) : hostname;
-  if (isIP(literal)) return; // already vetted by isForbiddenHostname
-  let addresses: { address: string }[];
-  try {
-    addresses = await lookup(hostname, { all: true });
-  } catch {
-    throw new RemoteEnvelopeError("unreachable", "host does not resolve");
-  }
-  if (addresses.length === 0 || !addresses.every((a) => isPublicAddress(a.address))) {
-    throw new RemoteEnvelopeError("unreachable", "host resolves to a non-public address");
-  }
-};
 
 /* ------------------------------------------------------------------ */
 /* Fetch                                                               */
@@ -87,26 +74,89 @@ const readCapped = async (res: Response): Promise<string> => {
   return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
 };
 
+const send = (url: URL, headers: Record<string, string>, signal: AbortSignal): Promise<IncomingMessage> =>
+  new Promise((resolve, reject) => {
+    const request = url.protocol === "https:" ? httpsRequest : httpRequest;
+    // A fresh connection each time: a pooled one could have been opened by
+    // code that does not check addresses.
+    const req = request(url, { headers, signal, agent: false, lookup: lookupPublic }, resolve);
+    req.on("error", reject);
+    req.end();
+  });
+
+/** The body with its content encoding undone, as `fetch` would do. Static
+ *  hosts serve files stored compressed whether or not we ask for it. */
+const decoded = (res: IncomingMessage): Readable => {
+  const encoding = res.headers["content-encoding"]?.trim().toLowerCase();
+  const decoder =
+    encoding === "gzip" || encoding === "x-gzip"
+      ? createGunzip()
+      : encoding === "br"
+        ? createBrotliDecompress()
+        : encoding === "deflate"
+          ? createInflate()
+          : null;
+  // A failure on either side ends the returned stream, where it is read.
+  return decoder ? pipeline(res, decoder, () => {}) : res;
+};
+
+/**
+ * The part of `fetch` this module needs, over sockets that only connect to
+ * public addresses. Redirects are returned, not followed. Reading stops
+ * just past `MAX_ENVELOPE_BYTES`, which is enough for `readCapped` to
+ * refuse the body.
+ */
+const fetchPublic = async (
+  url: URL,
+  { headers, signal }: { headers: Record<string, string>; signal: AbortSignal },
+): Promise<Response> => {
+  const res = await send(url, headers, signal);
+  const status = res.statusCode ?? 0;
+  if (status < 200 || status > 299) {
+    res.destroy();
+    const { location } = res.headers;
+    return new Response(null, { status, headers: location ? { location } : {} });
+  }
+  const chunks: Buffer[] = [];
+  let total = 0;
+  for await (const chunk of decoded(res) as AsyncIterable<Buffer>) {
+    chunks.push(chunk);
+    total += chunk.length;
+    if (total > MAX_ENVELOPE_BYTES) break; // leaving the loop closes the socket
+  }
+  return new Response(total > 0 ? Buffer.concat(chunks) : null, { status });
+};
+
+/** What `fetchRemoteEnvelope` asks of its transport; tests pass their own. */
+type FetchImpl = typeof fetchPublic;
+
 /**
  * Fetch envelope JSON from a public http(s) URL, following at most five
  * redirects and vetting each hop. Returns the body text.
  */
 export const fetchRemoteEnvelope = async (
   input: URL,
-  fetchImpl: typeof fetch = fetch,
+  fetchImpl: FetchImpl = fetchPublic,
 ): Promise<string> => {
   let current = input;
   for (let hop = 0; hop <= MAX_REDIRECTS; hop += 1) {
     if (current.protocol !== "https:" && current.protocol !== "http:") {
       throw new RemoteEnvelopeError("unreachable", "only http(s) URLs are fetched");
     }
-    await assertPublicHost(current.hostname);
+    if (current.username || current.password) {
+      throw new RemoteEnvelopeError("unreachable", "URLs with credentials are not fetched");
+    }
+    if (isForbiddenHostname(current.hostname)) {
+      throw new RemoteEnvelopeError("unreachable", "host is not public");
+    }
     let res: Response;
     try {
       res = await fetchImpl(current, {
-        redirect: "manual",
         signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-        headers: { accept: "application/json, text/plain;q=0.9, */*;q=0.1" },
+        headers: {
+          accept: "application/json, text/plain;q=0.9, */*;q=0.1",
+          "user-agent": "FileOnChain", // some hosts refuse a request without one
+        },
       });
     } catch {
       throw new RemoteEnvelopeError("unreachable", "fetch failed");
@@ -169,7 +219,7 @@ export interface RemoteVerification {
  */
 export const verifyRemoteEnvelope = async (
   params: URLSearchParams,
-  fetchImpl: typeof fetch = fetch,
+  fetchImpl: FetchImpl = fetchPublic,
 ): Promise<RemoteVerification> => {
   const input = resolveEnvelopeInput(params);
   const json = input.kind === "url" ? await fetchRemoteEnvelope(input.url, fetchImpl) : input.json;

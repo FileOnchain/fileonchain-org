@@ -161,8 +161,10 @@ They are *additive* — none of the existing surfaces change.
   into a server-local TAR archive (one file per envelope, named
   `<envelopeId>.evidence.json`); the tar is byte-streamed without any
   compression dep and never holds the whole archive in memory.
-  Download links carry a one-time token and expire 24h after the
-  build completes; the daily `/api/cron/exports-sweep` cleans up rows
+  A ready job's `GET /api/v1/exports/:id` returns a `downloadToken`,
+  which the download call needs next to the API key. A project key
+  reaches only its own project's exports. Jobs expire 24h after they
+  are requested; the daily `/api/cron/exports-sweep` cleans up rows
   + files past expiry. v1 routes at `/api/v1/exports*` + dashboard at
   `/cloud/exports`.
 

@@ -17,7 +17,8 @@ import { encodeEnvelopeParam } from "@/lib/verify/samples";
  * loopback targets are refused at every redirect hop, bodies are capped,
  * and the input parser only ever yields an http(s) URL or inline JSON.
  *
- * Fetches use IP-literal hosts so no DNS lookup happens in tests.
+ * Fetches are faked here; `remote-envelope-connection.test.ts` covers the
+ * real transport and its DNS check.
  */
 
 const fixturesDir = path.resolve(__dirname, "../../../packages/protocol/fixtures");
@@ -111,6 +112,13 @@ describe("fetchRemoteEnvelope", () => {
     );
     await expectBadge(promise, "unreachable");
     expect(called).toBe(false);
+  });
+
+  it("refuses URLs with credentials", async () => {
+    await expectBadge(
+      fetchRemoteEnvelope(new URL("https://user:pass@93.184.216.34/e.json"), fakeFetch(() => new Response(fixture))),
+      "unreachable",
+    );
   });
 
   it("vets every redirect hop", async () => {

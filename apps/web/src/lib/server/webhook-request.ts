@@ -1,10 +1,8 @@
 import "server-only";
-import { lookup } from "node:dns";
 import { request as httpRequest, type IncomingMessage } from "node:http";
 import { request as httpsRequest } from "node:https";
-import type { LookupFunction } from "node:net";
 import { HttpError } from "@/lib/server/http-error";
-import { isForbiddenHostname, isPublicAddress } from "@/lib/server/public-address";
+import { isForbiddenHostname, lookupPublic } from "@/lib/server/public-address";
 
 /**
  * Where a webhook may point, and the request that delivers to it.
@@ -24,7 +22,6 @@ const MAX_REDIRECTS = 3;
 /** The caller keeps 200 characters of an answer; there is no use in more. */
 const MAX_ANSWER_BYTES = 1_024;
 
-const NOT_PUBLIC = "endpoint host does not resolve to a public address";
 const LOOPBACK_HOSTS: ReadonlySet<string> = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
 /** `next dev` may deliver to a receiver on the same machine. Nothing else
@@ -48,22 +45,6 @@ export const requireWebhookUrl = (input: unknown): string => {
     throw new HttpError(400, "url must be an https:// URL on a public host", "bad_request");
   }
   return input as string;
-};
-
-/** Name resolution that fails unless every address is public. The socket
- *  connects to the addresses returned here, so they are the checked ones.
- *  One message for every failure: telling "unknown name" from "private
- *  address" apart would reveal which internal names exist. */
-export const lookupPublic: LookupFunction = (hostname, options, callback) => {
-  lookup(hostname, { ...options, all: true }, (error, addresses) => {
-    if (error || addresses.length === 0 || !addresses.every((a) => isPublicAddress(a.address))) {
-      callback(new Error(NOT_PUBLIC), "", 0);
-    } else if (options.all) {
-      callback(null, addresses);
-    } else {
-      callback(null, addresses[0].address, addresses[0].family);
-    }
-  });
 };
 
 export interface WebhookAnswer {

@@ -39,6 +39,11 @@ format regular:
 
 ### Cloud
 
+- The `/api/v1` endpoints are described in OpenAPI 3.1 at `/openapi.json`,
+  linked from `/docs` and `llms.txt`. A test compares the description with
+  the route files on pull requests
+- A `/api/v1` request over a rate limit answers 429 with `code:
+  rate_limited` on every endpoint. Most of them answered 500 with no body
 - `PATCH /api/v1/sla` checks the role of the person behind an API key:
   only organization owners and admins can change the tier and limits, and
   project-scoped keys are refused. A key from any member was accepted
@@ -64,9 +69,18 @@ format regular:
 - Removing someone from an organization, or leaving it, revokes the
   organization and project API keys they made there. Those keys kept
   working before. Keys of people who were removed earlier are refused too
+- A finished bulk export can be downloaded. `GET /api/v1/exports/{id}`
+  returns the `downloadToken` the download call needs, which nothing
+  returned before, and the archive now has valid TAR header checksums. A
+  project key starts, reads, lists, deletes, and downloads exports of its
+  own project only, and its agent run index lists that project's runs
 
 ### Webapp
 
+- The status badge (`/api/badge`) and share card (`/api/og/verify`) connect
+  only to the addresses they checked. The host was resolved a second time
+  for the connection, so a DNS answer that changed in between could point
+  them at an internal address
 - Install snippets for the SDK, the verifier CLI, and the MCP server now
   build from the repository. They used npm commands for packages that are
   not on npm yet

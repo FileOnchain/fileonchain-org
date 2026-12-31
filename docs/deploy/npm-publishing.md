@@ -60,4 +60,4 @@ Then replace the from-repository path with the npm commands in:
   `app/integrations/page.tsx`, `app/changelog/page.tsx`
 - `packages/{sdk,mcp,protocol,agent-profile}/README.md`
 - whatever `git grep -n "on npm"` still finds, including the guides, the
-  comparison page, the seal-release action, and `CLAUDE.md`
+  comparison page, the seal-release action, and `docs/architecture/packages.md`
