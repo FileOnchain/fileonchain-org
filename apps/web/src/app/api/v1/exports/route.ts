@@ -22,6 +22,7 @@ import type { ExportJobFilter } from "@/lib/db";
  * `GET /api/v1/exports` — list recent exports for the org.
  *
  * Auth: org-scoped API key (`scope = "org"` or `scope = "project"`).
+ * A project key starts and lists exports of its own project only.
  */
 
 const parseFilter = (input: unknown): ExportJobFilter => {
@@ -54,19 +55,22 @@ export async function POST(request: Request) {
       includeAgentRunIndex?: unknown;
     } | null;
     const filter = parseFilter(body?.filter);
-    const projectIdRaw =
+    const namedProjectId =
       typeof body?.project === "string"
         ? body.project
         : typeof body?.projectId === "string"
           ? body.projectId
           : null;
-    if (projectIdRaw && apiKey.scope === "project" && apiKey.projectId !== projectIdRaw) {
+    if (namedProjectId && apiKey.scope === "project" && apiKey.projectId !== namedProjectId) {
       throw new HttpError(
         400,
         "project-scoped API keys can only export their own project",
         "bad_request",
       );
     }
+    // A project key that names no project exports its own, not the
+    // org's envelopes outside any project.
+    const projectIdRaw = namedProjectId ?? apiKey.projectId;
     // Cross-tenant leak guard: when the caller names a project, verify
     // it belongs to the org whose key they're holding. Org-scoped keys
     // previously trusted the body's projectId without checking — a key
@@ -105,6 +109,7 @@ export async function GET(request: Request) {
     const limit = Number(url.searchParams.get("limit") ?? "20");
     const rows = await listExportJobs(apiKey.orgId, {
       limit: Number.isFinite(limit) ? limit : 20,
+      projectId: apiKey.projectId,
     });
     return NextResponse.json({
       jobs: rows.map((row) => ({
