@@ -123,6 +123,8 @@ const RATE_LIMITED = error("Rate limit exceeded (`rate_limited`).");
 const QUOTA_OR_RATE_LIMITED = error(
   "Rate limit exceeded (`rate_limited`), or the project's monthly envelope quota is used up (`project_quota_exceeded`).",
 );
+/** Org-wide data: a project key stops at its own project. */
+const PROJECT_KEY_REFUSED = error("A project key.");
 /** Org-wide settings: any member can create a key, so the owner's role is checked too. */
 const ADMIN_KEY_REQUIRED = error(
   "A project key, or a key whose owner is not an organization owner or admin.",
@@ -535,6 +537,7 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Webhooks"],
       operationId: "listWebhooks",
       summary: "List active webhook endpoints",
+      description: "Needs an organization key: project keys are refused.",
       security: API_KEY,
       responses: {
         "200": json(
@@ -542,6 +545,7 @@ const paths: Record<string, Record<string, Operation>> = {
           object({ endpoints: array(ref("WebhookEndpoint")) }),
         ),
         "401": BAD_ORG_KEY,
+        "403": PROJECT_KEY_REFUSED,
         "503": WEBHOOKS_OFF,
       },
     }),
@@ -580,11 +584,13 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Webhooks"],
       operationId: "getWebhook",
       summary: "Read a webhook endpoint",
+      description: "Needs an organization key: project keys are refused.",
       security: API_KEY,
       parameters: [pathParam("id", "Webhook endpoint id.")],
       responses: {
         "200": json("The endpoint.", object({ endpoint: ref("WebhookEndpoint") })),
         "401": BAD_ORG_KEY,
+        "403": PROJECT_KEY_REFUSED,
         "404": error("Webhook not found."),
         "503": WEBHOOKS_OFF,
       },
@@ -653,6 +659,7 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Webhooks"],
       operationId: "listWebhookDeliveries",
       summary: "List recent deliveries to an endpoint",
+      description: "Needs an organization key: project keys are refused.",
       security: API_KEY,
       parameters: [
         pathParam("id", "Webhook endpoint id."),
@@ -661,6 +668,7 @@ const paths: Record<string, Record<string, Operation>> = {
       responses: {
         "200": json("Deliveries, newest first.", object({ deliveries: array(ref("WebhookDelivery")) })),
         "401": BAD_ORG_KEY,
+        "403": PROJECT_KEY_REFUSED,
         "404": error("Webhook not found."),
         "503": WEBHOOKS_OFF,
       },
@@ -671,11 +679,13 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Webhooks"],
       operationId: "redeliverWebhook",
       summary: "Send a delivery again",
+      description: "Needs an organization key: project keys are refused.",
       security: API_KEY,
       parameters: [pathParam("id", "Delivery id.")],
       responses: {
         "200": json("The attempt was made; `ok` says whether the receiver accepted it.", object({ ok: boolean, deliveryId: string })),
         "401": BAD_ORG_KEY,
+        "403": PROJECT_KEY_REFUSED,
         "404": error("Delivery not found."),
         "409": error("The delivery was not dispatched."),
         "503": WEBHOOKS_OFF,
@@ -687,13 +697,14 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Compliance"],
       operationId: "listComplianceReports",
       summary: "List recent compliance reports",
+      description: "A report covers the whole organization, so project keys are refused.",
       security: API_KEY_OR_SESSION,
       parameters: [ORG_ID_PARAM, queryParam("limit", "Maximum number of reports.", { type: "integer", default: 20 })],
       responses: {
         "200": json("Recent reports.", object({ reports: array(ref("ComplianceReportSummary")) })),
         "400": error("Missing `orgId`."),
         "401": error("No valid API key or session."),
-        "403": error("Your role in the organization does not allow this."),
+        "403": error("A project key, or your role in the organization does not allow this."),
         "404": error("Organization not found."),
         "503": COMPLIANCE_OFF,
       },
@@ -721,6 +732,7 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Compliance"],
       operationId: "getComplianceReport",
       summary: "Read one report with its signed envelope",
+      description: "A report covers the whole organization, so project keys are refused.",
       security: API_KEY_OR_SESSION,
       parameters: [pathParam("id", "Report id."), ORG_ID_PARAM],
       responses: {
@@ -734,7 +746,7 @@ const paths: Record<string, Record<string, Operation>> = {
         ),
         "400": error("Missing `orgId`."),
         "401": error("No valid API key or session."),
-        "403": error("Your role in the organization does not allow this."),
+        "403": error("A project key, or your role in the organization does not allow this."),
         "404": error("Report or organization not found."),
         "503": COMPLIANCE_OFF,
       },
@@ -1095,7 +1107,7 @@ const DESCRIPTION = [
   "",
   `Authenticate with \`Authorization: Bearer fok_…\`; create keys at ${siteConfig.url}/dashboard/keys. Organization and project keys are needed for the evidence surface, and stop working when their owner leaves the organization.`,
   "",
-  "Changing what applies to a whole organization (retention, webhooks, service levels) is reserved to its owners and admins, and refused to project keys.",
+  "Changing what applies to a whole organization (retention, webhooks, service levels) is reserved to its owners and admins, and refused to project keys. Project keys cannot read webhooks or compliance reports either: both cover every project.",
   "",
   "Each Cloud feature can be switched off on a deployment, and then answers 503 with `code: not_implemented`.",
   "",

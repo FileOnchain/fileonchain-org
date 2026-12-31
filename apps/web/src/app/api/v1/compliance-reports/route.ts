@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { authenticateApiKey } from "@/lib/server/api-keys";
 import { asRouteError, requireUser } from "@/lib/auth";
-import { HttpError } from "@/lib/server/http-error";
+import { HttpError, orgWideKeyRequired } from "@/lib/server/http-error";
 import {
   CLOUD_COMPLIANCE_DISABLED_BODY,
   isCloudComplianceEnabled,
@@ -16,7 +16,8 @@ import {
  * `GET  /api/v1/compliance-reports?limit=`  recent reports
  * `POST /api/v1/compliance-reports`         on-demand generation
  *
- * Auth: org-scoped API key OR session (for the dashboard UI).
+ * Auth: org-scoped API key OR session (for the dashboard UI). Project
+ * keys are refused.
  * Session paths now verify membership before listing or generating —
  * the previous code accepted any `orgId` from the query/body, which
  * let any signed-in user list or generate reports for any org.
@@ -28,6 +29,8 @@ export async function GET(request: Request) {
   }
   try {
     const apiKey = await authenticateApiKey(request);
+    // A report covers the whole org, every project included.
+    if (apiKey?.scope === "project") throw orgWideKeyRequired();
     let orgId: string | null = apiKey?.orgId ?? null;
     if (!orgId) {
       const userId = await requireUser();

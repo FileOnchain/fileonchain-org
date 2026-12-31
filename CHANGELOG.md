@@ -103,6 +103,10 @@ format regular:
   envelopes only, and `GET /api/v1/agent-runs/{runId}` lists only those. It
   could reach every envelope of the organization before. To read across
   projects, use an organization key
+- `GET /api/v1/compliance-reports[/{id}]`, `GET /api/v1/webhooks[/{id}]`,
+  `GET /api/v1/webhooks/{id}/deliveries`, and webhook redelivery answer 403
+  to a project API key. They returned data of the whole organization. Use
+  an organization key
 
 ### Webapp
 
