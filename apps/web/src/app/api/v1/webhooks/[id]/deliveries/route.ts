@@ -22,11 +22,11 @@ export async function GET(
   if (!isCloudWebhooksEnabled()) {
     return NextResponse.json(CLOUD_WEBHOOKS_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey || !apiKey.orgId || apiKey.scope === "personal") {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey || !apiKey.orgId || apiKey.scope === "personal") {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     const { id } = await params;
     const [endpoint] = await db
       .select({ id: webhookEndpoints.id })

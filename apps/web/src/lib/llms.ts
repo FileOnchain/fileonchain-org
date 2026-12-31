@@ -7,6 +7,7 @@ import { FAQ } from "@/lib/faq";
 import { loadAllLearnDocs } from "@/lib/learn/load";
 import { loadLearnMarkdown, loadPostMarkdown } from "@/lib/markdown";
 import { familyAnswer, familyPath, familyTitle } from "@/lib/networks/pages";
+import { OPENAPI_PATH } from "@/lib/openapi";
 import { PUBLIC_PAGES, type PublicPageSection } from "@/lib/public-pages";
 import { siteConfig } from "@/lib/site";
 
@@ -76,6 +77,9 @@ export async function buildLlmsTxt(): Promise<string> {
     }
     if (section === "Specification and docs") {
       for (const doc of SPEC_DOCS) out.push(`- [${doc.title}](${repoBlob(doc.file)})`);
+      out.push(
+        `- [Cloud HTTP API (OpenAPI 3.1)](${siteConfig.url}${OPENAPI_PATH}): machine-readable description of the \`/api/v1\` endpoints: paths, parameters, request and response shapes, and authentication.`,
+      );
       out.push(`- [Source code, SDKs, verifier, and conformance fixtures](${siteConfig.repo})`);
     }
     out.push("");

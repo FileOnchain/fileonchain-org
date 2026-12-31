@@ -34,7 +34,7 @@ import {
  *  - The Cloud-only fields (orgId, expiresAt, verificationCount,
  *    apiKeyId, userId, claimSummary) live in DB columns only. They are
  *    NEVER inserted into the envelope JSON itself — that would couple
- *    Cloud metadata to the open-format envelope (CLAUDE.md:411-413).
+ *    Cloud metadata to the open-format envelope (CLAUDE.md claims policy).
  *  - `envelopeDigest` is recomputed server-side from the submitted JSON
  *    so the row carries the protocol's digest of record; the caller does
  *    not get to choose what we store.

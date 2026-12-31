@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { authenticateApiKey } from "@/lib/server/api-keys";
+import { asRouteError } from "@/lib/auth";
 import {
   anchorWithAccount,
   parseAnchorPayload,
@@ -18,11 +19,11 @@ import {
  *          "paymentMethod":"credits"}'
  */
 export async function POST(request: Request) {
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey) {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey) {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     const body = await request.json().catch(() => null);
     const payload = parseAnchorPayload(body);
     const job = await anchorWithAccount(
@@ -34,7 +35,6 @@ export async function POST(request: Request) {
     if (error instanceof AnchorRequestError) {
       return NextResponse.json({ error: error.message }, { status: error.status });
     }
-    console.error(error);
-    return NextResponse.json({ error: "Internal error" }, { status: 500 });
+    return asRouteError(error);
   }
 }

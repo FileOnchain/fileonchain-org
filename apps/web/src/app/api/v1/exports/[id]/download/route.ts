@@ -12,8 +12,8 @@ import { logActivity } from "@/lib/server/activity";
 /**
  * `GET /api/v1/exports/[id]/download?token=…` — streams the TAR
  * archive. Authentication is the org-scoped API key (Bearer) plus the
- * token in the query string (the same token was returned to the
- * caller once when the job was created).
+ * token in the query string, read from `GET /api/v1/exports/[id]` once
+ * the job is ready.
  *
  * Streaming uses Node `Readable.from` over a `createReadStream` so the
  * response can be a `Response` with a `ReadableStream` body — the
@@ -30,11 +30,11 @@ export async function GET(
   if (!isCloudExportsEnabled()) {
     return NextResponse.json(CLOUD_EXPORTS_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey || !apiKey.orgId) {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey || !apiKey.orgId) {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     const url = new URL(request.url);
     const token = url.searchParams.get("token") ?? "";
     if (!isNonEmptyString(token)) {
@@ -44,7 +44,12 @@ export async function GET(
       );
     }
     const { id } = await params;
-    const row = await authorizeDownload(id, token, apiKey.orgId);
+    const row = await authorizeDownload(
+      id,
+      token,
+      apiKey.orgId,
+      apiKey.projectId,
+    );
     if (!row.filePath) {
       return NextResponse.json({ error: "Export not ready" }, { status: 409 });
     }

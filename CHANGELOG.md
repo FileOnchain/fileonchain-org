@@ -39,11 +39,29 @@ format regular:
 
 ### Cloud
 
+- The `/api/v1` endpoints are described in OpenAPI 3.1 at `/openapi.json`,
+  linked from `/docs` and `llms.txt`. A test compares the description with
+  the route files on pull requests
+- A `/api/v1` request over a rate limit answers 429 with `code:
+  rate_limited` on every endpoint. Most of them answered 500 with no body
 - `PATCH /api/v1/sla` checks the role of the person behind an API key:
   only organization owners and admins can change the tier and limits, and
   project-scoped keys are refused. A key from any member was accepted
   before. Signed-in owners and admins can use it too: their changes were
   silently dropped
+- `PATCH /api/v1/retention` and creating, editing, disabling, or rotating
+  the secret of a webhook under `/api/v1/webhooks` have the same check:
+  the API key must belong to an organization owner or admin, and
+  project-scoped keys are refused. Any member's key was accepted before.
+  Reading them and redelivering a webhook still work with any
+  organization key
+- Webhooks are delivered to public `https://` addresses only. The host is
+  checked when the URL is saved, at every delivery, and on every redirect,
+  so a webhook can no longer reach internal addresses. Editing a webhook
+  now has the same URL rule as creating one; it used to accept any
+  `http://` URL. Deliveries to an `http://` URL saved that way fail until
+  it is changed. `307` and `308` redirects are followed, others count as a
+  failed attempt
 - Removing someone from an organization, or leaving it, revokes the
   organization and project API keys they made there. Those keys kept
   working before. Keys of people who were removed earlier are refused too
@@ -55,9 +73,18 @@ format regular:
 - Removing someone from a project revokes the API keys they made for it,
   which kept sealing into the project before. A project API key can no
   longer be created under an organization the project is not part of
+- A finished bulk export can be downloaded. `GET /api/v1/exports/{id}`
+  returns the `downloadToken` the download call needs, which nothing
+  returned before, and the archive now has valid TAR header checksums. A
+  project key starts, reads, lists, deletes, and downloads exports of its
+  own project only, and its agent run index lists that project's runs
 
 ### Webapp
 
+- The status badge (`/api/badge`) and share card (`/api/og/verify`) connect
+  only to the addresses they checked. The host was resolved a second time
+  for the connection, so a DNS answer that changed in between could point
+  them at an internal address
 - Install snippets for the SDK, the verifier CLI, and the MCP server now
   build from the repository. They used npm commands for packages that are
   not on npm yet

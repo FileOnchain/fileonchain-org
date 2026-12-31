@@ -20,7 +20,7 @@ import { HttpError } from "@/lib/server/http-error";
  * The Cloud-only fields (`project_id` columns on evidence_envelope and
  * upload_job, the quota counters read from those columns) live in DB
  * columns only — they are NEVER inserted into the envelope JSON itself
- * (CLAUDE.md:411-413). Same precedence that applies to org tenancy
+ * (CLAUDE.md claims policy). Same precedence that applies to org tenancy
  * extends one level down.
  */
 

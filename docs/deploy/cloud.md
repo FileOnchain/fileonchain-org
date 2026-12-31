@@ -139,7 +139,7 @@ the status codes. The expected profile when the flags are on:
 | Agent-runs | `POST /api/v1/agent-runs` | 200 or 400 |
 | Hosted verify | `POST /api/v1/verify` | 200 or 400 |
 | Retention | `GET /api/v1/retention` | 200 with the canary org's window |
-| Retention | `PATCH /api/v1/retention` | 200 (no-op when `FILEONCHAIN_CLOUD_TENANCY_ENABLED` is off) |
+| Retention | `PATCH /api/v1/retention` | 200 with an org owner's or admin's org key; 403 with a member's or a project key |
 | Webhooks | `GET /api/v1/webhooks` | 200 + empty list |
 | Exports | `GET /api/v1/exports` | 200 + empty list |
 | Compliance | `GET /api/v1/sla` | 200 with the canary org's tier |
@@ -273,8 +273,9 @@ this (`apps/web/src/lib/server/cloud-feature.ts:31-32`).
 
 1. `pnpm build` green.
 2. Flip `FILEONCHAIN_CLOUD_WEBHOOKS_ENABLED=1` in Vercel prod.
-3. From the canary owner's account, create a webhook endpoint pointing
-   at a request bin (e.g. webhook.site). Re-run the deep smoke — the
+3. With the canary owner's org-scoped key (a member's or a project key
+   gets 403), create a webhook endpoint pointing at a request bin
+   (e.g. webhook.site). Re-run the deep smoke — the
    `evidence.sealed` event for the just-submitted envelope should land
    at the bin within a minute (the `webhooks-drain` cron runs every
    minute).
