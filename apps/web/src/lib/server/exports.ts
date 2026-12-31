@@ -64,7 +64,7 @@ const buildTarHeader = (
   writeAt(116, "0000000\0", 8);
   writeAt(124, (size >>> 0).toString(8).padStart(11, "0") + "\0", 12);
   writeAt(136, (Math.floor(Date.now() / 1000) >>> 0).toString(8).padStart(11, "0") + "\0", 12);
-  // checksum placeholder
+  // The checksum is computed with its own field read as eight spaces.
   header.fill(0x20, 148, 156);
   writeAt(156, type === "REGULAR" ? "0" : "5\0", 1);
   writeAt(257, "ustar\0", 6);
@@ -73,9 +73,6 @@ const buildTarHeader = (
   // readers want it at offset 257.
   writeAt(257, "ustar  \0", 8);
 
-  // Compute the checksum over the header (with the 8-byte field zeroed
-  // per the spec).
-  header.fill(0, 148, 156);
   let sum = 0;
   for (let i = 0; i < TAR_BLOCK_SIZE; i++) {
     sum += header[i];
