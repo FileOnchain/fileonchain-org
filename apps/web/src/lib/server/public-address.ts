@@ -1,11 +1,16 @@
 import "server-only";
-import { isIP } from "node:net";
+import { lookup } from "node:dns";
+import { isIP, type LookupFunction } from "node:net";
 
 /**
  * Which addresses the server may connect to when somebody else chose the
  * URL. Shared by the envelope fetcher (`remote-envelope.ts`) and webhook
- * delivery (`webhook-request.ts`). A hostname check alone is not enough:
- * callers must also vet what the name resolves to, on every redirect hop.
+ * delivery (`webhook-request.ts`). On every redirect hop, callers must
+ * both refuse `isForbiddenHostname` (sockets skip name resolution for an
+ * IP literal) and connect through `lookupPublic`. `fetch` offers no hook
+ * on name resolution, so they use `node:http(s)`: checking a name first
+ * and letting `fetch` resolve it again would let the DNS answer change in
+ * between.
  */
 
 const parseV4 = (ip: string): number[] | null => {
@@ -64,4 +69,22 @@ export const isForbiddenHostname = (hostname: string): boolean => {
   const literal = h.startsWith("[") && h.endsWith("]") ? h.slice(1, -1) : h;
   if (isIP(literal)) return !isPublicAddress(literal);
   return false;
+};
+
+const NOT_PUBLIC = "endpoint host does not resolve to a public address";
+
+/** Name resolution that fails unless every address is public. The socket
+ *  connects to the addresses returned here, so they are the checked ones.
+ *  One message for every failure: telling "unknown name" from "private
+ *  address" apart would reveal which internal names exist. */
+export const lookupPublic: LookupFunction = (hostname, options, callback) => {
+  lookup(hostname, { ...options, all: true }, (error, addresses) => {
+    if (error || addresses.length === 0 || !addresses.every((a) => isPublicAddress(a.address))) {
+      callback(new Error(NOT_PUBLIC), "", 0);
+    } else if (options.all) {
+      callback(null, addresses);
+    } else {
+      callback(null, addresses[0].address, addresses[0].family);
+    }
+  });
 };

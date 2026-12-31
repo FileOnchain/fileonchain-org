@@ -30,7 +30,8 @@ vi.mock("node:dns", async (original) => {
 });
 
 import { HttpError } from "@/lib/server/http-error";
-import { lookupPublic, postWebhook, requireWebhookUrl } from "@/lib/server/webhook-request";
+import { lookupPublic } from "@/lib/server/public-address";
+import { postWebhook, requireWebhookUrl } from "@/lib/server/webhook-request";
 
 const NOT_PUBLIC = "endpoint host does not resolve to a public address";
 

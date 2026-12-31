@@ -63,6 +63,10 @@ format regular:
 
 ### Webapp
 
+- The status badge (`/api/badge`) and share card (`/api/og/verify`) connect
+  only to the addresses they checked. The host was resolved a second time
+  for the connection, so a DNS answer that changed in between could point
+  them at an internal address
 - Install snippets for the SDK, the verifier CLI, and the MCP server now
   build from the repository. They used npm commands for packages that are
   not on npm yet
