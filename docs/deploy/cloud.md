@@ -27,8 +27,8 @@ which is the single source of truth for the gate.
 | --- | --- | --- |
 | `FILEONCHAIN_CLOUD_EVIDENCE_ENABLED` | `/api/v1/{evidence,agent-runs,verify,retention}` + the `/cloud/{signer,verify,retention,search}` pages | — |
 | `FILEONCHAIN_CLOUD_TENANCY_ENABLED` | `/api/organizations/:id/projects*`, `/api/projects/*`, project-scoped API keys, per-project Cloud signers, the `/cloud/projects/*` pages, the quota gates on `/api/v1/{evidence,agent-runs,anchor}` | Requires `FILEONCHAIN_CLOUD_EVIDENCE_ENABLED=1` |
-| `FILEONCHAIN_CLOUD_WEBHOOKS_ENABLED` | `/api/v1/webhooks/*`, `/cloud/webhooks`, the `webhooks-drain` cron | — |
-| `FILEONCHAIN_CLOUD_EXPORTS_ENABLED` | `/api/v1/exports/*`, `/cloud/exports`, the `exports-sweep` cron | — |
+| `FILEONCHAIN_CLOUD_WEBHOOKS_ENABLED` | `/api/v1/webhooks/*`, `/api/organizations/:id/webhooks*`, `/cloud/webhooks`, the `webhooks-drain` cron | — |
+| `FILEONCHAIN_CLOUD_EXPORTS_ENABLED` | `/api/v1/exports/*`, `/api/organizations/:id/exports*`, `/cloud/exports`, the `exports-sweep` cron | — |
 | `FILEONCHAIN_CLOUD_COMPLIANCE_ENABLED` | `/api/v1/compliance-reports/*`, `/api/v1/sla`, `/cloud/compliance`, the `compliance-reports-build` cron | — |
 
 When a flag is off, every gated route returns `503` with a structured
@@ -97,7 +97,7 @@ ops runs — useful when the Vercel scheduler is paused or under audit.
 | `/api/cron/deposits-watch` | `57 2 * * *` | Confirms USDC `Transfer` events → credit deposits. |
 | `/api/cron/retention-sweep` | `17 3 * * *` | Deletes expired `evidence_envelope` rows + fan-out `evidence.expired` webhooks. |
 | `/api/cron/webhooks-drain` | `* * * * *` | Webhook delivery with exponential backoff (30s, 5m, 30m, 2h, 8h; capped at 5 attempts). |
-| `/api/cron/exports-sweep` | `37 3 * * *` | Cleans up `export_job` rows + on-disk TAR files past their 24h download window. |
+| `/api/cron/exports-sweep` | `37 3 * * *` | Cleans up `export_job` rows past their 24h download window. |
 | `/api/cron/compliance-reports-build` | `0 4 1 * *` | Monthly signed compliance reports for every org with at least one envelope. |
 
 Every cron route imports `run*` from a sibling `scripts/*.ts` so the path
@@ -290,7 +290,7 @@ this (`apps/web/src/lib/server/cloud-feature.ts:31-32`).
 2. Flip `FILEONCHAIN_CLOUD_EXPORTS_ENABLED=1` in Vercel prod.
 3. From the canary owner's account, `POST /api/v1/exports` (empty
    body is fine; defaults to all envelopes for the org, no project
-   filter). Poll `GET /api/v1/exports/:id` until `status = completed`.
+   filter). Read `downloadToken` from `GET /api/v1/exports/:id`.
 4. `GET /api/v1/exports/:id/download?token=…` returns a TAR with one
    `<envelopeId>.evidence.json` per envelope. Confirm the smoke
    envelope is in the archive.
@@ -347,7 +347,7 @@ JSON body — both call the same `run*` function in
    after the flip will emit `evidence.sealed` events (past events are not
    back-filled).
 4. **Exports** — flip `FILEONCHAIN_CLOUD_EXPORTS_ENABLED=1`. Same caveat:
-   no back-fill; the `/api/v1/exports` build is on-demand.
+   no back-fill; `/api/v1/exports` archives are built on demand.
 5. **Compliance** — flip `FILEONCHAIN_CLOUD_COMPLIANCE_ENABLED=1`. The
    `compliance-reports-build` cron runs on the 1st of every month at 04:00
    UTC and covers the **previous** calendar month. The first run after the

@@ -39,6 +39,11 @@ format regular:
 
 ### Cloud
 
+- The `/api/v1` endpoints are described in OpenAPI 3.1 at `/openapi.json`,
+  linked from `/docs` and `llms.txt`. A test compares the description with
+  the route files on pull requests
+- A `/api/v1` request over a rate limit answers 429 with `code:
+  rate_limited` on every endpoint. Most of them answered 500 with no body
 - `PATCH /api/v1/sla` checks the role of the person behind an API key:
   only organization owners and admins can change the tier and limits, and
   project-scoped keys are refused. A key from any member was accepted
@@ -57,9 +62,51 @@ format regular:
   `http://` URL. Deliveries to an `http://` URL saved that way fail until
   it is changed. `307` and `308` redirects are followed, others count as a
   failed attempt
+- The `/cloud/webhooks` page can create and disable webhooks and rotate
+  their secrets. Every one of these actions was refused before, because the
+  page called routes that accept API keys only. Organization owners and
+  admins get the controls; other members see the list
+- "Recent deliveries" on `/cloud/webhooks` lists the deliveries of all the
+  organization's webhooks and names the webhook on each line. It showed the
+  newest webhook's only
 - Removing someone from an organization, or leaving it, revokes the
   organization and project API keys they made there. Those keys kept
   working before. Keys of people who were removed earlier are refused too
+- Removing someone from an organization, or leaving it, also ends their
+  project roles. A removed project lead could still change quotas and
+  members, rotate the project signer, and delete the project. A project
+  left without a lead goes to the organization's owner. A database
+  migration applies both rules to people who were removed earlier
+- Removing someone from a project revokes the API keys they made for it,
+  which kept sealing into the project before. A project API key can no
+  longer be created under an organization the project is not part of
+- A finished bulk export can be downloaded. `GET /api/v1/exports/{id}`
+  returns the `downloadToken` the download call needs, which nothing
+  returned before, and the archive now has valid TAR header checksums. A
+  project key starts, reads, lists, deletes, and downloads exports of its
+  own project only, and its agent run index lists that project's runs
+- Bulk exports no longer depend on the server's temp directory. The
+  archive is built from the database while it is downloaded, so
+  `POST /api/v1/exports` answers `ready` instead of `pending`, and
+  `byteSize` is `null` until a first complete download. The `signerIds`
+  filter is applied (it was accepted and ignored), and an invalid filter
+  answers 400
+- The `/cloud/exports` page can download and delete exports. Download only
+  showed API instructions, and delete was always refused. Organization
+  owners and admins get the controls; other members see the list
+- Deleting an export removes the job, also through
+  `DELETE /api/v1/exports/{id}`. The job used to stay listed as ready with
+  nothing left to download
+- A bulk export with no project covers the whole organization, envelopes
+  of its projects included. It used to leave those out
+- A project API key reads, searches, and verifies by id its own project's
+  envelopes only, and `GET /api/v1/agent-runs/{runId}` lists only those. It
+  could reach every envelope of the organization before. To read across
+  projects, use an organization key
+- `GET /api/v1/compliance-reports[/{id}]`, `GET /api/v1/webhooks[/{id}]`,
+  `GET /api/v1/webhooks/{id}/deliveries`, and webhook redelivery answer 403
+  to a project API key. They returned data of the whole organization. Use
+  an organization key
 
 ### Webapp
 

@@ -5,7 +5,7 @@ import { isCloudExportsEnabled } from "@/lib/server/cloud-feature";
 
 /**
  * `GET /api/cron/exports-sweep` — deletes every export_job whose
- * `expires_at < now()` and removes its server-local file. Scheduled by
+ * `expires_at < now()`. Scheduled by
  * Vercel Cron (`apps/web/vercel.json`, 03:37 UTC). Same auth pattern
  * as `retention-sweep` and `webhooks-drain`: Vercel Cron sends
  * `Authorization: Bearer $CRON_SECRET`; absent secret = reject all.

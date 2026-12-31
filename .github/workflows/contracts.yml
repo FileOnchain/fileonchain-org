@@ -1,0 +1,192 @@
+name: Contracts
+
+# The contract suites Gate 0 of docs/deploy/release-plan.md relies on, one
+# job per runtime. Toolchains and libraries are pinned so that a
+# `contracts-v*` tag tests the same way on every run; bump them here on
+# purpose, together with contracts/README.md.
+
+on:
+  pull_request:
+    paths: &paths
+      - "contracts/**"
+      - "packages/sdk-evm/src/abis/**"
+      - "packages/sdk-evm/scripts/extract-abis.mjs"
+      - ".github/workflows/contracts.yml"
+  push:
+    branches: [main]
+    paths: *paths
+    # GitHub ignores path filters for tags: a release candidate always runs
+    # every suite.
+    tags: ["contracts-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contracts-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  evm:
+    name: EVM (forge)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: contracts/evm
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: v1.11.0
+
+      - name: Install libraries
+        run: >-
+          forge install --no-git
+          foundry-rs/forge-std@v1.18.0
+          OpenZeppelin/openzeppelin-contracts@v5.4.0
+          OpenZeppelin/openzeppelin-contracts-upgradeable@v5.4.0
+
+      - run: forge build
+
+      - run: forge test
+
+      - name: SDK ABIs match the contracts
+        run: |
+          node ../../packages/sdk-evm/scripts/extract-abis.mjs
+          if [ -n "$(git status --porcelain -- ../../packages/sdk-evm/src/abis)" ]; then
+            git diff -- ../../packages/sdk-evm/src/abis
+            echo "::error::ABIs are stale. Run forge build, then packages/sdk-evm/scripts/extract-abis.mjs, and commit the result."
+            exit 1
+          fi
+
+      - name: Coverage (at least 95% of lines and branches per contract)
+        run: |
+          forge coverage --report summary --report lcov
+          awk -F: '
+            /^SF:/ { file = $2; keep = (file ~ /^src\//); seen += keep }
+            keep && $1 == "LF"  { total[file, "lines"] = $2 }
+            keep && $1 == "LH"  { hit[file, "lines"] = $2 }
+            keep && $1 == "BRF" { total[file, "branches"] = $2 }
+            keep && $1 == "BRH" { hit[file, "branches"] = $2 }
+            END {
+              if (!seen) { print "::error::No src/ files in lcov.info"; exit 1 }
+              for (key in total) {
+                split(key, part, SUBSEP)
+                if (total[key] > 0 && hit[key] < 0.95 * total[key]) {
+                  printf "::error::%s covers %d of %d %s, below 95%%\n", part[1], hit[key], total[key], part[2]
+                  failed = 1
+                }
+              }
+              exit failed
+            }' lcov.info
+
+  aptos:
+    name: Aptos (Move)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      # Keep in step with the AptosFramework rev in contracts/aptos/Move.toml:
+      # an older CLI cannot compile a newer framework.
+      APTOS_VERSION: 9.7.0
+      APTOS_SHA256: 1c48dc49d9cc97dab7926d42834b5b76bafc97fed98619cdaba028e2e96128dc
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install the Aptos CLI
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/aptos.zip" \
+            "https://github.com/aptos-labs/aptos-core/releases/download/aptos-cli-v${APTOS_VERSION}/aptos-cli-${APTOS_VERSION}-Ubuntu-24.04-x86_64.zip"
+          echo "${APTOS_SHA256}  $RUNNER_TEMP/aptos.zip" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin"
+          unzip -q "$RUNNER_TEMP/aptos.zip" -d "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - run: aptos move test --dev
+        working-directory: contracts/aptos
+
+  sui:
+    name: Sui (Move)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SUI_VERSION: mainnet-v1.86.1
+      SUI_SHA256: 9a632333709e0b61703e0cf63def76082ebec2b14dbc33aedf734107d41139f0
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # The release archive is over 1 GB; only the `sui` binary is kept.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: sui
+        with:
+          path: ~/sui-bin
+          key: sui-${{ runner.os }}-${{ runner.arch }}-${{ env.SUI_SHA256 }}
+
+      - name: Download the Sui CLI
+        if: steps.sui.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/sui.tgz" \
+            "https://github.com/MystenLabs/sui/releases/download/${SUI_VERSION}/sui-${SUI_VERSION}-ubuntu-x86_64.tgz"
+          echo "${SUI_SHA256}  $RUNNER_TEMP/sui.tgz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/sui" ~/sui-bin
+          tar -xzf "$RUNNER_TEMP/sui.tgz" -C "$RUNNER_TEMP/sui"
+          mv "$(find "$RUNNER_TEMP/sui" -type f -name sui)" ~/sui-bin/sui
+
+      - run: echo "$HOME/sui-bin" >> "$GITHUB_PATH"
+
+      # Move.lock pins the framework for the testnet environment.
+      - run: sui move test --build-env testnet
+        working-directory: contracts/sui
+
+  starknet:
+    name: Starknet (Cairo)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: contracts/starknet
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: software-mansion/setup-scarb@2a96b748888e3329ee44ac9ac073d930e692b3cd # v1.6.2
+        with:
+          scarb-version: 2.19.1
+          scarb-lock: contracts/starknet/Scarb.lock
+
+      - run: scarb build
+
+      - run: scarb test
+
+  near:
+    name: NEAR (cargo)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: contracts/near
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # rust-toolchain.toml pins the compiler and the wasm target.
+      - run: rustup toolchain install
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: contracts/near
+
+      - run: cargo test --locked -p fileonchain-registry
+
+      # The tests run natively, so also prove the contract compiles to wasm.
+      - run: cargo build --locked --release --target wasm32-unknown-unknown -p fileonchain-registry

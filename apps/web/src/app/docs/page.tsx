@@ -9,6 +9,7 @@ import Badge from "@/components/ui/Badge";
 import CodeBlock from "@/components/docs/CodeBlock";
 import { CHAIN_FAMILIES } from "@fileonchain/sdk";
 import { FAMILY_TRANSPORTS } from "@/lib/networks/families";
+import { OPENAPI_PATH } from "@/lib/openapi";
 import { pageMetadata } from "@/lib/seo";
 import { SDK_INSTALL_SNIPPET } from "@/lib/snippets/install";
 import { MCP_CLAUDE_CODE_SNIPPET, MCP_CONFIG_SNIPPET } from "@/lib/snippets/mcp";
@@ -504,6 +505,14 @@ const DocsPage = () => (
           >
             Dashboard → API keys
           </Link>
+          . Calling the API from another language, or from an agent? Every
+          endpoint, with its parameters and response shapes, is in the{" "}
+          <a
+            href={OPENAPI_PATH}
+            className="font-medium text-foreground underline-offset-4 hover:text-primary hover:underline"
+          >
+            OpenAPI description
+          </a>
           .
         </p>
         <CodeBlock title="hosted.ts" code={API_SNIPPET} />

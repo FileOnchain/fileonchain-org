@@ -1,5 +1,5 @@
 import "server-only";
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, sql, type SQL } from "drizzle-orm";
 import {
   parseEnvelope,
   validateEnvelope,
@@ -47,7 +47,8 @@ import {
 /** Shape of `authenticateApiKey`'s row — typed here so callers don't have
  *  to import the Drizzle schema directly. `scope` is the union over the
  *  three Cloud evidence surfaces: org-scoped keys seal any envelope under
- *  the org; project-scoped keys seal only into the named project. */
+ *  the org; project-scoped keys seal into, and read from, the named
+ *  project only. */
 export interface OrgApiKey {
   id: string;
   userId: string;
@@ -77,6 +78,19 @@ export const requireTenantApiKey = (
 ): { orgId: string; projectId: string | null } => {
   const orgId = requireOrgApiKey(apiKey);
   return { orgId, projectId: apiKey.projectId };
+};
+
+/**
+ * The envelopes a key may read: the whole org's for an org key, its own
+ * project's for a project key. Every read of `evidence_envelope` on behalf
+ * of an API key goes through this condition.
+ */
+export const readableEnvelopes = (apiKey: OrgApiKey): SQL | undefined => {
+  const { orgId, projectId } = requireTenantApiKey(apiKey);
+  return and(
+    eq(evidenceEnvelopes.orgId, orgId),
+    projectId ? eq(evidenceEnvelopes.projectId, projectId) : undefined,
+  );
 };
 
 /** Org ids a user belongs to, for `/cloud/*` pages that span orgs. */
@@ -282,22 +296,16 @@ export const submitEvidence = async (
 };
 
 /** Fetch one envelope by id. Returns the row including the canonical
- *  envelope JSON. 404 when the envelope does not exist OR the caller is not
- *  a member of its org (no info leak across orgs). */
+ *  envelope JSON. 404 when the envelope does not exist OR is outside the
+ *  key's org or project (no info leak across tenants). */
 export const getEnvelopeById = async (
   apiKey: OrgApiKey,
   envelopeId: string,
 ) => {
-  const orgId = requireOrgApiKey(apiKey);
   const [row] = await db
     .select()
     .from(evidenceEnvelopes)
-    .where(
-      and(
-        eq(evidenceEnvelopes.id, envelopeId),
-        eq(evidenceEnvelopes.orgId, orgId),
-      ),
-    )
+    .where(and(eq(evidenceEnvelopes.id, envelopeId), readableEnvelopes(apiKey)))
     .limit(1);
   if (!row) {
     throw new HttpError(404, "Envelope not found", "not_found");
@@ -341,19 +349,19 @@ export interface EvidenceSearchHit {
 /**
  * Postgres `websearch_to_tsquery` over the GIN-indexed `search_tsv` column,
  * ordered by `ts_rank` then `created_at`. Empty `query` returns the 20 most
- * recent envelopes for the org.
+ * recent envelopes. A project key searches its own project only.
  */
 export const searchEvidence = async (
   apiKey: OrgApiKey,
   query: string,
   { limit = 20 }: { limit?: number } = {},
 ): Promise<EvidenceSearchHit[]> => {
-  const orgId = requireOrgApiKey(apiKey);
+  const readable = readableEnvelopes(apiKey);
   const cappedLimit = Math.min(Math.max(limit, 1), 100);
   const trimmed = query.trim();
 
-  // Empty query — fall through to a plain ordered list. We still scope by
-  // org so a key never sees another org's rows.
+  // Empty query — fall through to a plain ordered list. The tenant
+  // scope applies here too.
   if (!trimmed) {
     const rows = await db
       .select({
@@ -364,7 +372,7 @@ export const searchEvidence = async (
         createdAt: evidenceEnvelopes.createdAt,
       })
       .from(evidenceEnvelopes)
-      .where(eq(evidenceEnvelopes.orgId, orgId))
+      .where(readable)
       .orderBy(desc(evidenceEnvelopes.createdAt))
       .limit(cappedLimit);
     return rows.map((r) => ({
@@ -397,7 +405,7 @@ export const searchEvidence = async (
         'MaxFragments=1,MaxWords=15,MinWords=5,StartSel=<b>,StopSel=</b>'
       ) AS snippet
     FROM evidence_envelope
-    WHERE org_id = ${orgId}
+    WHERE ${readable}
       AND search_tsv @@ websearch_to_tsquery('simple', ${trimmed})
     ORDER BY rank DESC, created_at DESC
     LIMIT ${cappedLimit}

@@ -27,8 +27,8 @@ Updated 2026-12-31.
 | `/compare/<slug>` | Yes | 8 |
 | `/glossary/<slug>` | Yes, terms with a body | 23 |
 | `/integrations/<family>` | Only with a network open for uploads | 3 of 12 |
-| `/blog/<slug>` | Yes | 19 |
-| `/<kind>/<slug>.md` | Canonical header names the HTML page | 58 |
+| `/blog/<slug>` | Yes | 20 |
+| `/<kind>/<slug>.md` | Canonical header names the HTML page | 60 |
 | `/dashboard`, `/login`, `/profile`, `/cloud/*` | No | |
 
 ## Regression checks

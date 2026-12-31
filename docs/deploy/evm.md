@@ -17,7 +17,7 @@ admin or treasury that is the deployer or not a contract (use a Safe).
 ## Prerequisites
 
 - Foundry installed (`forge --version`); in `contracts/evm/` run
-  `forge install foundry-rs/forge-std OpenZeppelin/openzeppelin-contracts@v5.4.0 OpenZeppelin/openzeppelin-contracts-upgradeable@v5.4.0`
+  `forge install --no-git foundry-rs/forge-std@v1.18.0 OpenZeppelin/openzeppelin-contracts@v5.4.0 OpenZeppelin/openzeppelin-contracts-upgradeable@v5.4.0`
   (`lib/` is untracked).
 - A funded deployer key on the target chain.
 - An explorer API key if you pass `--verify` (Etherscan-family).

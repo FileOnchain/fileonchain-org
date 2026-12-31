@@ -96,7 +96,8 @@ pnpm --filter @fileonchain/verify test     # includes the fixture conformance ru
 cd packages/verify && node scripts/generate-fixtures.mjs
 ```
 
-Contracts (only when touching them):
+Contracts (only when touching them; CI runs the same suites with pinned
+toolchains in `.github/workflows/contracts.yml`):
 
 ```bash
 cd contracts/evm && forge build && forge test        # Solidity
@@ -147,6 +148,8 @@ After changing an EVM contract, regenerate the SDK ABIs:
   through a dynamic `import()`.
 - No Edge middleware: the Neon driver is Node-only. Guard with the dashboard
   layout redirect and `requireUser()` in routes.
+- `/openapi.json` (`src/lib/openapi.ts`) describes `/api/v1`: change a v1
+  route and update it in the same PR (`test/openapi.test.ts` compares them).
 - After editing `src/lib/db/schema.ts`, run `db:generate` and commit the
   migration. Money is bigint micro-USDC. Read server env through
   `src/lib/env.ts` and document new vars in `apps/web/.env.example`.

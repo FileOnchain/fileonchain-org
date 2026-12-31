@@ -9,13 +9,15 @@ import { OrgSelect } from "@/components/cloud/OrgSelect";
 import { auth } from "@/lib/auth";
 import { listOrganizations } from "@/lib/server/organizations";
 import { isCloudExportsEnabled } from "@/lib/server/cloud-feature";
-import { listExportJobs } from "@/lib/server/exports";
+import { downloadTokenFor, listExportJobs } from "@/lib/server/exports";
 import { ExportsList } from "@/components/cloud/ExportsList";
 
 /**
  * /cloud/exports — bulk `.evidence.json` export jobs under an org.
  * Server component fetches the most recent 20 jobs and hands them to
- * the ExportsList client component for status / download buttons.
+ * the ExportsList client component, which downloads and deletes through
+ * the session-authed `/api/organizations/[id]/exports` routes (owner/admin
+ * only).
  */
 
 interface PageProps {
@@ -33,6 +35,8 @@ export default async function CloudExportsPage({ searchParams }: PageProps) {
     orgs.some((o) => o.id === params.orgId)
       ? params.orgId
       : orgs[0]?.id) ?? null;
+  const activeOrg = orgs.find((o) => o.id === effectiveOrgId) ?? null;
+  const canManage = activeOrg?.role === "owner" || activeOrg?.role === "admin";
   const jobs = enabled && effectiveOrgId
     ? await listExportJobs(effectiveOrgId, { limit: 20 })
     : [];
@@ -44,7 +48,7 @@ export default async function CloudExportsPage({ searchParams }: PageProps) {
         index="03.7"
         kicker="Cloud · Exports"
         title="Bulk envelope exports"
-        lede="Stream every envelope (or a filtered subset) into a signed download. The Cloud builds the archive server-side; download links expire 24 hours after the build completes."
+        lede="Stream every envelope (or a filtered subset) into a signed download. The Cloud builds the archive while you download it; an export expires 24 hours after it is requested."
         actions={<PlannedBadge />}
       />
 
@@ -72,16 +76,20 @@ export default async function CloudExportsPage({ searchParams }: PageProps) {
           )}
           <Card className="p-5">
             <h3 className="text-sm font-semibold">Recent exports</h3>
-            {jobs.length === 0 ? (
+            {!effectiveOrgId || jobs.length === 0 ? (
               <p className="mt-2 text-sm text-muted">
                 No exports yet. Use POST /api/v1/exports with an
                 org-scoped API key to start one.
               </p>
             ) : (
               <ExportsList
+                key={effectiveOrgId}
+                orgId={effectiveOrgId}
+                canManage={canManage}
                 jobs={jobs.map((j) => ({
                   id: j.id,
                   status: j.status,
+                  downloadable: downloadTokenFor(j) !== null,
                   envelopeCount: j.envelopeCount,
                   byteSize: j.byteSize,
                   expiresAt: j.expiresAt?.toISOString() ?? null,
