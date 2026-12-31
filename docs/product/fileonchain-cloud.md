@@ -283,7 +283,10 @@ Using Cloud changes *who does the work*, not *what the evidence is*:
   with a server-side encryption key.
 - Organization and project API keys work only while the person who made
   them is a member of the organization. Removing a member, or leaving,
-  revokes them; personal keys are not affected.
+  revokes them; personal keys are not affected. Project keys also need
+  membership of the project, and removing someone from it revokes theirs.
+- Project roles end with the organization membership. If that leaves a
+  project without a lead, the organization's owner becomes its lead.
 - Account data (auth identities, wallets, credit ledger, activity
   logs, job records) lives in FileOnChain's database and is not part
   of any envelope unless you put it in claims.

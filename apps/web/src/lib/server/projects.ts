@@ -1,6 +1,7 @@
 import "server-only";
-import { and, count, desc, eq } from "drizzle-orm";
+import { and, count, desc, eq, isNull } from "drizzle-orm";
 import {
+  apiKeys,
   db,
   organizationMembers,
   projectMembers,
@@ -80,9 +81,9 @@ const requireOrgMembership = async (
   if (!row) throw new ProjectError(404, "Organization not found");
 };
 
-/** Assert the user holds `required` role in `projectId`. Caller's
- *  membership at the org level is implicit (a project member must be an
- *  org member), so we don't re-check it here. */
+/** The user's role in `projectId`, or null. A project role counts only
+ *  while the user is a member of the project's parent org, so a row left
+ *  behind by an org removal grants nothing. */
 const membershipOf = async (
   userId: string,
   projectId: string,
@@ -90,6 +91,14 @@ const membershipOf = async (
   const [row] = await db
     .select({ role: projectMembers.role })
     .from(projectMembers)
+    .innerJoin(projects, eq(projects.id, projectMembers.projectId))
+    .innerJoin(
+      organizationMembers,
+      and(
+        eq(organizationMembers.orgId, projects.orgId),
+        eq(organizationMembers.userId, projectMembers.userId),
+      ),
+    )
     .where(
       and(
         eq(projectMembers.projectId, projectId),
@@ -391,9 +400,10 @@ export const addProjectMember = async (
   };
 };
 
-/** Remove a project member. Leads cannot remove themselves (the org's
- *  owner is always implicitly a project lead; we let them re-add
- *  themselves through the org membership if needed). */
+/** Remove a project member. Leads cannot remove themselves, so a project
+ *  keeps at least one. The keys the person made for this project are
+ *  revoked with the membership and do not come back if they are added
+ *  again; their org and personal keys are not affected. */
 export const removeProjectMember = async (
   userId: string,
   projectId: string,
@@ -408,14 +418,26 @@ export const removeProjectMember = async (
       "Project leads cannot remove themselves; delete the project instead",
     );
   }
-  await db
-    .delete(projectMembers)
-    .where(
-      and(
-        eq(projectMembers.projectId, projectId),
-        eq(projectMembers.userId, targetUserId),
-      ),
-    );
+  await db.transaction(async (tx) => {
+    await tx
+      .delete(projectMembers)
+      .where(
+        and(
+          eq(projectMembers.projectId, projectId),
+          eq(projectMembers.userId, targetUserId),
+        ),
+      );
+    await tx
+      .update(apiKeys)
+      .set({ revokedAt: new Date() })
+      .where(
+        and(
+          eq(apiKeys.projectId, projectId),
+          eq(apiKeys.userId, targetUserId),
+          isNull(apiKeys.revokedAt),
+        ),
+      );
+  });
 };
 
 /** List a project's members. Lead or contributor both see the roster. */
