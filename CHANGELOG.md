@@ -66,6 +66,9 @@ format regular:
   their secrets. Every one of these actions was refused before, because the
   page called routes that accept API keys only. Organization owners and
   admins get the controls; other members see the list
+- "Recent deliveries" on `/cloud/webhooks` lists the deliveries of all the
+  organization's webhooks and names the webhook on each line. It showed the
+  newest webhook's only
 - Removing someone from an organization, or leaving it, revokes the
   organization and project API keys they made there. Those keys kept
   working before. Keys of people who were removed earlier are refused too

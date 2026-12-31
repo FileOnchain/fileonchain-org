@@ -9,13 +9,12 @@ import { OrgSelect } from "@/components/cloud/OrgSelect";
 import { auth } from "@/lib/auth";
 import { listOrganizations } from "@/lib/server/organizations";
 import { isCloudWebhooksEnabled } from "@/lib/server/cloud-feature";
-import { eq, desc, and } from "drizzle-orm";
-import { db, webhookEndpoints, webhookDeliveries, webhookSubscriptions } from "@/lib/db";
+import { getWebhookOverview } from "@/lib/server/webhook-endpoints";
 import { WebhookEditor } from "@/components/cloud/WebhookEditor";
 
 /**
  * /cloud/webhooks — endpoint list + delivery audit. Server component
- * reads the endpoints and their last 25 deliveries; the editor writes
+ * reads the endpoints and the org's last 25 deliveries; the editor writes
  * through the session-authed `/api/organizations/[id]/webhooks` routes
  * (owner/admin only).
  */
@@ -38,84 +37,10 @@ export default async function CloudWebhooksPage({ searchParams }: PageProps) {
   const activeOrg = orgs.find((o) => o.id === effectiveOrgId) ?? null;
   const canManage = activeOrg?.role === "owner" || activeOrg?.role === "admin";
 
-  let endpoints: Array<{
-    id: string;
-    url: string;
-    description: string;
-    secretPreview: string;
-    disabledAt: string | null;
-    createdAt: string;
-    events: string[];
-  }> = [];
-  let deliveries: Array<{
-    id: string;
-    endpointId: string;
-    eventType: string;
-    eventId: string;
-    attempts: number;
-    deliveredAt: string | null;
-    lastError: string | null;
-    createdAt: string;
-  }> = [];
-
-  if (enabled && effectiveOrgId) {
-    const rows = await db
-      .select()
-      .from(webhookEndpoints)
-      .where(eq(webhookEndpoints.orgId, effectiveOrgId))
-      .orderBy(desc(webhookEndpoints.createdAt));
-    const subs = await db
-      .select({
-        endpointId: webhookSubscriptions.endpointId,
-        eventType: webhookSubscriptions.eventType,
-      })
-      .from(webhookSubscriptions);
-    const subsByEndpoint = new Map<string, string[]>();
-    for (const s of subs) {
-      subsByEndpoint.set(s.endpointId, [
-        ...(subsByEndpoint.get(s.endpointId) ?? []),
-        s.eventType,
-      ]);
-    }
-    endpoints = rows.map((e) => ({
-      id: e.id,
-      url: e.url,
-      description: e.description,
-      secretPreview: e.secretPreview,
-      disabledAt: e.disabledAt?.toISOString() ?? null,
-      createdAt: e.createdAt.toISOString(),
-      events: subsByEndpoint.get(e.id) ?? [],
-    }));
-    if (rows.length > 0) {
-      const lastDeliveries = await db
-        .select({
-          id: webhookDeliveries.id,
-          endpointId: webhookDeliveries.endpointId,
-          eventType: webhookDeliveries.eventType,
-          eventId: webhookDeliveries.eventId,
-          attempts: webhookDeliveries.attempts,
-          deliveredAt: webhookDeliveries.deliveredAt,
-          lastError: webhookDeliveries.lastError,
-          createdAt: webhookDeliveries.createdAt,
-        })
-        .from(webhookDeliveries)
-        .where(
-          and(
-            eq(
-              webhookDeliveries.endpointId,
-              rows[0]!.id,
-            ),
-          ),
-        )
-        .orderBy(desc(webhookDeliveries.createdAt))
-        .limit(25);
-      deliveries = lastDeliveries.map((d) => ({
-        ...d,
-        deliveredAt: d.deliveredAt?.toISOString() ?? null,
-        createdAt: d.createdAt.toISOString(),
-      }));
-    }
-  }
+  const { endpoints, deliveries } =
+    enabled && effectiveOrgId
+      ? await getWebhookOverview(effectiveOrgId)
+      : { endpoints: [], deliveries: [] };
 
   return (
     <CloudShell enabled={enabled} surfaceLabel="Webhooks">
@@ -174,6 +99,9 @@ export default async function CloudWebhooksPage({ searchParams }: PageProps) {
               <ul className="mt-3 divide-y divide-border rounded-md border border-border">
                 {deliveries.map((d) => (
                   <li key={d.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs">
+                    <code className="w-full break-all font-mono text-muted">
+                      {d.endpointUrl}
+                    </code>
                     <span>
                       <code className="font-mono">{d.eventType}</code>
                       {" · "}
