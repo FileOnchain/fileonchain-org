@@ -2,8 +2,9 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { and, desc, eq, inArray, isNotNull, isNull, lte, sql } from "drizzle-orm";
 import { mkdir, rm, stat } from "node:fs/promises";
-import { createWriteStream } from "node:fs";
+import { createReadStream, createWriteStream } from "node:fs";
 import { join } from "node:path";
+import { Readable } from "node:stream";
 import { tmpdir } from "node:os";
 import {
   db,
@@ -31,7 +32,8 @@ import { logActivity } from "@/lib/server/activity";
  * library — the build never has the full archive in memory.
  *
  * When the build is complete, the row carries a server-local file path
- * and an opaque `download_token`. The download route at
+ * and an opaque `download_token`, which `GET /api/v1/exports/[id]`
+ * returns while the job is downloadable. The download route at
  * `/api/v1/exports/[id]/download?token=<token>` checks the token
  * against the row and streams the TAR. Filesystem cleanup runs daily
  * via the `exports-sweep` cron route (`vercel.json`: 03:37 UTC).
@@ -64,7 +66,7 @@ const buildTarHeader = (
   writeAt(116, "0000000\0", 8);
   writeAt(124, (size >>> 0).toString(8).padStart(11, "0") + "\0", 12);
   writeAt(136, (Math.floor(Date.now() / 1000) >>> 0).toString(8).padStart(11, "0") + "\0", 12);
-  // checksum placeholder
+  // The checksum is computed with its own field read as eight spaces.
   header.fill(0x20, 148, 156);
   writeAt(156, type === "REGULAR" ? "0" : "5\0", 1);
   writeAt(257, "ustar\0", 6);
@@ -73,9 +75,6 @@ const buildTarHeader = (
   // readers want it at offset 257.
   writeAt(257, "ustar  \0", 8);
 
-  // Compute the checksum over the header (with the 8-byte field zeroed
-  // per the spec).
-  header.fill(0, 148, 156);
   let sum = 0;
   for (let i = 0; i < TAR_BLOCK_SIZE; i++) {
     sum += header[i];
@@ -258,7 +257,19 @@ export const buildExportJob = async (
           createdAt: agentRuns.createdAt,
         })
         .from(agentRuns)
-        .where(eq(agentRuns.orgId, job.orgId))
+        .innerJoin(
+          evidenceEnvelopes,
+          eq(agentRuns.envelopeId, evidenceEnvelopes.id),
+        )
+        .where(
+          and(
+            eq(agentRuns.orgId, job.orgId),
+            // A project's export must not list other projects' runs.
+            job.projectId
+              ? eq(evidenceEnvelopes.projectId, job.projectId)
+              : undefined,
+          ),
+        )
         .orderBy(agentRuns.createdAt);
       const index = Buffer.from(JSON.stringify(runs, null, 2), "utf8");
       await writeTarEntry(stream, "agent-runs.json", index);
@@ -286,7 +297,7 @@ export const buildExportJob = async (
   const finalSize = fileStat.size ?? byteSize;
   const downloadToken = randomBytes(24).toString("base64url");
 
-  await db
+  const finished = await db
     .update(exportJobs)
     .set({
       status: "ready",
@@ -296,7 +307,14 @@ export const buildExportJob = async (
       byteSize: finalSize,
       completedAt: new Date(),
     })
-    .where(eq(exportJobs.id, jobId));
+    .where(eq(exportJobs.id, jobId))
+    .returning({ id: exportJobs.id });
+  if (finished.length === 0) {
+    // The job was deleted during the build: no row points at the archive,
+    // so neither a delete nor the sweep would ever remove it.
+    await rm(filePath, { force: true });
+    return { envelopeCount, byteSize: finalSize };
+  }
 
   await logActivity(job.requestedByUserId, "export_completed", {
     exportId: jobId,
@@ -315,21 +333,21 @@ export const buildExportJob = async (
 export const authorizeDownload = async (
   jobId: string,
   token: string,
-  apiKeyOrgId: string | null,
+  orgId: string,
+  keyProjectId: string | null,
 ): Promise<typeof exportJobs.$inferSelect> => {
-  const [row] = await db
-    .select()
-    .from(exportJobs)
-    .where(eq(exportJobs.id, jobId))
-    .limit(1);
-  if (!row) throw new HttpError(404, "Export not found", "not_found");
-  if (apiKeyOrgId && row.orgId !== apiKeyOrgId) {
-    // No info leak across orgs.
-    throw new HttpError(404, "Export not found", "not_found");
-  }
+  const row = await getExportJob(orgId, jobId, keyProjectId);
   if (row.downloadToken !== token) {
     throw new HttpError(403, "Invalid download token", "forbidden");
   }
+  await requireDownloadable(row);
+  return row;
+};
+
+/** Refuse a job whose archive cannot be downloaded (any more). */
+const requireDownloadable = async (
+  row: typeof exportJobs.$inferSelect,
+): Promise<void> => {
   if (row.status === "expired") {
     throw new HttpError(410, "Export expired", "not_found");
   }
@@ -344,25 +362,68 @@ export const authorizeDownload = async (
       .where(eq(exportJobs.id, row.id));
     throw new HttpError(410, "Export expired", "not_found");
   }
+};
+
+/** The job for a signed-in download from the dashboard. The caller checks
+ *  the organization role, which stands in for the download token. */
+export const getDownloadableExport = async (
+  orgId: string,
+  jobId: string,
+): Promise<typeof exportJobs.$inferSelect> => {
+  const row = await getExportJob(orgId, jobId, null);
+  await requireDownloadable(row);
   return row;
 };
 
-/** Best-effort delete of a job + its file. Used by the per-row DELETE
- *  route. The filesystem delete is idempotent — a missing file is
- *  fine. (The sweep uses the batched `purgeExportJobsBatch` below.) */
-export const purgeExportJob = async (
+/** Response headers for a job's archive. 410 when the file is gone, so the
+ *  caller gets an error instead of a download that breaks off. */
+export const archiveHeaders = async (
+  row: typeof exportJobs.$inferSelect,
+): Promise<Record<string, string>> => {
+  const file = row.filePath
+    ? await stat(row.filePath).catch(() => null)
+    : null;
+  if (!file) {
+    throw new HttpError(
+      410,
+      "The export archive is no longer available. Start a new export.",
+      "not_found",
+    );
+  }
+  return {
+    "content-type": "application/x-tar",
+    "content-length": String(file.size),
+    "content-disposition": `attachment; filename="evidence-export-${row.id}.tar"`,
+  };
+};
+
+/** Stream a job's archive from disk and record the download. */
+export const streamArchive = async (
+  row: typeof exportJobs.$inferSelect,
+  userId: string,
+): Promise<Response> => {
+  const headers = await archiveHeaders(row);
+  await logActivity(userId, "export_downloaded", { exportId: row.id });
+  const body = Readable.toWeb(createReadStream(row.filePath!));
+  return new Response(body as ReadableStream<Uint8Array>, { headers });
+};
+
+/** Delete a job and its archive, in any status. A build still running
+ *  notices the missing row when it finishes and removes its own file. */
+export const deleteExportJob = async (
+  orgId: string,
   jobId: string,
-): Promise<{ removedFile: boolean }> => {
-  const [row] = await db
-    .select({ filePath: exportJobs.filePath })
-    .from(exportJobs)
-    .where(eq(exportJobs.id, jobId))
-    .limit(1);
-  if (!row?.filePath) return { removedFile: false };
-  await rm(row.filePath, { force: true }).catch(() => {
-    // ignore — file may already be gone.
+  keyProjectId: string | null,
+): Promise<void> => {
+  const job = await getExportJob(orgId, jobId, keyProjectId);
+  const [deleted] = await db
+    .delete(exportJobs)
+    .where(eq(exportJobs.id, job.id))
+    .returning({ filePath: exportJobs.filePath });
+  if (!deleted?.filePath) return;
+  await rm(deleted.filePath, { force: true }).catch(() => {
+    // ignore: the temp directory is not kept forever anyway.
   });
-  return { removedFile: true };
 };
 
 /** Batched purge for the sweep's per-tick workload. Reads every
@@ -416,25 +477,43 @@ export const sweepExpiredExportJobs = async (
   return { deleted: total };
 };
 
+/** The token to hand to a caller who may read the job: only while the
+ *  archive can actually be downloaded with it. */
+export const downloadTokenFor = (
+  row: typeof exportJobs.$inferSelect,
+): string | null =>
+  row.status === "ready" &&
+  (!row.expiresAt || row.expiresAt.getTime() > Date.now())
+    ? row.downloadToken
+    : null;
+
 /** List recent exports for an org. The dashboard surfaces the most
- *  recent 20 by default; the API caps the limit at 100. */
+ *  recent 20 by default; the API caps the limit at 100. A project key
+ *  passes its project and sees only that project's jobs. */
 export const listExportJobs = async (
   orgId: string,
-  { limit = 20 }: { limit?: number } = {},
+  { limit = 20, projectId }: { limit?: number; projectId?: string | null } = {},
 ) => {
   const capped = Math.min(Math.max(limit, 1), 100);
   return db
     .select()
     .from(exportJobs)
-    .where(eq(exportJobs.orgId, orgId))
+    .where(
+      and(
+        eq(exportJobs.orgId, orgId),
+        projectId ? eq(exportJobs.projectId, projectId) : undefined,
+      ),
+    )
     .orderBy(desc(exportJobs.createdAt))
     .limit(capped);
 };
 
-/** Resolve a single export job, scoped to org. */
+/** Resolve a single export job, scoped to org and, for a project key,
+ *  to its project. */
 export const getExportJob = async (
   orgId: string,
   jobId: string,
+  keyProjectId: string | null,
 ) => {
   const [row] = await db
     .select()
@@ -443,6 +522,9 @@ export const getExportJob = async (
       and(eq(exportJobs.id, jobId), eq(exportJobs.orgId, orgId)),
     )
     .limit(1);
-  if (!row) throw new HttpError(404, "Export not found", "not_found");
+  // A job outside a project key's project answers like a missing one.
+  if (!row || (keyProjectId && row.projectId !== keyProjectId)) {
+    throw new HttpError(404, "Export not found", "not_found");
+  }
   return row;
 };

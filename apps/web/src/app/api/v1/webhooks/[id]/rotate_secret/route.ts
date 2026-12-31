@@ -3,7 +3,8 @@ import { and, eq } from "drizzle-orm";
 import { db, webhookEndpoints } from "@/lib/db";
 import { authenticateApiKey } from "@/lib/server/api-keys";
 import { asRouteError } from "@/lib/auth";
-import { HttpError } from "@/lib/server/http-error";
+import { HttpError, orgWideKeyRequired } from "@/lib/server/http-error";
+import { requireOrgRole } from "@/lib/server/organizations";
 import {
   CLOUD_WEBHOOKS_DISABLED_BODY,
   isCloudWebhooksEnabled,
@@ -16,7 +17,8 @@ import { mintWebhookSecret } from "@/lib/server/webhooks";
  * secret, replace the sealed row, return the plaintext once. Existing
  * pending deliveries still carry the previous HMAC tag and will fail
  * signature verification until the receiver rolls too — that's the
- * point of rotation.
+ * point of rotation. Needs an org owner's or admin's org key (see
+ * `../../route.ts`).
  */
 
 export async function POST(
@@ -26,11 +28,13 @@ export async function POST(
   if (!isCloudWebhooksEnabled()) {
     return NextResponse.json(CLOUD_WEBHOOKS_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey || !apiKey.orgId || apiKey.scope === "personal") {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey || !apiKey.orgId || apiKey.scope === "personal") {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
+    if (apiKey.scope === "project") throw orgWideKeyRequired();
+    await requireOrgRole(apiKey.userId, apiKey.orgId);
     const { id } = await params;
     const [endpoint] = await db
       .select()

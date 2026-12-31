@@ -18,8 +18,100 @@ format regular:
 
 ## Unreleased
 
+### Protocol
+
+- Canonical JSON writes whole-number keys in string order, as the
+  specification always required: `"10"` comes before `"9"`. The encoder
+  used to write them in numeric order. This changes canonical bytes for
+  envelopes that hold such keys, for example in free-form claims. If the
+  two orders differ, a digest or signature made by the old encoder no
+  longer verifies and the envelope has to be sealed again. All other
+  envelopes keep their bytes. New fixture: `whole-number-keys.json`; no
+  existing fixture changed
+- The specification states the key order of `legacy-evidence-v1` signing
+  payloads, which stay as they were so old packages keep verifying
+
+### SDK
+
+- The MCP server runs from a built clone again: its bundle was missing
+  `@fileonchain/verify`, so `node packages/mcp/dist/index.js` stopped with
+  a module error at startup
+
+### Cloud
+
+- The `/api/v1` endpoints are described in OpenAPI 3.1 at `/openapi.json`,
+  linked from `/docs` and `llms.txt`. A test compares the description with
+  the route files on pull requests
+- A `/api/v1` request over a rate limit answers 429 with `code:
+  rate_limited` on every endpoint. Most of them answered 500 with no body
+- `PATCH /api/v1/sla` checks the role of the person behind an API key:
+  only organization owners and admins can change the tier and limits, and
+  project-scoped keys are refused. A key from any member was accepted
+  before. Signed-in owners and admins can use it too: their changes were
+  silently dropped
+- `PATCH /api/v1/retention` and creating, editing, disabling, or rotating
+  the secret of a webhook under `/api/v1/webhooks` have the same check:
+  the API key must belong to an organization owner or admin, and
+  project-scoped keys are refused. Any member's key was accepted before.
+  Reading them and redelivering a webhook still work with any
+  organization key
+- Webhooks are delivered to public `https://` addresses only. The host is
+  checked when the URL is saved, at every delivery, and on every redirect,
+  so a webhook can no longer reach internal addresses. Editing a webhook
+  now has the same URL rule as creating one; it used to accept any
+  `http://` URL. Deliveries to an `http://` URL saved that way fail until
+  it is changed. `307` and `308` redirects are followed, others count as a
+  failed attempt
+- Removing someone from an organization, or leaving it, revokes the
+  organization and project API keys they made there. Those keys kept
+  working before. Keys of people who were removed earlier are refused too
+- Removing someone from an organization, or leaving it, also ends their
+  project roles. A removed project lead could still change quotas and
+  members, rotate the project signer, and delete the project. A project
+  left without a lead goes to the organization's owner. A database
+  migration applies both rules to people who were removed earlier
+- Removing someone from a project revokes the API keys they made for it,
+  which kept sealing into the project before. A project API key can no
+  longer be created under an organization the project is not part of
+- A finished bulk export can be downloaded. `GET /api/v1/exports/{id}`
+  returns the `downloadToken` the download call needs, which nothing
+  returned before, and the archive now has valid TAR header checksums. A
+  project key starts, reads, lists, deletes, and downloads exports of its
+  own project only, and its agent run index lists that project's runs
+- The `/cloud/exports` page can download and delete exports. Download only
+  showed API instructions, and delete was always refused. Organization
+  owners and admins get the controls; other members see the list
+- Deleting an export removes the job as well as its archive, also through
+  `DELETE /api/v1/exports/{id}`. The job used to stay listed as ready with
+  nothing left to download. A download whose archive is gone answers 410
+
 ### Webapp
 
+- The status badge (`/api/badge`) and share card (`/api/og/verify`) connect
+  only to the addresses they checked. The host was resolved a second time
+  for the connection, so a DNS answer that changed in between could point
+  them at an internal address
+- Install snippets for the SDK, the verifier CLI, and the MCP server now
+  build from the repository. They used npm commands for packages that are
+  not on npm yet
+- The homepage hero is now a live 3D digest: type any text and the 256
+  sapphire blades of a turned seal redraw its real SHA-256, hashed in the
+  browser. The seal assembles as the page opens and comes apart in layers
+  as you scroll. Further down, the same pieces stream through a twisted
+  cable into the sheet, digest, signature, chain, and envelope of a pinned
+  pipeline story. Reduced motion, data saver, and browsers without WebGL2
+  keep the flat diagram, and three.js loads only after the page is idle
+- Section entrances on the homepage play again as you scroll to them
+- Three more free tools at `/tools`: a Merkle tree calculator with proof
+  checking, a JSON canonicalizer with SHA-256, and a CID decoder. All run
+  in the browser and send nothing out
+- Three new guides (why a checksum does not match, checking a backup, and
+  hash vs signature vs timestamp), two comparisons (Arweave and GitHub
+  artifact attestations), seven glossary terms, and an `/about` page
+- Every guide, comparison, glossary, and blog page is also available as
+  plain Markdown: add `.md` to its address
+- Blog posts link to related guides and posts, and `/upload-file` explains
+  what happens to a file before you sign
 - New `/guides`: six step-by-step guides on proving a file existed on a
   date, storing a file on a blockchain, checking evidence offline, reading
   a report, sealing a GitHub release, and timestamping many files at once

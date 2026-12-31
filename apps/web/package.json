@@ -72,6 +72,7 @@
     "shiki": "^4.4.3",
     "starknet": "^11.0.0",
     "tailwind-merge": "^3.6.0",
+    "three": "^0.188.0",
     "viem": "^2.53.1",
     "ws": "^8.21.0",
     "zustand": "^5.0.1"
@@ -81,6 +82,7 @@
     "@types/node": "^26.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.188.0",
     "@types/ws": "^8.18.1",
     "drizzle-kit": "^0.31.10",
     "eslint": "^10.0.0",

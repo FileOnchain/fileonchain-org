@@ -2,11 +2,12 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ACTIVE_FAMILIES } from "@fileonchain/sdk";
-import { BLOG_DIR, loadPosts } from "@/lib/blog/load";
-import { splitFrontmatter } from "@/lib/blog/parse";
+import { loadPosts } from "@/lib/blog/load";
 import { FAQ } from "@/lib/faq";
-import { loadAllLearnDocs, loadLearnBody } from "@/lib/learn/load";
+import { loadAllLearnDocs } from "@/lib/learn/load";
+import { loadLearnMarkdown, loadPostMarkdown } from "@/lib/markdown";
 import { familyAnswer, familyPath, familyTitle } from "@/lib/networks/pages";
+import { OPENAPI_PATH } from "@/lib/openapi";
 import { PUBLIC_PAGES, type PublicPageSection } from "@/lib/public-pages";
 import { siteConfig } from "@/lib/site";
 
@@ -52,15 +53,14 @@ const NOTES = [
   "- The protocol is application-neutral. AI-agent semantics live only in the Agent Evidence Profile.",
 ].join("\n");
 
-const absoluteLinks = (markdown: string): string =>
-  markdown.replace(/\]\(\/(?!\/)/g, `](${siteConfig.url}/`);
+const MARKDOWN_NOTE = `Every guide, comparison, glossary, and blog page is also served as plain Markdown: add \`.md\` to its address, for example ${siteConfig.url}/guides/prove-a-file-existed-on-a-date.md.`;
 
 const repoBlob = (file: string): string => `${siteConfig.repo}/blob/main/${file}`;
 
 export async function buildLlmsTxt(): Promise<string> {
   const posts = (await loadPosts()).filter((post) => !post.draft);
   const learnDocs = await loadAllLearnDocs();
-  const out: string[] = [`# ${siteConfig.name}`, "", `> ${SUMMARY}`, "", NOTES, ""];
+  const out: string[] = [`# ${siteConfig.name}`, "", `> ${SUMMARY}`, "", NOTES, "", MARKDOWN_NOTE, ""];
 
   for (const section of SECTIONS) {
     out.push(`## ${section}`, "");
@@ -77,6 +77,9 @@ export async function buildLlmsTxt(): Promise<string> {
     }
     if (section === "Specification and docs") {
       for (const doc of SPEC_DOCS) out.push(`- [${doc.title}](${repoBlob(doc.file)})`);
+      out.push(
+        `- [Cloud HTTP API (OpenAPI 3.1)](${siteConfig.url}${OPENAPI_PATH}): machine-readable description of the \`/api/v1\` endpoints: paths, parameters, request and response shapes, and authentication.`,
+      );
       out.push(`- [Source code, SDKs, verifier, and conformance fixtures](${siteConfig.repo})`);
     }
     out.push("");
@@ -102,7 +105,6 @@ export async function buildLlmsTxt(): Promise<string> {
 }
 
 export async function buildLlmsFullTxt(): Promise<string> {
-  const posts = (await loadPosts()).filter((post) => !post.draft);
   const out: string[] = [
     `# ${siteConfig.name}: full text`,
     "",
@@ -120,19 +122,8 @@ export async function buildLlmsFullTxt(): Promise<string> {
   for (const { q, a } of FAQ) out.push(`### ${q}`, "", a, "");
 
   const learnDocs = await loadAllLearnDocs();
-  for (const doc of learnDocs.filter((d) => d.kind !== "glossary")) {
-    out.push(
-      "---",
-      "",
-      `# ${doc.title}`,
-      "",
-      `URL: ${siteConfig.url}${doc.path} · Updated ${doc.updated}`,
-      "",
-      `> ${doc.answer}`,
-      "",
-      absoluteLinks(await loadLearnBody(doc)),
-      "",
-    );
+  for (const page of await loadLearnMarkdown()) {
+    if (!page.path.startsWith("/glossary/")) out.push("---", "", page.markdown);
   }
 
   out.push("---", "", "# Glossary", "");
@@ -148,21 +139,6 @@ export async function buildLlmsFullTxt(): Promise<string> {
     out.push("---", "", `<!-- ${doc.title}: ${repoBlob(doc.file)} -->`, "", body.trim(), "");
   }
 
-  for (const post of posts) {
-    const source = await readFile(path.join(BLOG_DIR, `${post.slug}.md`), "utf8");
-    const { body } = splitFrontmatter(source);
-    out.push(
-      "---",
-      "",
-      `# ${post.title}`,
-      "",
-      `URL: ${siteConfig.url}/blog/${post.slug} · Published ${post.date}${post.updated ? ` · Updated ${post.updated}` : ""} · ${post.author}`,
-      "",
-      `> ${post.description}`,
-      "",
-      absoluteLinks(body.trim()),
-      "",
-    );
-  }
+  for (const page of await loadPostMarkdown()) out.push("---", "", page.markdown);
   return out.join("\n");
 }

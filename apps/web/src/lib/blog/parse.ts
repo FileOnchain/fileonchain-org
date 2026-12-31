@@ -19,6 +19,7 @@
  *
  * Inline: `code`, [text](url), **bold**, *italic* / _italic_.
  */
+import { siteConfig } from "@/lib/site";
 
 export interface BlogFrontmatter {
   title: string;
@@ -52,7 +53,7 @@ export interface BlogPost extends BlogFrontmatter {
   readingMinutes: number;
 }
 
-export const DEFAULT_AUTHOR = "Marc-Aurèle Besner";
+export const DEFAULT_AUTHOR = siteConfig.author.name;
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

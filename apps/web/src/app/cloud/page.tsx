@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/layout/PageHeader";
+import PageJsonLd from "@/components/PageJsonLd";
 import { Card } from "@/components/ui/Card";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { CloudShell } from "@/components/cloud/CloudShell";
@@ -107,6 +108,7 @@ export default function CloudPage() {
   const enabled = isCloudEvidenceEnabled();
   return (
     <CloudShell enabled={enabled} surfaceLabel="The Cloud evidence surface">
+      <PageJsonLd path="/cloud" />
       <PageHeader
         className="mb-8"
         index="03"

@@ -5,11 +5,10 @@ import {
   MAX_ENVELOPE_BYTES,
   RemoteEnvelopeError,
   fetchRemoteEnvelope,
-  isForbiddenHostname,
-  isPublicAddress,
   resolveEnvelopeInput,
   verifyRemoteEnvelope,
 } from "@/lib/server/remote-envelope";
+import { isForbiddenHostname, isPublicAddress } from "@/lib/server/public-address";
 import { encodeEnvelopeParam } from "@/lib/verify/samples";
 
 /**
@@ -18,7 +17,8 @@ import { encodeEnvelopeParam } from "@/lib/verify/samples";
  * loopback targets are refused at every redirect hop, bodies are capped,
  * and the input parser only ever yields an http(s) URL or inline JSON.
  *
- * Fetches use IP-literal hosts so no DNS lookup happens in tests.
+ * Fetches are faked here; `remote-envelope-connection.test.ts` covers the
+ * real transport and its DNS check.
  */
 
 const fixturesDir = path.resolve(__dirname, "../../../packages/protocol/fixtures");
@@ -52,11 +52,18 @@ describe("public address fence", () => {
     "fd12::1",
     "::ffff:10.0.0.1",
     "::ffff:127.0.0.1",
+    "::ffff:7f00:1",
+    "fec0::1",
+    "ff02::1",
+    "64:ff9b::a9fe:a9fe",
+    "2001::1",
+    "2001:db8::1",
+    "2002:a9fe:a9fe::1",
   ])("rejects %s", (ip) => {
     expect(isPublicAddress(ip)).toBe(false);
   });
 
-  it.each(["93.184.216.34", "8.8.8.8", "172.32.0.1", "2606:2800:220:1:248:1893:25c8:1946"])(
+  it.each(["93.184.216.34", "8.8.8.8", "172.32.0.1", "2606:2800:220:1:248:1893:25c8:1946", "2001:4860:4860::8888"])(
     "accepts %s",
     (ip) => {
       expect(isPublicAddress(ip)).toBe(true);
@@ -105,6 +112,13 @@ describe("fetchRemoteEnvelope", () => {
     );
     await expectBadge(promise, "unreachable");
     expect(called).toBe(false);
+  });
+
+  it("refuses URLs with credentials", async () => {
+    await expectBadge(
+      fetchRemoteEnvelope(new URL("https://user:pass@93.184.216.34/e.json"), fakeFetch(() => new Response(fixture))),
+      "unreachable",
+    );
   });
 
   it("vets every redirect hop", async () => {

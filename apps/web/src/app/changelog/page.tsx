@@ -5,6 +5,7 @@ import { FiRss } from "react-icons/fi";
 import { PROTOCOL_VERSION } from "@fileonchain/sdk/protocol";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHeader } from "@/components/layout/PageHeader";
+import PageJsonLd from "@/components/PageJsonLd";
 import ChangelogRelease from "@/components/changelog/ChangelogRelease";
 import { loadChangelog } from "@/lib/changelog/load";
 import { pageMetadata } from "@/lib/seo";
@@ -43,6 +44,7 @@ const ChangelogPage = async () => {
   const { releases } = await loadChangelog();
   return (
     <PageShell size="default" padding="lg" atmosphere>
+      <PageJsonLd path="/changelog" type="CollectionPage" />
       <PageHeader
         className="mb-6"
         index="11"

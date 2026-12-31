@@ -31,6 +31,24 @@ smallest possible install.
 
 ## Install
 
+### Install from the repository
+
+The `@fileonchain/*` packages are not on npm yet. Build and pack them, then
+install all the tarballs in one npm command so the internal ranges resolve:
+
+```bash
+git clone https://github.com/FileOnchain/fileonchain-org
+cd fileonchain-org
+pnpm install
+pnpm --filter "@fileonchain/sdk..." build
+pnpm --filter "@fileonchain/sdk..." pack --pack-destination "$PWD/tarballs"
+
+# in your own project
+npm install ../fileonchain-org/tarballs/*.tgz
+```
+
+### From npm (once published)
+
 ```bash
 pnpm add @fileonchain/sdk
 # EVM chains additionally need:       pnpm add viem

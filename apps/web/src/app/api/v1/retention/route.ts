@@ -4,7 +4,8 @@ import {
   getEffectiveRetention,
   setRetentionPolicy,
 } from "@/lib/server/retention";
-import { HttpError } from "@/lib/server/http-error";
+import { HttpError, orgWideKeyRequired } from "@/lib/server/http-error";
+import { requireOrgRole } from "@/lib/server/organizations";
 import { requireOrgApiKey, type OrgApiKey } from "@/lib/server/evidence";
 import { asRouteError } from "@/lib/auth";
 import {
@@ -20,7 +21,10 @@ import {
  * days. Positive integer required; the `0` / negative case is rejected
  * with 400 so a bad client cannot disable expiry.
  *
- * Both endpoints require an org-scoped API key (`orgId != NULL`).
+ * Both endpoints require an org-scoped API key (`orgId != NULL`). Any
+ * member can mint one, so PATCH also checks that the key's owner is an
+ * owner or admin of the org, and refuses project keys: the window covers
+ * the whole org and decides when its evidence is deleted.
  */
 
 const asOrgApiKey = (row: NonNullable<Awaited<ReturnType<typeof authenticateApiKey>>>): OrgApiKey => ({
@@ -35,11 +39,11 @@ export async function GET(request: Request) {
   if (!isCloudEvidenceEnabled()) {
     return NextResponse.json(CLOUD_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey) {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey) {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     const orgId = requireOrgApiKey(asOrgApiKey(apiKey));
     const result = await getEffectiveRetention(orgId);
     return NextResponse.json(result);
@@ -52,12 +56,14 @@ export async function PATCH(request: Request) {
   if (!isCloudEvidenceEnabled()) {
     return NextResponse.json(CLOUD_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey) {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey) {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     const orgId = requireOrgApiKey(asOrgApiKey(apiKey));
+    if (apiKey.scope === "project") throw orgWideKeyRequired();
+    await requireOrgRole(apiKey.userId, orgId);
     const body = (await request.json().catch(() => null)) as { windowDays?: unknown } | null;
     const windowDays =
       typeof body?.windowDays === "number" ? Math.trunc(body.windowDays) : NaN;

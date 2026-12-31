@@ -3,8 +3,8 @@ title: FileOnChain vs Sigstore
 seo: FileOnChain vs Sigstore
 description: Sigstore signs software with short-lived keys tied to an identity. FileOnChain seals any artifact with claims and multi-network receipts. When to use each.
 answer: Use Sigstore to sign software. It ties each signature to an email or CI identity without long-lived keys, and package tools already understand it. Use FileOnChain when the subject is not a package, when the evidence needs claims and approvals, or when you want records on public blockchains.
-related: /guides/seal-a-github-release, /glossary/envelope-signature, /compare/fileonchain-vs-c2pa, /guides/verify-an-evidence-package-offline
-updated: 2026-12-23
+related: /compare/fileonchain-vs-github-artifact-attestations, /guides/seal-a-github-release, /glossary/envelope-signature, /compare/fileonchain-vs-c2pa, /guides/verify-an-evidence-package-offline
+updated: 2026-12-30
 ---
 
 ## Side by side

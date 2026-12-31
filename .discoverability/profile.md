@@ -1,6 +1,6 @@
 # Discoverability profile: fileonchain.org
 
-Updated 2026-12-28.
+Updated 2026-12-30.
 
 - **Purpose:** portable evidence for files and AI agent runs. Hash a file, sign it, record the hash on public networks, and let anyone verify it locally.
 - **Audience:** developers and teams shipping AI agents, release maintainers, people who need to show a file existed or has not changed, and the people who receive that evidence.
@@ -22,14 +22,19 @@ Updated 2026-12-28.
 
 | Pattern | Indexable | Count |
 | --- | --- | --- |
-| Static public pages | Yes | 21 |
-| `/guides/<slug>` | Yes | 6 |
-| `/compare/<slug>` | Yes | 6 |
-| `/glossary/<slug>` | Yes, terms with a body | 16 |
+| Static public pages | Yes | 26 |
+| `/guides/<slug>` | Yes | 9 |
+| `/compare/<slug>` | Yes | 8 |
+| `/glossary/<slug>` | Yes, terms with a body | 23 |
 | `/integrations/<family>` | Only with a network open for uploads | 3 of 12 |
 | `/blog/<slug>` | Yes | 19 |
+| `/<kind>/<slug>.md` | Canonical header names the HTML page | 59 |
 | `/dashboard`, `/login`, `/profile`, `/cloud/*` | No | |
+
+## Regression checks
+
+`.github/workflows/discoverability.yml` compares a production build with `.discoverability/baseline.json` on pull requests that touch the webapp, the packages, the docs, or the changelog. It covers every sitemap URL, robots.txt, `llms.txt`, and the feeds.
 
 ## Measurement
 
-GA4 is wired (`cta_click`, `evidence_verify`, `file_hash`, `cid_search`). No Search Console or Bing export was available, so every estimate in the roadmap is unmeasured.
+GA4 is wired (`cta_click`, `evidence_verify`, `file_hash`, `tool_use`, `cid_search`). No Search Console or Bing export was available, so every estimate in the roadmap is unmeasured.

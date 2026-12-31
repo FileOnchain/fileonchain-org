@@ -6,6 +6,8 @@ import { loadPosts } from "@/lib/blog/load";
 import { tokenizeInline } from "@/lib/blog/parse";
 import { loadAllLearnDocs, loadLearnDocs, resolveRelated } from "@/lib/learn/load";
 import { DESCRIPTION_MAX, blockText, parseLearnDoc, termsMentioned } from "@/lib/learn/parse";
+import { readNext } from "@/lib/blog/related";
+import { loadMarkdownPages } from "@/lib/markdown";
 import { buildLlmsFullTxt, buildLlmsTxt } from "@/lib/llms";
 import {
   chunksFor,
@@ -124,6 +126,19 @@ describe("network numbers", () => {
   });
 });
 
+describe("blog posts", () => {
+  it("each lead to four other pages that exist", async () => {
+    const [posts, docs] = [await loadPosts(), await loadAllLearnDocs()];
+    const known = new Set([...posts.map((p) => `/blog/${p.slug}`), ...docs.filter((d) => d.hasPage).map((d) => d.path)]);
+    for (const post of posts) {
+      const links = readNext(post, posts, docs).map((link) => link.href);
+      expect(new Set(links).size).toBe(4);
+      expect(links).not.toContain(`/blog/${post.slug}`);
+      expect(links.filter((href) => !known.has(href))).toEqual([]);
+    }
+  });
+});
+
 describe("sitemap and llms.txt", () => {
   it("lists every indexable page once, and no closed family", async () => {
     const urls = (await sitemap()).map((entry) => entry.url);
@@ -136,6 +151,19 @@ describe("sitemap and llms.txt", () => {
     for (const route of expected) expect(urls).toContain(`${siteConfig.url}${route}`);
     for (const family of CHAIN_FAMILIES.filter((f) => !isFamilyIndexable(f))) {
       expect(urls).not.toContain(`${siteConfig.url}${familyPath(family)}`);
+    }
+  });
+
+  it("serves every article, guide, comparison, and term as Markdown with absolute links", async () => {
+    const pages = await loadMarkdownPages();
+    const expected = [
+      ...(await loadAllLearnDocs()).filter((doc) => doc.hasPage).map((doc) => doc.path),
+      ...(await loadPosts()).filter((post) => !post.draft).map((post) => `/blog/${post.slug}`),
+    ];
+    expect(pages.map((page) => page.path).sort()).toEqual(expected.sort());
+    for (const { path: route, markdown } of pages) {
+      expect(markdown).toContain(`URL: ${siteConfig.url}${route}`);
+      expect(markdown).not.toMatch(/\]\(\/(?!\/)/);
     }
   });
 

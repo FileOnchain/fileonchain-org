@@ -7,6 +7,8 @@ const QUESTIONS = [
   { href: "/guides/store-a-file-on-chain", label: "How do I store a file on a blockchain?" },
   { href: "/guides/verify-an-evidence-package-offline", label: "Someone sent me an evidence file. How do I check it?" },
   { href: "/guides/seal-a-github-release", label: "How do I add evidence to a GitHub release?" },
+  { href: "/guides/hash-signature-or-timestamp", label: "Do I need a hash, a signature, or a timestamp?" },
+  { href: "/guides/why-a-sha-256-checksum-does-not-match", label: "Why does my file's checksum not match?" },
   { href: "/compare/fileonchain-vs-opentimestamps", label: "How is this different from OpenTimestamps?" },
   { href: "/compare/fileonchain-vs-ai-observability", label: "I already use LangSmith or Langfuse. Why this?" },
 ] as const;
@@ -34,7 +36,8 @@ const LearnLinks = () => (
     </ul>
     <p className="mt-5 text-sm text-muted">
       More in the <Link href="/guides" className={moreLink}>guides</Link>,{" "}
-      <Link href="/compare" className={moreLink}>comparisons</Link>, and{" "}
+      <Link href="/compare" className={moreLink}>comparisons</Link>,{" "}
+      <Link href="/tools" className={moreLink}>free tools</Link>, and{" "}
       <Link href="/glossary" className={moreLink}>glossary</Link>.
     </p>
   </section>
