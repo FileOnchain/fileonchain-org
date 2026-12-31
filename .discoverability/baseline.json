@@ -3,7 +3,7 @@
   "feeds": {
     "/blog/feed.xml": {
       "format": "rss",
-      "items": 18,
+      "items": 19,
       "ok": true
     },
     "/changelog/feed.xml": {
@@ -12,11 +12,11 @@
       "ok": true
     }
   },
-  "generatedAt": "2026-12-30T13:01:54Z",
+  "generatedAt": "2026-12-31T07:13:48Z",
   "llms": {
     "broken": [],
     "h1": true,
-    "links": 71
+    "links": 72
   },
   "pages": {
     "/": {
@@ -38,7 +38,7 @@
       "noindex": false,
       "status": 200,
       "title": "FileOnChain \u00b7 Seal Any File or Agent Run. Anyone Can Verify It.",
-      "words": 1777
+      "words": 1783
     },
     "/about": {
       "canonical": "https://fileonchain.org/about",
@@ -81,7 +81,7 @@
       "noindex": false,
       "status": 200,
       "title": "AI Agent Audit Trails Anyone Can Verify \u00b7 FileOnChain",
-      "words": 978
+      "words": 1021
     },
     "/blog": {
       "canonical": "https://fileonchain.org/blog",
@@ -103,7 +103,7 @@
       "noindex": false,
       "status": 200,
       "title": "Blog: Evidence, Signatures, Receipts \u00b7 FileOnChain",
-      "words": 829
+      "words": 867
     },
     "/blog/a-claimed-identity-stays-unknown": {
       "canonical": "https://fileonchain.org/blog/a-claimed-identity-stays-unknown",
@@ -125,7 +125,7 @@
       "noindex": false,
       "status": 200,
       "title": "A claimed identity stays unknown \u00b7 FileOnChain",
-      "words": 1669
+      "words": 1670
     },
     "/blog/a-digest-sees-canonical-json": {
       "canonical": "https://fileonchain.org/blog/a-digest-sees-canonical-json",
@@ -457,6 +457,28 @@
       "title": "The profile checks a short list \u00b7 FileOnChain",
       "words": 1655
     },
+    "/blog/the-summary-copies-the-document": {
+      "canonical": "https://fileonchain.org/blog/the-summary-copies-the-document",
+      "description": "The report summary copies subject, receipts, and signature counts from the document. A schema miss has no summary. The stored digest is copied as written.",
+      "h1": 1,
+      "jsonldErrors": [],
+      "jsonldTypes": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "ContactPoint",
+        "EntryPoint",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "Person",
+        "SearchAction",
+        "WebSite"
+      ],
+      "noindex": false,
+      "status": 200,
+      "title": "The summary copies the document \u00b7 FileOnChain",
+      "words": 1926
+    },
     "/blog/two-schemes-sign-one-string": {
       "canonical": "https://fileonchain.org/blog/two-schemes-sign-one-string",
       "description": "EIP-191 and ed25519 sign the same canonical string. The key and signature encodings differ, and a lenient ed25519 hex form fails the check.",
@@ -541,7 +563,7 @@
       "noindex": false,
       "status": 200,
       "title": "Changelog \u00b7 FileOnChain",
-      "words": 1723
+      "words": 2155
     },
     "/cloud": {
       "canonical": "https://fileonchain.org/cloud",
@@ -794,7 +816,7 @@
       "noindex": false,
       "status": 200,
       "title": "SDK Docs: Anchor Files and CIDs Onchain \u00b7 FileOnChain",
-      "words": 2103
+      "words": 2205
     },
     "/donations": {
       "canonical": "https://fileonchain.org/donations",
@@ -1570,7 +1592,7 @@
       "noindex": false,
       "status": 200,
       "title": "Supported Blockchains and Integrations \u00b7 FileOnChain",
-      "words": 1451
+      "words": 1481
     },
     "/integrations/evm": {
       "canonical": "https://fileonchain.org/integrations/evm",
@@ -1915,6 +1937,7 @@
       "/blog/the-bytes-can-stay-where-they-are",
       "/blog/the-parser-returns-the-payload-or-null",
       "/blog/the-profile-checks-a-short-list",
+      "/blog/the-summary-copies-the-document",
       "/blog/two-schemes-sign-one-string",
       "/blog/what-an-evidence-envelope-proves",
       "/cache",
