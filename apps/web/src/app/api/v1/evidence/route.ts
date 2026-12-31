@@ -20,7 +20,8 @@ import {
  * signature with the org's `service` signer (409 if none is active).
  *
  * `GET /api/v1/evidence?query=…&limit=…` — claim-level search across the
- * org's envelopes. Empty `query` returns the most recent 20.
+ * org's envelopes, or the project's with a project key. Empty `query`
+ * returns the most recent 20.
  *
  * Both endpoints require an org-scoped API key (`orgId != NULL`). Personal
  * keys get `403 org_scoped_key_required`.

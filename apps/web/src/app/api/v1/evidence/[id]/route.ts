@@ -14,7 +14,7 @@ import {
  * `GET /api/v1/evidence/:id` — fetch one sealed envelope by id. Returns
  * the canonical envelope JSON the row was stored with, plus the derived
  * envelope digest and metadata. 404 when the envelope is not in the
- * caller's org (no info leak across orgs).
+ * caller's org or, for a project key, its project (no info leak).
  */
 
 const asOrgApiKey = (row: NonNullable<Awaited<ReturnType<typeof authenticateApiKey>>>): OrgApiKey => ({

@@ -99,6 +99,10 @@ format regular:
   nothing left to download
 - A bulk export with no project covers the whole organization, envelopes
   of its projects included. It used to leave those out
+- A project API key reads, searches, and verifies by id its own project's
+  envelopes only, and `GET /api/v1/agent-runs/{runId}` lists only those. It
+  could reach every envelope of the organization before. To read across
+  projects, use an organization key
 
 ### Webapp
 
