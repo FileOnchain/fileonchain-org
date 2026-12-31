@@ -43,11 +43,11 @@ export async function POST(request: Request) {
   if (!isCloudExportsEnabled()) {
     return NextResponse.json(CLOUD_EXPORTS_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey || !apiKey.orgId) {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey || !apiKey.orgId) {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     const body = (await request.json().catch(() => null)) as {
       project?: unknown;
       projectId?: unknown;
@@ -100,11 +100,11 @@ export async function GET(request: Request) {
   if (!isCloudExportsEnabled()) {
     return NextResponse.json(CLOUD_EXPORTS_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey || !apiKey.orgId) {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey || !apiKey.orgId) {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     const url = new URL(request.url);
     const limit = Number(url.searchParams.get("limit") ?? "20");
     const rows = await listExportJobs(apiKey.orgId, {

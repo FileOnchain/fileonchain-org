@@ -39,11 +39,11 @@ export async function GET(request: Request) {
   if (!isCloudEvidenceEnabled()) {
     return NextResponse.json(CLOUD_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey) {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey) {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     const orgId = requireOrgApiKey(asOrgApiKey(apiKey));
     const result = await getEffectiveRetention(orgId);
     return NextResponse.json(result);
@@ -56,11 +56,11 @@ export async function PATCH(request: Request) {
   if (!isCloudEvidenceEnabled()) {
     return NextResponse.json(CLOUD_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey) {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey) {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     const orgId = requireOrgApiKey(asOrgApiKey(apiKey));
     if (apiKey.scope === "project") throw orgWideKeyRequired();
     await requireOrgRole(apiKey.userId, orgId);

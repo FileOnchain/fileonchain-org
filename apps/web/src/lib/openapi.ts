@@ -120,12 +120,15 @@ const BAD_KEY = error("Missing, invalid, or revoked API key.");
 const ORG_KEY_REQUIRED = error("The key is personal; this endpoint needs an organization or project key (`org_scoped_key_required`).");
 const BAD_ORG_KEY = error("Missing, invalid, or revoked API key, or a personal key where an organization or project key is needed.");
 const RATE_LIMITED = error("Rate limit exceeded (`rate_limited`).");
+const QUOTA_OR_RATE_LIMITED = error(
+  "Rate limit exceeded (`rate_limited`), or the project's monthly envelope quota is used up (`project_quota_exceeded`).",
+);
 /** Org-wide settings: any member can create a key, so the owner's role is checked too. */
 const ADMIN_KEY_REQUIRED = error(
   "A project key, or a key whose owner is not an organization owner or admin.",
 );
 const ORG_NOT_FOUND = error("Organization not found.");
-const INTERNAL = error("Unexpected server error. On most endpoints this is also the answer when a rate limit is exceeded.");
+const INTERNAL = error("Unexpected server error.");
 
 const disabled = (surface: string): Json => error(`${surface} is not enabled on this deployment (\`not_implemented\`).`);
 const EVIDENCE_OFF = disabled("The Cloud evidence surface");
@@ -144,10 +147,17 @@ interface Operation {
   responses: Record<string, Json>;
 }
 
-/** Every handler can fail unexpectedly, so 500 is added here once. */
+/**
+ * Every handler can fail unexpectedly, and every API key check is rate
+ * limited first, so 500 and 429 are added here once.
+ */
 const op = (operation: Operation): Operation => ({
   ...operation,
-  responses: { "500": INTERNAL, ...operation.responses },
+  responses: {
+    "500": INTERNAL,
+    ...(operation.security.some((scheme) => "apiKey" in scheme) && { "429": RATE_LIMITED }),
+    ...operation.responses,
+  },
 });
 
 const SERVER_SIGN_PARAMS: Json[] = [
@@ -258,7 +268,7 @@ const paths: Record<string, Record<string, Operation>> = {
         "403": ORG_KEY_REQUIRED,
         "404": error("Project not found."),
         "409": error("Server signing was requested but there is no active Cloud signer."),
-        "429": error("The project's monthly envelope quota is used up (`project_quota_exceeded`)."),
+        "429": QUOTA_OR_RATE_LIMITED,
         "503": EVIDENCE_OFF,
       },
     }),
@@ -345,7 +355,7 @@ const paths: Record<string, Record<string, Operation>> = {
         "401": BAD_KEY,
         "403": ORG_KEY_REQUIRED,
         "409": error("Already recorded, or server signing was requested with no active Cloud signer."),
-        "429": error("The project's monthly envelope quota is used up (`project_quota_exceeded`)."),
+        "429": QUOTA_OR_RATE_LIMITED,
         "503": EVIDENCE_OFF,
       },
     }),
@@ -682,7 +692,6 @@ const paths: Record<string, Record<string, Operation>> = {
         "401": error("No valid API key or session."),
         "403": error("Your role in the organization does not allow this."),
         "404": error("Organization not found."),
-        "429": RATE_LIMITED,
         "503": COMPLIANCE_OFF,
       },
     }),
@@ -724,7 +733,6 @@ const paths: Record<string, Record<string, Operation>> = {
         "401": error("No valid API key or session."),
         "403": error("Your role in the organization does not allow this."),
         "404": error("Report or organization not found."),
-        "429": RATE_LIMITED,
         "503": COMPLIANCE_OFF,
       },
     }),
@@ -742,7 +750,6 @@ const paths: Record<string, Record<string, Operation>> = {
         "401": error("No valid API key or session."),
         "403": error("Your role in the organization does not allow this."),
         "404": error("Organization not found."),
-        "429": RATE_LIMITED,
         "503": COMPLIANCE_OFF,
       },
     }),
@@ -777,7 +784,6 @@ const paths: Record<string, Record<string, Operation>> = {
         "401": error("No valid API key or session."),
         "403": error("A project key, or not an owner or admin of the organization."),
         "404": ORG_NOT_FOUND,
-        "429": RATE_LIMITED,
         "503": COMPLIANCE_OFF,
       },
     }),
@@ -1085,7 +1091,7 @@ const DESCRIPTION = [
   "",
   "Each Cloud feature can be switched off on a deployment, and then answers 503 with `code: not_implemented`.",
   "",
-  "Requests are rate limited per key and per IP address. The compliance endpoints answer 429 when a limit is exceeded; the other endpoints currently answer 500.",
+  "Requests are rate limited per key and per IP address. Limits are counted per minute, and a request over a limit answers 429 with `code: rate_limited`.",
 ].join("\n");
 
 export const buildOpenApiDocument = () => ({
