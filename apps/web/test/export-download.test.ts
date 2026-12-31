@@ -181,6 +181,28 @@ describe("export creation", () => {
     expect(lastQuery("insert")?.params).toContain("ready");
   });
 
+  it.each([
+    ["the whole org for an org key naming no project", ORG_KEY, {}, null],
+    ["one project for an org key naming it", ORG_KEY, { project: "project-1" }, "project-1"],
+    ["its own project for a project key", projectKey("project-1"), {}, "project-1"],
+  ])("covers %s", async (_name, key, body, projectId) => {
+    state.apiKey = key;
+    await post(body);
+    const counted = lastQuery("insert")!;
+    state.job.projectId = projectId;
+    await (await fetchArchive("token-1")).arrayBuffer();
+    const read = lastQuery('select "id", "envelope"')!;
+    for (const query of [counted, read]) {
+      if (projectId) {
+        expect(query.sql).toContain('"evidence_envelope"."project_id" =');
+        expect(query.params).toContain(projectId);
+      } else {
+        // No condition on the project column, not even `is null`.
+        expect(query.sql).not.toContain('"evidence_envelope"."project_id"');
+      }
+    }
+  });
+
   it("applies signerIds to the count and to the archive", async () => {
     const signerIds = ["did:key:a", "did:key:b"];
     await post({ filter: { signerIds } });

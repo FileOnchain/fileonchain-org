@@ -429,7 +429,7 @@ const paths: Record<string, Record<string, Operation>> = {
       operationId: "createExport",
       summary: "Create a bulk export of envelopes",
       description:
-        "The export is ready at once and covers the envelopes that exist at the time of the request. A project key exports its own project, whether or not the body names it.",
+        "The export is ready at once and covers the envelopes that exist at the time of the request: the named project's, or with no project every envelope of the organization, those of its projects included. A project key exports its own project, whether or not the body names it.",
       security: API_KEY,
       requestBody: body(
         object(
