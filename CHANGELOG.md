@@ -63,6 +63,11 @@ format regular:
 - Removing someone from an organization, or leaving it, revokes the
   organization and project API keys they made there. Those keys kept
   working before. Keys of people who were removed earlier are refused too
+- A finished bulk export can be downloaded. `GET /api/v1/exports/{id}`
+  returns the `downloadToken` the download call needs, which nothing
+  returned before, and the archive now has valid TAR header checksums. A
+  project key starts, reads, lists, deletes, and downloads exports of its
+  own project only, and its agent run index lists that project's runs
 
 ### Webapp
 

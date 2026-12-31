@@ -418,6 +418,7 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Exports"],
       operationId: "createExport",
       summary: "Start a bulk export of envelopes",
+      description: "A project key exports its own project, whether or not the body names it.",
       security: API_KEY,
       requestBody: body(
         object(
@@ -442,6 +443,7 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Exports"],
       operationId: "listExports",
       summary: "List recent export jobs",
+      description: "A project key lists its own project's jobs only.",
       security: API_KEY,
       parameters: [queryParam("limit", "Maximum number of jobs.", { type: "integer", minimum: 1, maximum: 100, default: 20 })],
       responses: {
@@ -456,10 +458,19 @@ const paths: Record<string, Record<string, Operation>> = {
       tags: ["Exports"],
       operationId: "getExport",
       summary: "Read one export job",
+      description:
+        "While the job is ready and unexpired, `downloadToken` holds the token for the download call. A project key reads its own project's jobs only.",
       security: API_KEY,
       parameters: [pathParam("id", "Export job id.")],
       responses: {
-        "200": json("The job.", object({ job: ref("ExportJob") })),
+        "200": json(
+          "The job.",
+          object({
+            job: {
+              allOf: [ref("ExportJob"), object({ downloadToken: nullable(string) })],
+            },
+          }),
+        ),
         "401": BAD_ORG_KEY,
         "404": error("Export not found."),
         "503": EXPORTS_OFF,
@@ -485,11 +496,11 @@ const paths: Record<string, Record<string, Operation>> = {
       operationId: "downloadExport",
       summary: "Download a finished export as a TAR archive",
       description:
-        "Needs the job's download token as well as the key. No endpoint returns that token yet, so this call cannot currently be completed over the API.",
+        "Needs the job's download token as well as the key: read `downloadToken` from `GET /api/v1/exports/{id}` once the job is ready.",
       security: API_KEY,
       parameters: [
         pathParam("id", "Export job id."),
-        queryParam("token", "The job's download token.", string, true),
+        queryParam("token", "The job's `downloadToken`.", string, true),
       ],
       responses: {
         "200": {
