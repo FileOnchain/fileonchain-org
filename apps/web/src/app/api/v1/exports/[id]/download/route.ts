@@ -30,11 +30,11 @@ export async function GET(
   if (!isCloudExportsEnabled()) {
     return NextResponse.json(CLOUD_EXPORTS_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey || !apiKey.orgId) {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey || !apiKey.orgId) {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     const url = new URL(request.url);
     const token = url.searchParams.get("token") ?? "";
     if (!isNonEmptyString(token)) {

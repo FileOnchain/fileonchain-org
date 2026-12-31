@@ -29,11 +29,11 @@ export async function GET(
   if (!isCloudExportsEnabled()) {
     return NextResponse.json(CLOUD_EXPORTS_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey || !apiKey.orgId) {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey || !apiKey.orgId) {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     const { id } = await params;
     const row = await getExportJob(apiKey.orgId, id);
     return NextResponse.json({
@@ -65,11 +65,11 @@ export async function DELETE(
   if (!isCloudExportsEnabled()) {
     return NextResponse.json(CLOUD_EXPORTS_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey || !apiKey.orgId) {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey || !apiKey.orgId) {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     const { id } = await params;
     const row = await getExportJob(apiKey.orgId, id);
     if (row.status === "pending" || row.status === "building") {

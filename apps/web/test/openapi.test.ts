@@ -105,7 +105,10 @@ describe("openapi.json matches the /api/v1 route files", () => {
     expect(Object.keys(op.responses)).toEqual(expect.arrayContaining(sorted(statuses)));
 
     const schemes: string[] = [];
-    if (handler.source.includes("authenticateApiKey(")) schemes.push("apiKey");
+    if (handler.source.includes("authenticateApiKey(")) {
+      schemes.push("apiKey");
+      expect(op.responses).toHaveProperty("429");
+    }
     if (handler.source.includes("requireUser(")) schemes.push("sessionCookie");
     expect(sorted(op.security.flatMap(Object.keys))).toEqual(sorted(schemes));
     if (schemes.length) expect(op.responses).toHaveProperty("401");

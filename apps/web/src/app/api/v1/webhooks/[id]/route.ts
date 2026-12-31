@@ -55,11 +55,11 @@ export async function GET(
   if (!isCloudWebhooksEnabled()) {
     return NextResponse.json(CLOUD_WEBHOOKS_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey || !apiKey.orgId || apiKey.scope === "personal") {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey || !apiKey.orgId || apiKey.scope === "personal") {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     const { id } = await params;
     const endpoint = await getEndpointOrThrow(apiKey, id);
     const events = await listEvents(endpoint.id);
@@ -86,11 +86,11 @@ export async function PATCH(
   if (!isCloudWebhooksEnabled()) {
     return NextResponse.json(CLOUD_WEBHOOKS_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey || !apiKey.orgId || apiKey.scope === "personal") {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey || !apiKey.orgId || apiKey.scope === "personal") {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     if (apiKey.scope === "project") throw orgWideKeyRequired();
     await requireOrgRole(apiKey.userId, apiKey.orgId);
     const { id } = await params;
@@ -170,11 +170,11 @@ export async function DELETE(
   if (!isCloudWebhooksEnabled()) {
     return NextResponse.json(CLOUD_WEBHOOKS_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey || !apiKey.orgId || apiKey.scope === "personal") {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey || !apiKey.orgId || apiKey.scope === "personal") {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     if (apiKey.scope === "project") throw orgWideKeyRequired();
     await requireOrgRole(apiKey.userId, apiKey.orgId);
     const { id } = await params;
