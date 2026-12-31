@@ -69,11 +69,25 @@ format regular:
 - Removing someone from an organization, or leaving it, revokes the
   organization and project API keys they made there. Those keys kept
   working before. Keys of people who were removed earlier are refused too
+- Removing someone from an organization, or leaving it, also ends their
+  project roles. A removed project lead could still change quotas and
+  members, rotate the project signer, and delete the project. A project
+  left without a lead goes to the organization's owner. A database
+  migration applies both rules to people who were removed earlier
+- Removing someone from a project revokes the API keys they made for it,
+  which kept sealing into the project before. A project API key can no
+  longer be created under an organization the project is not part of
 - A finished bulk export can be downloaded. `GET /api/v1/exports/{id}`
   returns the `downloadToken` the download call needs, which nothing
   returned before, and the archive now has valid TAR header checksums. A
   project key starts, reads, lists, deletes, and downloads exports of its
   own project only, and its agent run index lists that project's runs
+- The `/cloud/exports` page can download and delete exports. Download only
+  showed API instructions, and delete was always refused. Organization
+  owners and admins get the controls; other members see the list
+- Deleting an export removes the job as well as its archive, also through
+  `DELETE /api/v1/exports/{id}`. The job used to stay listed as ready with
+  nothing left to download. A download whose archive is gone answers 410
 
 ### Webapp
 

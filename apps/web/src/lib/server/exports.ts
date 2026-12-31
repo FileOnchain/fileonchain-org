@@ -2,8 +2,9 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { and, desc, eq, inArray, isNotNull, isNull, lte, sql } from "drizzle-orm";
 import { mkdir, rm, stat } from "node:fs/promises";
-import { createWriteStream } from "node:fs";
+import { createReadStream, createWriteStream } from "node:fs";
 import { join } from "node:path";
+import { Readable } from "node:stream";
 import { tmpdir } from "node:os";
 import {
   db,
@@ -296,7 +297,7 @@ export const buildExportJob = async (
   const finalSize = fileStat.size ?? byteSize;
   const downloadToken = randomBytes(24).toString("base64url");
 
-  await db
+  const finished = await db
     .update(exportJobs)
     .set({
       status: "ready",
@@ -306,7 +307,14 @@ export const buildExportJob = async (
       byteSize: finalSize,
       completedAt: new Date(),
     })
-    .where(eq(exportJobs.id, jobId));
+    .where(eq(exportJobs.id, jobId))
+    .returning({ id: exportJobs.id });
+  if (finished.length === 0) {
+    // The job was deleted during the build: no row points at the archive,
+    // so neither a delete nor the sweep would ever remove it.
+    await rm(filePath, { force: true });
+    return { envelopeCount, byteSize: finalSize };
+  }
 
   await logActivity(job.requestedByUserId, "export_completed", {
     exportId: jobId,
@@ -332,6 +340,14 @@ export const authorizeDownload = async (
   if (row.downloadToken !== token) {
     throw new HttpError(403, "Invalid download token", "forbidden");
   }
+  await requireDownloadable(row);
+  return row;
+};
+
+/** Refuse a job whose archive cannot be downloaded (any more). */
+const requireDownloadable = async (
+  row: typeof exportJobs.$inferSelect,
+): Promise<void> => {
   if (row.status === "expired") {
     throw new HttpError(410, "Export expired", "not_found");
   }
@@ -346,25 +362,68 @@ export const authorizeDownload = async (
       .where(eq(exportJobs.id, row.id));
     throw new HttpError(410, "Export expired", "not_found");
   }
+};
+
+/** The job for a signed-in download from the dashboard. The caller checks
+ *  the organization role, which stands in for the download token. */
+export const getDownloadableExport = async (
+  orgId: string,
+  jobId: string,
+): Promise<typeof exportJobs.$inferSelect> => {
+  const row = await getExportJob(orgId, jobId, null);
+  await requireDownloadable(row);
   return row;
 };
 
-/** Best-effort delete of a job + its file. Used by the per-row DELETE
- *  route. The filesystem delete is idempotent — a missing file is
- *  fine. (The sweep uses the batched `purgeExportJobsBatch` below.) */
-export const purgeExportJob = async (
+/** Response headers for a job's archive. 410 when the file is gone, so the
+ *  caller gets an error instead of a download that breaks off. */
+export const archiveHeaders = async (
+  row: typeof exportJobs.$inferSelect,
+): Promise<Record<string, string>> => {
+  const file = row.filePath
+    ? await stat(row.filePath).catch(() => null)
+    : null;
+  if (!file) {
+    throw new HttpError(
+      410,
+      "The export archive is no longer available. Start a new export.",
+      "not_found",
+    );
+  }
+  return {
+    "content-type": "application/x-tar",
+    "content-length": String(file.size),
+    "content-disposition": `attachment; filename="evidence-export-${row.id}.tar"`,
+  };
+};
+
+/** Stream a job's archive from disk and record the download. */
+export const streamArchive = async (
+  row: typeof exportJobs.$inferSelect,
+  userId: string,
+): Promise<Response> => {
+  const headers = await archiveHeaders(row);
+  await logActivity(userId, "export_downloaded", { exportId: row.id });
+  const body = Readable.toWeb(createReadStream(row.filePath!));
+  return new Response(body as ReadableStream<Uint8Array>, { headers });
+};
+
+/** Delete a job and its archive, in any status. A build still running
+ *  notices the missing row when it finishes and removes its own file. */
+export const deleteExportJob = async (
+  orgId: string,
   jobId: string,
-): Promise<{ removedFile: boolean }> => {
-  const [row] = await db
-    .select({ filePath: exportJobs.filePath })
-    .from(exportJobs)
-    .where(eq(exportJobs.id, jobId))
-    .limit(1);
-  if (!row?.filePath) return { removedFile: false };
-  await rm(row.filePath, { force: true }).catch(() => {
-    // ignore — file may already be gone.
+  keyProjectId: string | null,
+): Promise<void> => {
+  const job = await getExportJob(orgId, jobId, keyProjectId);
+  const [deleted] = await db
+    .delete(exportJobs)
+    .where(eq(exportJobs.id, job.id))
+    .returning({ filePath: exportJobs.filePath });
+  if (!deleted?.filePath) return;
+  await rm(deleted.filePath, { force: true }).catch(() => {
+    // ignore: the temp directory is not kept forever anyway.
   });
-  return { removedFile: true };
 };
 
 /** Batched purge for the sweep's per-tick workload. Reads every

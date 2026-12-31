@@ -166,7 +166,9 @@ They are *additive* — none of the existing surfaces change.
   reaches only its own project's exports. Jobs expire 24h after they
   are requested; the daily `/api/cron/exports-sweep` cleans up rows
   + files past expiry. v1 routes at `/api/v1/exports*` + dashboard at
-  `/cloud/exports`.
+  `/cloud/exports`. The dashboard downloads and deletes through its own
+  session routes, `/api/organizations/:id/exports*` (owner/admin, no
+  token); plain members see the list without controls.
 
 - **Compliance reports + SLAs** — gated on
   `FILEONCHAIN_CLOUD_COMPLIANCE_ENABLED`. New `org_sla` table
@@ -237,8 +239,10 @@ POST   /api/organizations/:id/webhooks/:webhookId/rotate_secret   new secret, by
 POST   /api/v1/exports                              start a build
 GET    /api/v1/exports                              list recent
 GET    /api/v1/exports/:id                          status
-DELETE /api/v1/exports/:id                          cancel / purge
+DELETE /api/v1/exports/:id                          delete the job + its archive
 GET    /api/v1/exports/:id/download?token=…         stream the TAR
+DELETE /api/organizations/:id/exports/:exportId     delete, by session (dashboard)
+GET    /api/organizations/:id/exports/:exportId/download   stream the TAR, by session
 
 # Compliance flag
 GET    /api/v1/compliance-reports                   list recent reports
@@ -285,7 +289,10 @@ Using Cloud changes *who does the work*, not *what the evidence is*:
   with a server-side encryption key.
 - Organization and project API keys work only while the person who made
   them is a member of the organization. Removing a member, or leaving,
-  revokes them; personal keys are not affected.
+  revokes them; personal keys are not affected. Project keys also need
+  membership of the project, and removing someone from it revokes theirs.
+- Project roles end with the organization membership. If that leaves a
+  project without a lead, the organization's owner becomes its lead.
 - Account data (auth identities, wallets, credit ledger, activity
   logs, job records) lives in FileOnChain's database and is not part
   of any envelope unless you put it in claims.
