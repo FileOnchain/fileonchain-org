@@ -1,6 +1,6 @@
 # Discoverability profile: fileonchain.org
 
-Updated 2026-12-30.
+Updated 2026-12-31.
 
 - **Purpose:** portable evidence for files and AI agent runs. Hash a file, sign it, record the hash on public networks, and let anyone verify it locally.
 - **Audience:** developers and teams shipping AI agents, release maintainers, people who need to show a file existed or has not changed, and the people who receive that evidence.
@@ -27,8 +27,8 @@ Updated 2026-12-30.
 | `/compare/<slug>` | Yes | 8 |
 | `/glossary/<slug>` | Yes, terms with a body | 23 |
 | `/integrations/<family>` | Only with a network open for uploads | 3 of 12 |
-| `/blog/<slug>` | Yes | 19 |
-| `/<kind>/<slug>.md` | Canonical header names the HTML page | 59 |
+| `/blog/<slug>` | Yes | 20 |
+| `/<kind>/<slug>.md` | Canonical header names the HTML page | 60 |
 | `/dashboard`, `/login`, `/profile`, `/cloud/*` | No | |
 
 ## Regression checks
