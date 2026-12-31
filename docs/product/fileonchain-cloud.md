@@ -103,7 +103,8 @@ endpoint in this group.
   search, `GET /api/v1/agent-runs/:runId`, and `POST /api/v1/verify` with
   an `envelopeId` cover the whole org for an org key, and only the key's
   project for a project key. Anything outside answers 404, like a missing
-  envelope or run.
+  envelope or run. Webhooks and compliance reports cover every project,
+  so their `/api/v1` routes refuse a project key with a 403.
 - **Retention** — `GET /api/v1/retention` returns the effective
   window for the org; `PATCH /api/v1/retention` upserts (org-scoped API
   key of an org owner or admin; project keys are refused). The dashboard editor at `apps/web/src/app/cloud/retention`
@@ -150,7 +151,8 @@ They are *additive* — none of the existing surfaces change.
   `/api/v1/webhooks*` + dashboard at `/cloud/webhooks`. An endpoint
   receives events from the whole org, so creating, editing, disabling,
   and rotating need the org-scoped key of an org owner or admin; project
-  keys are refused. Reads and redelivery work with any org key. The
+  keys are refused by every `/api/v1/webhooks*` route. Reads and
+  redelivery work with any org key. The
   dashboard creates, rotates, and disables through its own session routes,
   `/api/organizations/:id/webhooks*` (owner/admin); plain members see the
   list without controls.
@@ -229,7 +231,7 @@ DELETE /api/projects/:id/members/:userId            remove
 POST   /api/projects/:id/signer                     generate / rotate / revoke the project's service key
 POST   /api/v1/evidence?server_sign_project=1       project-attributed envelope sealing
 
-# Webhooks flag (writes except redeliver: org owner/admin, no project keys)
+# Webhooks flag (no project keys; writes except redeliver: org owner/admin)
 GET    /api/v1/webhooks                             list endpoints
 POST   /api/v1/webhooks                             create (returns signing secret once)
 GET    /api/v1/webhooks/:id                         read
@@ -252,7 +254,7 @@ DELETE /api/organizations/:id/exports/:exportId     delete, by session (dashboar
 GET    /api/organizations/:id/exports/:exportId/download   stream the TAR, by session
 
 # Compliance flag
-GET    /api/v1/compliance-reports                   list recent reports
+GET    /api/v1/compliance-reports                   list recent reports (no project keys, also for /:id)
 POST   /api/v1/compliance-reports                   on-demand generation
 GET    /api/v1/compliance-reports/:id               fetch the signed envelope
 GET    /api/v1/sla                                  current tier + limits

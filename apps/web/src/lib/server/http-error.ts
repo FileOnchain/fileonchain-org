@@ -66,7 +66,7 @@ export const orgWideKeyRequired = (): HttpError =>
   httpError(
     403,
     "forbidden",
-    "A project-scoped API key cannot change organization-wide settings",
+    "A project-scoped API key cannot use organization-wide settings or data",
   );
 
 export class HttpError extends Error {

@@ -34,6 +34,7 @@ export async function GET(request: Request, { params }: Params) {
     if (!apiKey || !apiKey.orgId || apiKey.scope === "personal") {
       return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
     }
+    if (apiKey.scope === "project") throw orgWideKeyRequired();
     const { id } = await params;
     return NextResponse.json({ endpoint: await getWebhook(apiKey.orgId, id) });
   } catch (error) {

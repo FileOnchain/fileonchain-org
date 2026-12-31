@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { authenticateApiKey } from "@/lib/server/api-keys";
 import { asRouteError, requireUser } from "@/lib/auth";
-import { HttpError } from "@/lib/server/http-error";
+import { HttpError, orgWideKeyRequired } from "@/lib/server/http-error";
 import {
   CLOUD_COMPLIANCE_DISABLED_BODY,
   isCloudComplianceEnabled,
@@ -14,7 +14,8 @@ import { logActivity } from "@/lib/server/activity";
  * `GET /api/v1/compliance-reports/[id]` — return the canonical
  * envelope JSON of a single report. Two modes:
  *
- *   - API key (org/project scope) — returns the report immediately
+ *   - API key (org scope)         — returns the report immediately;
+ *                                  project keys are refused
  *   - Session                    — looks up a membership-derived org
  *                                  and returns the report (used by
  *                                  /cloud/compliance). The session
@@ -32,6 +33,8 @@ export async function GET(
   try {
     const { id } = await params;
     const apiKey = await authenticateApiKey(request);
+    // A report covers the whole org, every project included.
+    if (apiKey?.scope === "project") throw orgWideKeyRequired();
     let orgId: string | null = apiKey?.orgId ?? null;
     let actingUserId: string | null = apiKey?.userId ?? null;
     if (!orgId) {

@@ -3,6 +3,7 @@ import { and, desc, eq } from "drizzle-orm";
 import { db, webhookDeliveries, webhookEndpoints } from "@/lib/db";
 import { authenticateApiKey } from "@/lib/server/api-keys";
 import { asRouteError } from "@/lib/auth";
+import { orgWideKeyRequired } from "@/lib/server/http-error";
 import {
   CLOUD_WEBHOOKS_DISABLED_BODY,
   isCloudWebhooksEnabled,
@@ -27,6 +28,7 @@ export async function GET(
     if (!apiKey || !apiKey.orgId || apiKey.scope === "personal") {
       return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
     }
+    if (apiKey.scope === "project") throw orgWideKeyRequired();
     const { id } = await params;
     const [endpoint] = await db
       .select({ id: webhookEndpoints.id })

@@ -20,10 +20,11 @@ import {
  * Auth: org-scoped API key (`scope = "org"`). The Cloud never lets a
  * personal key talk to webhook config.
  *
- * An endpoint receives events from the whole org, so every change to one
- * (create here; edit, delete, and rotate in the sibling routes) needs a
- * key whose owner is an org owner or admin, and refuses project keys.
- * Any org key may read endpoints and redeliver to an existing one.
+ * An endpoint receives events from the whole org, so project keys are
+ * refused by every webhook route. Every change to an endpoint (create
+ * here; edit, delete, and rotate in the sibling routes) also needs a key
+ * whose owner is an org owner or admin. Any org key may read endpoints and
+ * redeliver to an existing one.
  */
 
 export async function GET(request: Request) {
@@ -35,6 +36,7 @@ export async function GET(request: Request) {
     if (!apiKey || !apiKey.orgId || apiKey.scope === "personal") {
       return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
     }
+    if (apiKey.scope === "project") throw orgWideKeyRequired();
     const endpoints = await listWebhooks(apiKey.orgId);
     return NextResponse.json({ endpoints });
   } catch (error) {
