@@ -70,6 +70,12 @@ format regular:
   returned before, and the archive now has valid TAR header checksums. A
   project key starts, reads, lists, deletes, and downloads exports of its
   own project only, and its agent run index lists that project's runs
+- Bulk exports no longer depend on the server's temp directory. The
+  archive is built from the database while it is downloaded, so
+  `POST /api/v1/exports` answers `ready` instead of `pending`, and
+  `byteSize` is `null` until a first complete download. The `signerIds`
+  filter is applied (it was accepted and ignored), an invalid filter
+  answers 400, and deleting an export removes it
 
 ### Webapp
 

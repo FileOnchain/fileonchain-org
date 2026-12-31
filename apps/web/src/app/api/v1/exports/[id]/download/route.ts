@@ -1,12 +1,11 @@
 import { NextResponse } from "next/server";
-import { createReadStream } from "node:fs";
 import { authenticateApiKey } from "@/lib/server/api-keys";
 import { asRouteError } from "@/lib/auth";
 import {
   CLOUD_EXPORTS_DISABLED_BODY,
   isCloudExportsEnabled,
 } from "@/lib/server/cloud-feature";
-import { authorizeDownload } from "@/lib/server/exports";
+import { authorizeDownload, streamExportArchive } from "@/lib/server/exports";
 import { logActivity } from "@/lib/server/activity";
 
 /**
@@ -15,10 +14,13 @@ import { logActivity } from "@/lib/server/activity";
  * token in the query string, read from `GET /api/v1/exports/[id]` once
  * the job is ready.
  *
- * Streaming uses Node `Readable.from` over a `createReadStream` so the
- * response can be a `Response` with a `ReadableStream` body — the
- * framework handles backpressure end-to-end.
+ * The archive is built from the database as the client reads it: `pull`
+ * asks for the next envelope only when there is room. If the build fails
+ * midway the connection breaks, so a cut archive is not a finished one.
  */
+
+/** Seconds a large archive may take to stream. */
+export const maxDuration = 300;
 
 const isNonEmptyString = (s: unknown): s is string =>
   typeof s === "string" && s.length > 0;
@@ -50,24 +52,18 @@ export async function GET(
       apiKey.orgId,
       apiKey.projectId,
     );
-    if (!row.filePath) {
-      return NextResponse.json({ error: "Export not ready" }, { status: 409 });
-    }
-    const stream = createReadStream(row.filePath);
     await logActivity(apiKey.userId, "export_downloaded", {
       exportId: row.id,
     });
+    const archive = streamExportArchive(row);
     const webStream = new ReadableStream<Uint8Array>({
-      start(controller) {
-        stream.on("data", (chunk: Buffer | string) => {
-          const buf = typeof chunk === "string" ? Buffer.from(chunk) : chunk;
-          controller.enqueue(new Uint8Array(buf));
-        });
-        stream.on("end", () => controller.close());
-        stream.on("error", (err) => controller.error(err));
+      async pull(controller) {
+        const { value, done } = await archive.next();
+        if (done) controller.close();
+        else controller.enqueue(new Uint8Array(value));
       },
-      cancel() {
-        stream.destroy();
+      async cancel() {
+        await archive.return();
       },
     });
     return new Response(webStream, {

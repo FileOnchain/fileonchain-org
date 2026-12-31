@@ -154,15 +154,16 @@ They are *additive* — none of the existing surfaces change.
 
 - **Bulk `.evidence.json` exports** — gated on
   `FILEONCHAIN_CLOUD_EXPORTS_ENABLED`. New `export_job` table. The
-  build streams a cursor-paginated read of `evidence_envelope` rows
-  into a server-local TAR archive (one file per envelope, named
-  `<envelopeId>.evidence.json`); the tar is byte-streamed without any
-  compression dep and never holds the whole archive in memory.
-  A ready job's `GET /api/v1/exports/:id` returns a `downloadToken`,
+  job stores the scope and filter, not an archive: the download streams
+  a cursor-paginated read of `evidence_envelope` rows as a TAR (one file
+  per envelope, named `<envelopeId>.evidence.json`), so any server
+  instance can answer it. It covers the envelopes that existed at the
+  request, minus those deleted since. `filter.signerIds` keeps envelopes
+  signed by any of the listed ids. A ready job's `GET /api/v1/exports/:id` returns a `downloadToken`,
   which the download call needs next to the API key. A project key
   reaches only its own project's exports. Jobs expire 24h after they
-  are requested; the daily `/api/cron/exports-sweep` cleans up rows
-  + files past expiry. v1 routes at `/api/v1/exports*` + dashboard at
+  are requested; the daily `/api/cron/exports-sweep` deletes rows
+  past expiry. v1 routes at `/api/v1/exports*` + dashboard at
   `/cloud/exports`.
 
 - **Compliance reports + SLAs** — gated on
@@ -228,10 +229,10 @@ GET    /api/v1/webhooks/:id/deliveries              recent delivery audit
 POST   /api/v1/webhooks/deliveries/:id/redeliver    force a replay
 
 # Exports flag
-POST   /api/v1/exports                              start a build
+POST   /api/v1/exports                              create an export
 GET    /api/v1/exports                              list recent
 GET    /api/v1/exports/:id                          status
-DELETE /api/v1/exports/:id                          cancel / purge
+DELETE /api/v1/exports/:id                          delete
 GET    /api/v1/exports/:id/download?token=…         stream the TAR
 
 # Compliance flag

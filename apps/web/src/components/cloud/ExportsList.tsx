@@ -24,7 +24,8 @@ export const ExportsList = ({ jobs }: { jobs: Job[] }) => {
             <p className="font-mono text-xs">{j.id.slice(0, 12)}…</p>
             <p className="text-xs text-muted">
               status {j.status} · {j.envelopeCount} envelope
-              {j.envelopeCount === 1 ? "" : "s"} · {j.byteSize} bytes
+              {j.envelopeCount === 1 ? "" : "s"}
+              {j.byteSize > 0 && ` · ${j.byteSize} bytes`}
               {j.expiresAt && ` · expires ${j.expiresAt}`}
               {j.error && ` · ${j.error.slice(0, 60)}`}
             </p>

@@ -14,10 +14,9 @@ import {
 import type { ExportJobFilter } from "@/lib/db";
 
 /**
- * `POST /api/v1/exports` — start a bulk build. Returns the new job id
- * synchronously; the build itself runs in the same process via
- * `queueMicrotask` and the caller can poll status on
- * `GET /api/v1/exports/[id]`.
+ * `POST /api/v1/exports` — create a bulk export. The job is ready at
+ * once: the archive is built while it is downloaded. The caller reads the
+ * download token on `GET /api/v1/exports/[id]`.
  *
  * `GET /api/v1/exports` — list recent exports for the org.
  *
@@ -25,16 +24,32 @@ import type { ExportJobFilter } from "@/lib/db";
  * A project key starts and lists exports of its own project only.
  */
 
+/** A filter the export cannot apply is refused: ignoring it would export
+ *  more than the caller asked for. */
 const parseFilter = (input: unknown): ExportJobFilter => {
-  const obj = (input ?? {}) as Record<string, unknown>;
+  const { from, to, profile, signerIds } = (input ?? {}) as Record<string, unknown>;
+  const isDate = (value: unknown): value is string =>
+    typeof value === "string" && !Number.isNaN(Date.parse(value));
+  const invalid = (message: string) => new HttpError(400, message, "bad_request");
+
   const filter: ExportJobFilter = {};
-  if (typeof obj.from === "string") filter.from = obj.from;
-  if (typeof obj.to === "string") filter.to = obj.to;
-  if (typeof obj.profile === "string") filter.profile = obj.profile;
-  if (Array.isArray(obj.signerIds)) {
-    filter.signerIds = obj.signerIds.filter((s): s is string =>
-      typeof s === "string",
-    );
+  if (from != null) {
+    if (!isDate(from)) throw invalid("filter.from must be a date");
+    filter.from = from;
+  }
+  if (to != null) {
+    if (!isDate(to)) throw invalid("filter.to must be a date");
+    filter.to = to;
+  }
+  if (profile != null) {
+    if (typeof profile !== "string") throw invalid("filter.profile must be a string");
+    filter.profile = profile;
+  }
+  if (signerIds != null) {
+    if (!Array.isArray(signerIds) || !signerIds.every((id) => typeof id === "string")) {
+      throw invalid("filter.signerIds must be a list of strings");
+    }
+    filter.signerIds = signerIds;
   }
   return filter;
 };
@@ -90,7 +105,7 @@ export async function POST(request: Request) {
       filter,
       includeAgentRunIndex: body?.includeAgentRunIndex === true,
     });
-    return NextResponse.json({ jobId, status: "pending" });
+    return NextResponse.json({ jobId, status: "ready" });
   } catch (error) {
     return asRouteError(error);
   }
@@ -116,7 +131,7 @@ export async function GET(request: Request) {
         id: row.id,
         status: row.status,
         envelopeCount: row.envelopeCount,
-        byteSize: row.byteSize,
+        byteSize: row.byteSize || null,
         projectId: row.projectId,
         includeAgentRunIndex: row.includeAgentRunIndex,
         filter: row.filter,
