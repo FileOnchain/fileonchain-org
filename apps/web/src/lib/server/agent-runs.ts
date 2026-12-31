@@ -1,5 +1,5 @@
 import "server-only";
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { HttpError } from "@/lib/server/http-error";
 import { logActivity } from "@/lib/server/activity";
 import { enqueueWebhookDeliveries } from "@/lib/server/webhooks";
@@ -11,6 +11,7 @@ import {
 } from "@/lib/db";
 import {
   submitEvidence,
+  readableEnvelopes,
   requireOrgApiKey,
   type OrgApiKey,
   type SubmitEvidenceInput,
@@ -121,30 +122,25 @@ export const submitAgentRun = async (
   return { runId, agentId, envelopeId: submit.envelopeId };
 };
 
-/** Return one agent run + the envelopes sealed under it. 404 when the run
- *  does not exist in the caller's org. */
+/** Return one agent run + the envelopes sealed under it, newest first. A
+ *  run can hold envelopes of several projects: a project key gets its own
+ *  project's only, and 404 when there are none, as for a missing run. */
 export const getAgentRun = async (
   apiKey: OrgApiKey,
   runId: string,
 ) => {
-  const orgId = requireOrgApiKey(apiKey);
-  const runs = await db
-    .select()
+  const rows = await db
+    .select({ agentId: agentRuns.agentId, envelope: evidenceEnvelopes })
     .from(agentRuns)
-    .where(and(eq(agentRuns.orgId, orgId), eq(agentRuns.runId, runId)))
+    .innerJoin(evidenceEnvelopes, eq(agentRuns.envelopeId, evidenceEnvelopes.id))
+    .where(and(eq(agentRuns.runId, runId), readableEnvelopes(apiKey)))
     .orderBy(desc(agentRuns.createdAt));
-  if (runs.length === 0) {
+  if (rows.length === 0) {
     throw new HttpError(404, "Agent run not found", "not_found");
   }
-  const envelopeIds = runs.map((r) => r.envelopeId);
-  const envelopes = await db
-    .select()
-    .from(evidenceEnvelopes)
-    .where(
-      and(
-        inArray(evidenceEnvelopes.id, envelopeIds),
-        eq(evidenceEnvelopes.orgId, orgId),
-      ),
-    );
-  return { runId, agentId: runs[0]!.agentId, envelopes };
+  return {
+    runId,
+    agentId: rows[0]!.agentId,
+    envelopes: rows.map((row) => row.envelope),
+  };
 };

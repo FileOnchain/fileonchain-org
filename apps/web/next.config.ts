@@ -26,7 +26,10 @@ const nextConfig: NextConfig = {
         destination: "/md/:kind/:slug",
       },
     ],
-    afterFiles: [],
+    // Browsers and crawlers request `/favicon.ico` at the root whatever the
+    // icon links say; the file lives under `public/favicon/`, so without this
+    // the root path is a 404.
+    afterFiles: [{ source: "/favicon.ico", destination: "/favicon/favicon.ico" }],
     fallback: [],
   }),
   // `/changelog` and its feed read the repository CHANGELOG.md (two

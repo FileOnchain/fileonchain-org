@@ -20,7 +20,8 @@ import {
  * signature with the org's `service` signer (409 if none is active).
  *
  * `GET /api/v1/evidence?query=…&limit=…` — claim-level search across the
- * org's envelopes. Empty `query` returns the most recent 20.
+ * org's envelopes, or the project's with a project key. Empty `query`
+ * returns the most recent 20.
  *
  * Both endpoints require an org-scoped API key (`orgId != NULL`). Personal
  * keys get `403 org_scoped_key_required`.
@@ -58,11 +59,11 @@ export async function POST(request: Request) {
   if (!isCloudEvidenceEnabled()) {
     return NextResponse.json(CLOUD_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey) {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey) {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     const serverSign = wantsServerSign(request);
     const serverSignProject = wantsProjectServerSign(request);
     // `projectId` rides on the same body JSON as the envelope —
@@ -91,11 +92,11 @@ export async function GET(request: Request) {
   if (!isCloudEvidenceEnabled()) {
     return NextResponse.json(CLOUD_DISABLED_BODY, { status: 503 });
   }
-  const apiKey = await authenticateApiKey(request);
-  if (!apiKey) {
-    return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
-  }
   try {
+    const apiKey = await authenticateApiKey(request);
+    if (!apiKey) {
+      return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+    }
     const url = new URL(request.url);
     const query = url.searchParams.get("query") ?? "";
     const limitParam = Number(url.searchParams.get("limit") ?? "20");

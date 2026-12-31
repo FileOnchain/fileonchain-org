@@ -1,10 +1,6 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { and, desc, eq, inArray, isNotNull, isNull, lte, sql } from "drizzle-orm";
-import { mkdir, rm, stat } from "node:fs/promises";
-import { createWriteStream } from "node:fs";
-import { join } from "node:path";
-import { tmpdir } from "node:os";
+import { and, desc, eq, inArray, isNotNull, lte, sql, type SQL } from "drizzle-orm";
 import {
   db,
   evidenceEnvelopes,
@@ -20,27 +16,34 @@ import { logActivity } from "@/lib/server/activity";
  *
  *   POST /api/v1/exports { projectId?, filter?: ExportJobFilter,
  *                          includeAgentRunIndex?: boolean }
- *     returns { jobId, status: 'pending' }
+ *     returns { jobId, status: 'ready' }
  *
- * Build is asynchronous. Right after `createExportJob` returns we kick
- * off `buildExportJob` in `queueMicrotask`; the route never blocks the
- * caller on it. The build streams a cursor-paginated read of
- * `evidence_envelope` rows into a TAR archive (one file per envelope,
- * named `<envelopeId>.evidence.json`). The TAR format is chosen over
- * ZIP because it is byte-streamed without needing a compression
- * library — the build never has the full archive in memory.
+ * No archive is stored. The job row records what to export (scope,
+ * filter, and its own `created_at` as the upper bound), and the download
+ * route builds the TAR from the database while it streams. Serverless
+ * instances share neither a disk nor a life after the response, so a
+ * file written by one request may not exist for the next. An envelope
+ * deleted between the request and the download is left out.
  *
- * When the build is complete, the row carries a server-local file path
- * and an opaque `download_token`. The download route at
- * `/api/v1/exports/[id]/download?token=<token>` checks the token
- * against the row and streams the TAR. Filesystem cleanup runs daily
- * via the `exports-sweep` cron route (`vercel.json`: 03:37 UTC).
+ * The archive is a cursor-paginated read of `evidence_envelope` rows,
+ * one `<envelopeId>.evidence.json` per envelope. The TAR format is
+ * chosen over ZIP because it is byte-streamed without needing a
+ * compression library; the full archive is never in memory.
  *
- * Expiry: 24 hours after `completed_at`. Past expiry the row's status
- * becomes `expired` and the download route returns 410 Gone.
+ * The row carries an opaque `download_token`, which
+ * `GET /api/v1/exports/[id]` returns while the job is downloadable. The
+ * download route at `/api/v1/exports/[id]/download?token=<token>`
+ * checks it. The `/cloud/exports` page downloads through a session route
+ * instead, where the organization role stands in for the token.
+ *
+ * Expiry: 24 hours after the request. Past expiry the download route
+ * returns 410 Gone, and the daily `exports-sweep` cron route
+ * (`vercel.json`: 03:37 UTC) deletes the row.
  */
 
-const EXPORT_DIR = join(tmpdir(), "foc-exports");
+type ExportJobRow = typeof exportJobs.$inferSelect;
+
+const PAGE_SIZE = 200;
 const DEFAULT_TTL_HOURS = 24;
 const TAR_BLOCK_SIZE = 512;
 
@@ -64,7 +67,7 @@ const buildTarHeader = (
   writeAt(116, "0000000\0", 8);
   writeAt(124, (size >>> 0).toString(8).padStart(11, "0") + "\0", 12);
   writeAt(136, (Math.floor(Date.now() / 1000) >>> 0).toString(8).padStart(11, "0") + "\0", 12);
-  // checksum placeholder
+  // The checksum is computed with its own field read as eight spaces.
   header.fill(0x20, 148, 156);
   writeAt(156, type === "REGULAR" ? "0" : "5\0", 1);
   writeAt(257, "ustar\0", 6);
@@ -73,9 +76,6 @@ const buildTarHeader = (
   // readers want it at offset 257.
   writeAt(257, "ustar  \0", 8);
 
-  // Compute the checksum over the header (with the 8-byte field zeroed
-  // per the spec).
-  header.fill(0, 148, 156);
   let sum = 0;
   for (let i = 0; i < TAR_BLOCK_SIZE; i++) {
     sum += header[i];
@@ -89,86 +89,42 @@ const buildTarHeader = (
   return header;
 };
 
-/** Write a single file entry to the writable side of a tar stream. */
-const writeTarEntry = async (
-  stream: NodeJS.WritableStream,
-  name: string,
-  body: Buffer,
-): Promise<void> => {
-  const header = buildTarHeader(name, body.length);
-  await new Promise<void>((resolve, reject) => {
-    stream.write(header, (err) => (err ? reject(err) : resolve()));
-  });
-  await new Promise<void>((resolve, reject) => {
-    stream.write(body, (err) => (err ? reject(err) : resolve()));
-  });
-  // Pad to TAR_BLOCK_SIZE; partial trailing block is filled with NULs.
-  const pad = TAR_BLOCK_SIZE - (body.length % TAR_BLOCK_SIZE);
-  if (pad !== TAR_BLOCK_SIZE) {
-    await new Promise<void>((resolve, reject) => {
-      stream.write(Buffer.alloc(pad), (err) => (err ? reject(err) : resolve()));
-    });
-  }
-};
+/** One file of the archive: header, body, and NUL padding to a full block. */
+const tarEntry = (name: string, body: Buffer): Buffer =>
+  Buffer.concat([
+    buildTarHeader(name, body.length),
+    body,
+    Buffer.alloc((TAR_BLOCK_SIZE - (body.length % TAR_BLOCK_SIZE)) % TAR_BLOCK_SIZE),
+  ]);
 
-/** Two 512-byte zero blocks terminate a tar archive. */
-const writeTarEOF = async (stream: NodeJS.WritableStream): Promise<void> => {
-  await new Promise<void>((resolve, reject) => {
-    stream.write(Buffer.alloc(TAR_BLOCK_SIZE * 2), (err) =>
-      err ? reject(err) : resolve(),
-    );
-  });
-};
-
-/** Page through evidence_envelope rows for an (org, filter) scope.
- *  Cursor paginates on `(created_at, id)` so a re-read between batches
- *  does not double-write (new rows stay strictly after the cursor). */
-const pageEnvelopes = async (
+/** The envelopes a job covers: the job's project, or with none the whole
+ *  org, envelopes of every project included. `requestedAt` keeps envelopes submitted
+ *  after the request out, so every download covers the same set. */
+const exportScope = (
   orgId: string,
   projectId: string | null,
   filter: ExportJobFilter,
-  cursor: { createdAt: Date; id: string } | null,
-  limit: number,
-): Promise<
-  Array<{
-    envelopeId: string;
-    envelope: unknown;
-    createdAt: Date;
-  }>
-> => {
-  const conditions = [eq(evidenceEnvelopes.orgId, orgId)];
-  if (projectId) {
-    conditions.push(eq(evidenceEnvelopes.projectId, projectId));
-  } else {
-    conditions.push(isNull(evidenceEnvelopes.projectId));
-  }
-  if (filter.from) {
-    conditions.push(sql`${evidenceEnvelopes.createdAt} >= ${new Date(filter.from)}`);
-  }
-  if (filter.to) {
-    conditions.push(sql`${evidenceEnvelopes.createdAt} <= ${new Date(filter.to)}`);
-  }
-  if (filter.profile) {
-    conditions.push(eq(evidenceEnvelopes.profile, filter.profile));
-  }
-  if (cursor) {
-    conditions.push(
-      sql`(${evidenceEnvelopes.createdAt}, ${evidenceEnvelopes.id}) > (${cursor.createdAt}, ${cursor.id})`,
-    );
-  }
-  return db
-    .select({
-      envelopeId: evidenceEnvelopes.id,
-      envelope: evidenceEnvelopes.envelope,
-      createdAt: evidenceEnvelopes.createdAt,
-    })
-    .from(evidenceEnvelopes)
-    .where(and(...conditions))
-    .orderBy(evidenceEnvelopes.createdAt, evidenceEnvelopes.id)
-    .limit(limit);
-};
+  requestedAt: SQL,
+): SQL | undefined =>
+  and(
+    eq(evidenceEnvelopes.orgId, orgId),
+    projectId ? eq(evidenceEnvelopes.projectId, projectId) : undefined,
+    sql`${evidenceEnvelopes.createdAt} <= ${requestedAt}`,
+    filter.from
+      ? sql`${evidenceEnvelopes.createdAt} >= ${new Date(filter.from).toISOString()}::timestamptz`
+      : undefined,
+    filter.to
+      ? sql`${evidenceEnvelopes.createdAt} <= ${new Date(filter.to).toISOString()}::timestamptz`
+      : undefined,
+    filter.profile ? eq(evidenceEnvelopes.profile, filter.profile) : undefined,
+    // Signed by any of the listed ids, artifact or envelope signature.
+    filter.signerIds?.length
+      ? sql`${evidenceEnvelopes.claimSummary} -> 'signers' ?| ${sql.param(filter.signerIds)}::text[]`
+      : undefined,
+  );
 
-/** Public — create an export request. Returns the new job id. */
+/** Public: create an export request. Returns the new job id; the job can
+ *  be downloaded right away. */
 export const createExportJob = async (
   orgId: string,
   userId: string,
@@ -179,161 +135,137 @@ export const createExportJob = async (
   },
 ): Promise<string> => {
   const id = crypto.randomUUID();
+  const projectId = options.projectId ?? null;
+  const filter = options.filter ?? {};
+  // `now()` is also the row's `created_at` default, so the count and the
+  // later downloads use the same upper bound.
+  const covered = db
+    .select({ count: sql`count(*)::int` })
+    .from(evidenceEnvelopes)
+    .where(exportScope(orgId, projectId, filter, sql`now()`));
   await db.insert(exportJobs).values({
     id,
     orgId,
-    projectId: options.projectId ?? null,
+    projectId,
     requestedByUserId: userId,
-    filter: options.filter ?? {},
+    filter,
     includeAgentRunIndex: options.includeAgentRunIndex ?? false,
-    status: "pending",
+    status: "ready",
+    downloadToken: randomBytes(24).toString("base64url"),
+    envelopeCount: sql`${covered}`,
+    completedAt: new Date(),
     expiresAt: new Date(Date.now() + DEFAULT_TTL_HOURS * 3600 * 1000),
   });
-  await logActivity(userId, "export_requested", {
-    exportId: id,
-    projectId: options.projectId ?? null,
-  });
-  // Kick off the build asynchronously. queueMicrotask keeps the API
-  // response time bounded by the insert, not the row count.
-  queueMicrotask(() => {
-    buildExportJob(id).catch((error) => {
-      console.error("export build failed", { id, error });
-    });
-  });
+  await logActivity(userId, "export_requested", { exportId: id, projectId });
   return id;
 };
 
-/** Build a TAR archive for the job's filter scope and stamp the row
- *  ready. Internal — invoked by `createExportJob` via queueMicrotask. */
-export const buildExportJob = async (
-  jobId: string,
-): Promise<{ envelopeCount: number; byteSize: number }> => {
-  const [job] = await db
-    .select()
-    .from(exportJobs)
-    .where(eq(exportJobs.id, jobId))
-    .limit(1);
-  if (!job) throw new Error(`export job ${jobId} not found`);
-
-  await db
-    .update(exportJobs)
-    .set({ status: "building" })
-    .where(eq(exportJobs.id, jobId));
-
-  await mkdir(EXPORT_DIR, { recursive: true });
-  const filePath = join(EXPORT_DIR, `${jobId}.tar`);
-  const stream = createWriteStream(filePath);
-
-  let envelopeCount = 0;
+/** The job's TAR archive, read from the database as it is consumed. The
+ *  archive's size is only known at the end, and is saved on the row then. */
+async function* streamExportArchive(
+  job: ExportJobRow,
+): AsyncGenerator<Buffer, void, undefined> {
+  // Read from the row, not `job.createdAt`: a Date drops the microseconds.
+  const requestedAt = sql`(select ${exportJobs.createdAt} from ${exportJobs} where ${exportJobs.id} = ${job.id})`;
+  const scope = exportScope(job.orgId, job.projectId, job.filter, requestedAt);
   let byteSize = 0;
-  let cursor: { createdAt: Date; id: string } | null = null;
-  try {
-    for (;;) {
-      const page = await pageEnvelopes(
-        job.orgId,
-        job.projectId ?? null,
-        job.filter as ExportJobFilter,
-        cursor,
-        200,
-      );
-      if (page.length === 0) break;
-      for (const row of page) {
-        const envelopeJson = Buffer.from(
-          JSON.stringify(row.envelope, null, 2),
-          "utf8",
-        );
-        await writeTarEntry(stream, `${row.envelopeId}.evidence.json`, envelopeJson);
-        envelopeCount += 1;
-        byteSize += TAR_BLOCK_SIZE * Math.ceil(envelopeJson.length / TAR_BLOCK_SIZE);
-        cursor = { createdAt: row.createdAt, id: row.envelopeId };
-      }
-    }
+  const emit = (chunk: Buffer): Buffer => {
+    byteSize += chunk.length;
+    return chunk;
+  };
 
-    if (job.includeAgentRunIndex) {
-      const runs = await db
-        .select({
-          runId: agentRuns.runId,
-          agentId: agentRuns.agentId,
-          envelopeId: agentRuns.envelopeId,
-          createdAt: agentRuns.createdAt,
-        })
-        .from(agentRuns)
-        .where(eq(agentRuns.orgId, job.orgId))
-        .orderBy(agentRuns.createdAt);
-      const index = Buffer.from(JSON.stringify(runs, null, 2), "utf8");
-      await writeTarEntry(stream, "agent-runs.json", index);
-    }
-
-    await writeTarEOF(stream);
-    await new Promise<void>((resolve, reject) =>
-      stream.end((err: unknown) => (err ? reject(err) : resolve())),
-    );
-  } catch (error) {
-    await new Promise<void>((resolve) => stream.end(() => resolve()));
-    await db
-      .update(exportJobs)
-      .set({
-        status: "failed",
-        completedAt: new Date(),
-        error: error instanceof Error ? error.message : "build failed",
+  // `at` is the timestamp as text, again for the microseconds: a truncated
+  // cursor sorts before its own row and would return that row forever.
+  let cursor: { at: string; id: string } | null = null;
+  for (;;) {
+    const page: Array<{ id: string; envelope: unknown; at: string }> = await db
+      .select({
+        id: evidenceEnvelopes.id,
+        envelope: evidenceEnvelopes.envelope,
+        at: sql<string>`${evidenceEnvelopes.createdAt}::text`,
       })
-      .where(eq(exportJobs.id, jobId));
-    throw error;
+      .from(evidenceEnvelopes)
+      .where(
+        and(
+          scope,
+          cursor
+            ? sql`(${evidenceEnvelopes.createdAt}, ${evidenceEnvelopes.id}) > (${cursor.at}::timestamptz, ${cursor.id})`
+            : undefined,
+        ),
+      )
+      .orderBy(evidenceEnvelopes.createdAt, evidenceEnvelopes.id)
+      .limit(PAGE_SIZE);
+    for (const row of page) {
+      yield emit(
+        tarEntry(
+          `${row.id}.evidence.json`,
+          Buffer.from(JSON.stringify(row.envelope, null, 2), "utf8"),
+        ),
+      );
+    }
+    const last = page.at(-1);
+    if (!last || page.length < PAGE_SIZE) break;
+    cursor = { at: last.at, id: last.id };
   }
 
-  // Stat the file for the row's `byte_size` (after the stream closed).
-  const fileStat = await stat(filePath).catch(() => ({ size: byteSize }));
-  const finalSize = fileStat.size ?? byteSize;
-  const downloadToken = randomBytes(24).toString("base64url");
+  if (job.includeAgentRunIndex) {
+    const runs = await db
+      .select({
+        runId: agentRuns.runId,
+        agentId: agentRuns.agentId,
+        envelopeId: agentRuns.envelopeId,
+        createdAt: agentRuns.createdAt,
+      })
+      .from(agentRuns)
+      .innerJoin(
+        evidenceEnvelopes,
+        eq(agentRuns.envelopeId, evidenceEnvelopes.id),
+      )
+      .where(
+        and(
+          eq(agentRuns.orgId, job.orgId),
+          // A project's export must not list other projects' runs.
+          job.projectId
+            ? eq(evidenceEnvelopes.projectId, job.projectId)
+            : undefined,
+        ),
+      )
+      .orderBy(agentRuns.createdAt);
+    yield emit(
+      tarEntry("agent-runs.json", Buffer.from(JSON.stringify(runs, null, 2), "utf8")),
+    );
+  }
+
+  // Two zero blocks terminate a tar archive.
+  yield emit(Buffer.alloc(TAR_BLOCK_SIZE * 2));
 
   await db
     .update(exportJobs)
-    .set({
-      status: "ready",
-      filePath,
-      downloadToken,
-      envelopeCount,
-      byteSize: finalSize,
-      completedAt: new Date(),
-    })
-    .where(eq(exportJobs.id, jobId));
-
-  await logActivity(job.requestedByUserId, "export_completed", {
-    exportId: jobId,
-    envelopeCount,
-    byteSize: finalSize,
-  });
-  // No webhook fan-out for exports — the UI discovers ready status via
-  // the dashboard's GET and the API surface's poll. Adding
-  // `export.ready` to the WebhookEventType union is straightforward
-  // follow-up work but not required for the v1 surface; exports are
-  // typically user-initiated from a dashboard tab.
-  return { envelopeCount, byteSize: finalSize };
-};
+    .set({ byteSize })
+    .where(eq(exportJobs.id, job.id));
+}
 
 /** Verify a download token + ownership; return the row. 404 on miss. */
 export const authorizeDownload = async (
   jobId: string,
   token: string,
-  apiKeyOrgId: string | null,
-): Promise<typeof exportJobs.$inferSelect> => {
-  const [row] = await db
-    .select()
-    .from(exportJobs)
-    .where(eq(exportJobs.id, jobId))
-    .limit(1);
-  if (!row) throw new HttpError(404, "Export not found", "not_found");
-  if (apiKeyOrgId && row.orgId !== apiKeyOrgId) {
-    // No info leak across orgs.
-    throw new HttpError(404, "Export not found", "not_found");
-  }
+  orgId: string,
+  keyProjectId: string | null,
+): Promise<ExportJobRow> => {
+  const row = await getExportJob(orgId, jobId, keyProjectId);
   if (row.downloadToken !== token) {
     throw new HttpError(403, "Invalid download token", "forbidden");
   }
+  await requireDownloadable(row);
+  return row;
+};
+
+/** Refuse a job that cannot be downloaded (any more). */
+const requireDownloadable = async (row: ExportJobRow): Promise<void> => {
   if (row.status === "expired") {
     throw new HttpError(410, "Export expired", "not_found");
   }
-  if (row.status !== "ready" || !row.filePath) {
+  if (row.status !== "ready") {
     throw new HttpError(409, "Export not ready", "conflict");
   }
   if (row.expiresAt && row.expiresAt.getTime() <= Date.now()) {
@@ -344,53 +276,61 @@ export const authorizeDownload = async (
       .where(eq(exportJobs.id, row.id));
     throw new HttpError(410, "Export expired", "not_found");
   }
+};
+
+/** The job for a signed-in download from the dashboard. The caller checks
+ *  the organization role, which stands in for the download token. */
+export const getDownloadableExport = async (
+  orgId: string,
+  jobId: string,
+): Promise<ExportJobRow> => {
+  const row = await getExportJob(orgId, jobId, null);
+  await requireDownloadable(row);
   return row;
 };
 
-/** Best-effort delete of a job + its file. Used by the per-row DELETE
- *  route. The filesystem delete is idempotent — a missing file is
- *  fine. (The sweep uses the batched `purgeExportJobsBatch` below.) */
-export const purgeExportJob = async (
-  jobId: string,
-): Promise<{ removedFile: boolean }> => {
-  const [row] = await db
-    .select({ filePath: exportJobs.filePath })
-    .from(exportJobs)
-    .where(eq(exportJobs.id, jobId))
-    .limit(1);
-  if (!row?.filePath) return { removedFile: false };
-  await rm(row.filePath, { force: true }).catch(() => {
-    // ignore — file may already be gone.
+/** Response headers for a job's archive. There is no `content-length`: the
+ *  size is only known once the archive has been built. */
+export const archiveHeaders = (row: ExportJobRow): Record<string, string> => ({
+  "content-type": "application/x-tar",
+  "content-disposition": `attachment; filename="evidence-export-${row.id}.tar"`,
+});
+
+/** Record the download and answer with the job's archive, built as the
+ *  client reads it: `pull` asks for the next envelope only when there is
+ *  room. If the build fails midway the connection breaks, so a cut archive
+ *  is not a finished one. */
+export const streamArchive = async (
+  row: ExportJobRow,
+  userId: string,
+): Promise<Response> => {
+  await logActivity(userId, "export_downloaded", { exportId: row.id });
+  const archive = streamExportArchive(row);
+  const body = new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      const { value, done } = await archive.next();
+      if (done) controller.close();
+      else controller.enqueue(new Uint8Array(value));
+    },
+    async cancel() {
+      await archive.return();
+    },
   });
-  return { removedFile: true };
+  return new Response(body, { headers: archiveHeaders(row) });
 };
 
-/** Batched purge for the sweep's per-tick workload. Reads every
- *  job's `file_path` in a single SELECT, then unlinks all files in
- *  parallel via `Promise.all`. The SELECT is the round-trip we care
- *  about — collapsing `N` per-id queries into one is the win;
- *  parallelizing the unlinks just removes a serial local-IO step. */
-const purgeExportJobsBatch = async (
-  ids: ReadonlyArray<string>,
+/** Delete a job, in any status. Its download token stops working with it. */
+export const deleteExportJob = async (
+  orgId: string,
+  jobId: string,
+  keyProjectId: string | null,
 ): Promise<void> => {
-  if (ids.length === 0) return;
-  const rows = await db
-    .select({ id: exportJobs.id, filePath: exportJobs.filePath })
-    .from(exportJobs)
-    .where(inArray(exportJobs.id, ids));
-  await Promise.all(
-    rows.map(async (row) => {
-      if (!row.filePath) return;
-      await rm(row.filePath, { force: true }).catch(() => {
-        // ignore — file may already be gone.
-      });
-    }),
-  );
+  const job = await getExportJob(orgId, jobId, keyProjectId);
+  await db.delete(exportJobs).where(eq(exportJobs.id, job.id));
 };
 
-/** Daily sweep. Marks expired rows + removes their files. Batched the
- *  same way `sweepExpiredEnvelopes` does, with the per-row file fetch
- *  + unlink collapsed into a single `purgeExportJobsBatch` call. */
+/** Daily sweep. Deletes expired rows in batches, the same way
+ *  `sweepExpiredEnvelopes` does. */
 export const sweepExpiredExportJobs = async (
   { batchSize = 200 }: { batchSize?: number } = {},
 ): Promise<{ deleted: number }> => {
@@ -408,7 +348,6 @@ export const sweepExpiredExportJobs = async (
       .limit(batchSize);
     if (due.length === 0) break;
     const ids = due.map((r) => r.id);
-    await purgeExportJobsBatch(ids);
     await db.delete(exportJobs).where(inArray(exportJobs.id, ids));
     total += ids.length;
     if (due.length < batchSize) break;
@@ -416,25 +355,43 @@ export const sweepExpiredExportJobs = async (
   return { deleted: total };
 };
 
+/** The token to hand to a caller who may read the job: only while the
+ *  archive can actually be downloaded with it. */
+export const downloadTokenFor = (
+  row: ExportJobRow,
+): string | null =>
+  row.status === "ready" &&
+  (!row.expiresAt || row.expiresAt.getTime() > Date.now())
+    ? row.downloadToken
+    : null;
+
 /** List recent exports for an org. The dashboard surfaces the most
- *  recent 20 by default; the API caps the limit at 100. */
+ *  recent 20 by default; the API caps the limit at 100. A project key
+ *  passes its project and sees only that project's jobs. */
 export const listExportJobs = async (
   orgId: string,
-  { limit = 20 }: { limit?: number } = {},
+  { limit = 20, projectId }: { limit?: number; projectId?: string | null } = {},
 ) => {
   const capped = Math.min(Math.max(limit, 1), 100);
   return db
     .select()
     .from(exportJobs)
-    .where(eq(exportJobs.orgId, orgId))
+    .where(
+      and(
+        eq(exportJobs.orgId, orgId),
+        projectId ? eq(exportJobs.projectId, projectId) : undefined,
+      ),
+    )
     .orderBy(desc(exportJobs.createdAt))
     .limit(capped);
 };
 
-/** Resolve a single export job, scoped to org. */
+/** Resolve a single export job, scoped to org and, for a project key,
+ *  to its project. */
 export const getExportJob = async (
   orgId: string,
   jobId: string,
+  keyProjectId: string | null,
 ) => {
   const [row] = await db
     .select()
@@ -443,6 +400,9 @@ export const getExportJob = async (
       and(eq(exportJobs.id, jobId), eq(exportJobs.orgId, orgId)),
     )
     .limit(1);
-  if (!row) throw new HttpError(404, "Export not found", "not_found");
+  // A job outside a project key's project answers like a missing one.
+  if (!row || (keyProjectId && row.projectId !== keyProjectId)) {
+    throw new HttpError(404, "Export not found", "not_found");
+  }
   return row;
 };

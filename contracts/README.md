@@ -35,6 +35,16 @@ deploying anything, record the address/account/topic on the chain's entry in
 and `isChainProvisioned` flips real anchoring on from those fields alone.
 Update the entry's `integrationStatus` at the same time, honestly.
 
+## CI
+
+[`.github/workflows/contracts.yml`](../.github/workflows/contracts.yml) runs
+every suite below on pull requests and pushes to `main` that touch the
+contracts, and on every `contracts-v*` tag. The EVM job also fails when the
+committed SDK ABIs are stale or a contract in `evm/src` drops under 95% line
+or branch coverage. Toolchain versions are pinned in that file; use the same
+ones locally. The Aptos framework revision in `aptos/Move.toml` and the Aptos
+CLI (9.7.0 or newer) move together.
+
 ## Coverage
 
 Tests target **≥95% coverage** on every contract (the event-only anchoring
@@ -59,7 +69,7 @@ behind OZ transparent proxies (and a `MockUSDC` on testnets when
 
 ```bash
 cd evm
-forge install foundry-rs/forge-std OpenZeppelin/openzeppelin-contracts@v5.4.0 OpenZeppelin/openzeppelin-contracts-upgradeable@v5.4.0  # lib/ is untracked
+forge install --no-git foundry-rs/forge-std@v1.18.0 OpenZeppelin/openzeppelin-contracts@v5.4.0 OpenZeppelin/openzeppelin-contracts-upgradeable@v5.4.0  # lib/ is untracked
 forge build
 forge test
 ```

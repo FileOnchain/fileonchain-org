@@ -12,5 +12,8 @@ fileonchain = "0xC0FFEE"
 
 [dependencies.AptosFramework]
 git = "https://github.com/aptos-labs/aptos-core.git"
-rev = "mainnet"
+# aptos-node-v1.50.1, a mainnet release. A commit, not the moving `mainnet`
+# branch, so a contracts tag always compiles the same code. Needs Aptos CLI
+# 9.7.0 or newer; bump it together with .github/workflows/contracts.yml.
+rev = "d7852a260780ff32200e7557895a43fe9f9e5918"
 subdir = "aptos-move/framework/aptos-framework"

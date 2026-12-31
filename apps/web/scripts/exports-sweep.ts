@@ -8,9 +8,8 @@
  *   pnpm --filter @fileonchain/web exec tsx scripts/exports-sweep.ts
  *
  * Reads `DATABASE_URL` from the environment; the same Neon Postgres
- * used by the webapp. The sweep marks `export_job` rows past their
- * 24h download window as expired and deletes the on-disk TAR files
- * associated with them. Vercel Cron hits the same logic at
+ * used by the webapp. The sweep deletes `export_job` rows past their
+ * 24h download window. Vercel Cron hits the same logic at
  * `/api/cron/exports-sweep` at 03:37 UTC daily.
  */
 

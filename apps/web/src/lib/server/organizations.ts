@@ -1,12 +1,14 @@
 import "server-only";
 
-import { and, count, desc, eq, isNull } from "drizzle-orm";
+import { and, count, desc, eq, inArray, isNull, notExists } from "drizzle-orm";
 import {
   apiKeys,
   db,
   organizationMembers,
   organizations,
   orgSlas,
+  projectMembers,
+  projects,
   users,
   type OrganizationRole,
 } from "@/lib/db";
@@ -256,9 +258,11 @@ export const addOrganizationMember = async (
 };
 
 /**
- * Remove a member, or leave (self). Their org and project keys for this
- * organization are revoked with the membership, so access ends at once and
- * does not come back if they are added again later.
+ * Remove a member, or leave (self). Their project roles and their org and
+ * project keys for this organization end with the membership, so access ends
+ * at once and does not come back if they are added again later. A project
+ * left without a lead goes to the organization's owner, who can never be
+ * removed, so somebody can always manage it.
  */
 export const removeOrganizationMember = async (
   userId: string,
@@ -280,6 +284,15 @@ export const removeOrganizationMember = async (
     throw new OrgError(403, "Not allowed to remove that member");
 
   await db.transaction(async (tx) => {
+    // The row lock makes removals in one org take turns. Two leads of the
+    // same project removed at once would otherwise each see the other one.
+    const [org] = await tx
+      .select({ ownerId: organizations.ownerId })
+      .from(organizations)
+      .where(eq(organizations.id, orgId))
+      .for("update");
+    if (!org) throw new OrgError(404, "Organization not found");
+
     await tx
       .delete(organizationMembers)
       .where(
@@ -299,5 +312,59 @@ export const removeOrganizationMember = async (
           isNull(apiKeys.revokedAt),
         ),
       );
+    await tx.delete(projectMembers).where(
+      and(
+        eq(projectMembers.userId, targetUserId),
+        inArray(
+          projectMembers.projectId,
+          tx
+            .select({ id: projects.id })
+            .from(projects)
+            .where(eq(projects.orgId, orgId)),
+        ),
+      ),
+    );
+
+    const leaderless = await tx
+      .select({ projectId: projects.id })
+      .from(projects)
+      .where(
+        and(
+          eq(projects.orgId, orgId),
+          notExists(
+            tx
+              .select({ userId: projectMembers.userId })
+              .from(projectMembers)
+              .innerJoin(
+                organizationMembers,
+                and(
+                  eq(organizationMembers.orgId, orgId),
+                  eq(organizationMembers.userId, projectMembers.userId),
+                ),
+              )
+              .where(
+                and(
+                  eq(projectMembers.projectId, projects.id),
+                  eq(projectMembers.role, "lead"),
+                ),
+              ),
+          ),
+        ),
+      );
+    if (leaderless.length > 0) {
+      await tx
+        .insert(projectMembers)
+        .values(
+          leaderless.map(({ projectId }) => ({
+            projectId,
+            userId: org.ownerId,
+            role: "lead" as const,
+          })),
+        )
+        .onConflictDoUpdate({
+          target: [projectMembers.projectId, projectMembers.userId],
+          set: { role: "lead" },
+        });
+    }
   });
 };
