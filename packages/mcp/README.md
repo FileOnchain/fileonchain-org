@@ -35,29 +35,13 @@ server never holds private keys):
 
 ## Usage
 
-The package is not on npm yet, so build it from this repo:
+With the Claude Code CLI:
 
 ```bash
-pnpm install
-pnpm --filter "@fileonchain/mcp..." build
-claude mcp add fileonchain -- node "$PWD/packages/mcp/dist/index.js"
+claude mcp add fileonchain -- npx -y @fileonchain/mcp
 ```
 
 Cursor, Claude Desktop, and other JSON-configured clients:
-
-```json
-{
-  "mcpServers": {
-    "fileonchain": {
-      "command": "node",
-      "args": ["/absolute/path/to/fileonchain-org/packages/mcp/dist/index.js"],
-      "env": { "FILEONCHAIN_API_KEY": "${FILEONCHAIN_API_KEY}" }
-    }
-  }
-}
-```
-
-From npm (once published):
 
 ```json
 {
@@ -70,5 +54,3 @@ From npm (once published):
   }
 }
 ```
-
-Or with the Claude Code CLI: `claude mcp add fileonchain -- npx -y @fileonchain/mcp`.
