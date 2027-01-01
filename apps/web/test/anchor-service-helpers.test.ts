@@ -1,10 +1,17 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   AnchorRequestError,
   computeAnchorCostMicroUsdc,
   parseAnchorPayload,
   serializeJob,
 } from "@/lib/server/anchor-service";
+
+// The server quotes live (chain RPCs + a price feed). Pin it to the seed
+// table, its own offline fallback, so these tests never touch the network.
+vi.mock("@/lib/server/costs", async () => {
+  const { getSeedCostEstimates } = await import("@/lib/costs");
+  return { getCostEstimates: async () => getSeedCostEstimates() };
+});
 
 /** Pure helpers around the credits/BYOK anchor flow. `parseAnchorPayload`
  *  validates the body of every POST /api/uploads + POST /api/v1/anchor
@@ -233,13 +240,13 @@ describe("AnchorRequestError", () => {
 /* ------------------------------------------------------------------ */
 
 describe("computeAnchorCostMicroUsdc", () => {
-  it("returns 0n for an empty chain list", () => {
-    expect(computeAnchorCostMicroUsdc([], 1)).toBe(0n);
+  it("returns 0n for an empty chain list", async () => {
+    expect(await computeAnchorCostMicroUsdc([], 1)).toBe(0n);
   });
 
-  it("matches the per-chain cost model for a single cheap chain", () => {
+  it("matches the per-chain cost model for a single cheap chain", async () => {
     // Solana mainnet is one of the cheapest chains in the registry.
-    const cost = computeAnchorCostMicroUsdc(["solana:mainnet"], 10);
+    const cost = await computeAnchorCostMicroUsdc(["solana:mainnet"], 10);
     expect(cost).toBeGreaterThan(0n);
     // The total cost is at most a few USDC for 10 chunks of the
     // cheapest chain — the upper bound catches a regression that
@@ -247,9 +254,9 @@ describe("computeAnchorCostMicroUsdc", () => {
     expect(cost).toBeLessThan(10_000_000n); // < 10 USDC
   });
 
-  it("scales linearly with chunkCount (no double-billing)", () => {
-    const cost1 = computeAnchorCostMicroUsdc(["solana:mainnet"], 1);
-    const cost5 = computeAnchorCostMicroUsdc(["solana:mainnet"], 5);
+  it("scales linearly with chunkCount (no double-billing)", async () => {
+    const cost1 = await computeAnchorCostMicroUsdc(["solana:mainnet"], 1);
+    const cost5 = await computeAnchorCostMicroUsdc(["solana:mainnet"], 5);
     // cost5 must be roughly 5x cost1. Each chunk's USD cost rounds
     // up to the next micro-USDC, so 1-chunk and 5-chunk sums can
     // differ by a few micro-USDC — cheap chains are sub-cent per
@@ -258,9 +265,9 @@ describe("computeAnchorCostMicroUsdc", () => {
     expect(cost5).toBeLessThan(cost1 * 5n + 5n);
   });
 
-  it("sums the cost across chains (allowing per-chain ceil rounding)", () => {
-    const singleChain = computeAnchorCostMicroUsdc(["solana:mainnet"], 5);
-    const twoChains = computeAnchorCostMicroUsdc(
+  it("sums the cost across chains (allowing per-chain ceil rounding)", async () => {
+    const singleChain = await computeAnchorCostMicroUsdc(["solana:mainnet"], 5);
+    const twoChains = await computeAnchorCostMicroUsdc(
       ["solana:mainnet", "solana:mainnet"],
       5,
     );
@@ -272,22 +279,22 @@ describe("computeAnchorCostMicroUsdc", () => {
     expect(twoChains).toBeLessThanOrEqual(singleChain * 2n);
   });
 
-  it("skips chain ids that are not in the cost model (no credit charge)", () => {
+  it("skips chain ids that are not in the cost model (no credit charge)", async () => {
     // A bogus chain id contributes nothing — the cost for [bogus,
     // solana] should equal the cost for [solana] alone.
-    const validOnly = computeAnchorCostMicroUsdc(["solana:mainnet"], 5);
-    const mixed = computeAnchorCostMicroUsdc(
+    const validOnly = await computeAnchorCostMicroUsdc(["solana:mainnet"], 5);
+    const mixed = await computeAnchorCostMicroUsdc(
       ["not-a-real-chain", "solana:mainnet"],
       5,
     );
     expect(mixed).toBe(validOnly);
   });
 
-  it("uses ceil-rounding so a sub-cent cost never rounds down", () => {
+  it("uses ceil-rounding so a sub-cent cost never rounds down", async () => {
     // 1 chunk on the cheapest chain is well under 1 micro-USDC;
     // the function still emits at least 1n micro-USDC because
     // Math.ceil rounds up zero/ultra-small values.
-    const cost = computeAnchorCostMicroUsdc(["solana:mainnet"], 1);
+    const cost = await computeAnchorCostMicroUsdc(["solana:mainnet"], 1);
     expect(cost).toBeGreaterThanOrEqual(1n);
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatCostUsd } from "@/lib/mock/costs";
+import { formatCostUsd } from "@/lib/costs";
 import { serializeByokKey } from "@/lib/server/byok";
 
 /** Two small pure helpers that ride along with the anchor service.
