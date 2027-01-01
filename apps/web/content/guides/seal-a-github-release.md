@@ -9,7 +9,7 @@ related: /compare/fileonchain-vs-github-artifact-attestations, /compare/fileonch
 
 ## Before you start
 
-The action is a starter. It is not on the GitHub Marketplace, and it installs the SDK from the FileOnChain repository on each run because the packages are not on npm yet. That adds about a minute on a hosted runner. Expect its inputs to change, and pin a commit if you need stability.
+The action is a starter. It is not on the GitHub Marketplace, and it installs the SDK from the FileOnChain repository on each run. That adds about a minute on a hosted runner. Expect its inputs to change, and pin a commit if you need stability.
 
 It runs on this project's own [releases](https://github.com/FileOnchain/fileonchain-org/releases).
 

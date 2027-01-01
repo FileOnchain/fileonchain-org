@@ -60,7 +60,7 @@ const DEVELOPER_TOOLING = [
     href: "https://github.com/FileOnchain/fileonchain-org/tree/main/.github/actions/seal-release",
     status: "Starter",
     variant: "info",
-    body: "Hashes release artifacts into a manifest, seals it with the reference SDK, attaches the envelope to the GitHub Release, and appends the badge to the notes. Runs on this repository's own releases; not on the Marketplace, and it installs the SDK from the monorepo because the packages are not on npm yet.",
+    body: "Hashes release artifacts into a manifest, seals it with the reference SDK, attaches the envelope to the GitHub Release, and appends the badge to the notes. Runs on this repository's own releases; not on the Marketplace, and it installs the SDK from the monorepo on each run.",
   },
 ] as const;
 

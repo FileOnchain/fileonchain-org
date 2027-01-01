@@ -1,5 +1,3 @@
-import { buildFromRepo } from "@/lib/snippets/install";
-
 /**
  * CLI snippet for the homepage quickstart: the verify command plus a
  * trimmed transcript of its real output. The lines are taken from running
@@ -9,10 +7,7 @@ import { buildFromRepo } from "@/lib/snippets/install";
  * invented. The
  * result word is the verifier's own status, never a bare "verified".
  */
-export const CLI_QUICKSTART_SNIPPET = `# Not on npm yet: build it from the repository
-${buildFromRepo("@fileonchain/verify")}
-
-$ node packages/verify/dist/cli.js verify evidence.json --artifact report.md
+export const CLI_QUICKSTART_SNIPPET = `$ npx -y -p @fileonchain/verify fileonchain verify evidence.json --artifact report.md
 
 [schema]
   ✓ schema              pass     evidence envelope v1 · profile org.fileonchain.agent/v1
