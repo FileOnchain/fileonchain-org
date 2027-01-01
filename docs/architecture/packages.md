@@ -57,7 +57,7 @@ The pnpm workspace monorepo:
   artifacts into a manifest, seals it with `@fileonchain/sdk/evidence`,
   verifies, attaches to the GitHub Release, appends the badge. Dogfooded
   by `.github/workflows/seal-release.yml`. Installs the SDK from the
-  monorepo at run time because the packages are not on npm yet.
+  monorepo at run time, not from npm.
 - **`contracts/`** — one directory per runtime (`evm/` Foundry, `aptos/` +
   `sui/` Move, `starknet/` Cairo, `near/` Rust) — see `contracts/README.md`.
   All five are **anchor-only**: free event-carrier writes for the versioned

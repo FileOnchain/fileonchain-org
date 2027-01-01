@@ -6,10 +6,9 @@ append a status badge to the release notes.
 
 **Status: starter.** The action runs in this repository's own
 [`seal-release` workflow](../../workflows/seal-release.yml) on every
-published release. It is not on the GitHub Marketplace and the
-`@fileonchain/*` packages are not on npm yet, so the action installs a
-filtered slice of this monorepo at run time (about a minute on a hosted
-runner). Treat the interface as unstable until it is published as a
+published release. It is not on the GitHub Marketplace. It
+installs a filtered slice of this monorepo at run time instead of the npm
+packages (about a minute on a hosted runner). Treat the interface as unstable until it is published as a
 standalone action.
 
 ## What it produces
