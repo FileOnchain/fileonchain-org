@@ -37,6 +37,17 @@ export const users = pgTable("user", {
   email: text("email").unique(),
   emailVerified: timestamp("emailVerified", { mode: "date" }),
   image: text("image"),
+  /** Sign-up time. Null only for accounts older than this column that left no
+   *  dated record to derive it from (migration 0012). */
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow(),
+  /** Last change to the fields above. Drizzle sets it on every update that
+   *  does not set it itself, so a write that is not a profile change must
+   *  keep the current value (see `lib/server/last-visit.ts`). */
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+  /** Last signed-in session read, recorded at most once an hour. */
+  lastVisitAt: timestamp("last_visit_at", { withTimezone: true }),
 });
 
 export const accounts = pgTable(
