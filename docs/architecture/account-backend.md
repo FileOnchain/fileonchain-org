@@ -22,6 +22,11 @@ chain-side operations behind it stay mock:
   can't sign in yet. Client proof collection is `hooks/useWalletProof.ts`.
   Guards: `app/dashboard/layout.tsx` server layout redirect + `requireUser()`
   in routes — **no Edge middleware** (Neon driver is Node-only).
+  The `user` table carries `created_at`, `updated_at` (name, email or image
+  changes) and `last_visit_at`, which the `session` callback writes through
+  `lib/server/last-visit.ts` at most once an hour. API-key calls are not
+  visits. Auth.js selects every `user` column, so a migration that adds one
+  must run before the deploy that uses it.
 - **Services** — `src/lib/server/*`: `credits.ts` (ledger, advisory-lock
   debits), `api-keys.ts` (hashed `fok_` keys), `anchor-service.ts` +
   `anchor-worker.ts` (server-side anchoring shared by `/api/uploads` and

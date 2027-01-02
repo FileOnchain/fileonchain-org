@@ -16,6 +16,7 @@ import {
 import { env } from "@/lib/env";
 import { isWalletFamily } from "@/lib/auth/wallet-message";
 import { verifyWalletSignature } from "@/lib/auth/verify-wallet";
+import { recordVisit } from "@/lib/server/last-visit";
 
 export interface OAuthProviderInfo {
   id: "google" | "github";
@@ -189,7 +190,10 @@ export const authConfig: NextAuthConfig = {
       return token;
     },
     session({ session, token }) {
-      if (token.sub) session.user.id = token.sub;
+      if (token.sub) {
+        session.user.id = token.sub;
+        recordVisit(token.sub);
+      }
       return session;
     },
   },
