@@ -33,6 +33,7 @@ format regular:
 
 ### SDK
 
+- All 19 `@fileonchain/*` packages are on npm, first version `0.1.0`
 - The MCP server runs from a built clone again: its bundle was missing
   `@fileonchain/verify`, so `node packages/mcp/dist/index.js` stopped with
   a module error at startup
@@ -114,9 +115,8 @@ format regular:
   only to the addresses they checked. The host was resolved a second time
   for the connection, so a DNS answer that changed in between could point
   them at an internal address
-- Install snippets for the SDK, the verifier CLI, and the MCP server now
-  build from the repository. They used npm commands for packages that are
-  not on npm yet
+- Install snippets for the SDK, the verifier CLI, and the MCP server use
+  the packages on npm
 - The homepage hero is now a live 3D digest: type any text and the 256
   sapphire blades of a turned seal redraw its real SHA-256, hashed in the
   browser. The seal assembles as the page opens and comes apart in layers

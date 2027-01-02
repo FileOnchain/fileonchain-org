@@ -18,16 +18,15 @@ If the evidence is published at a public address, a link does the first two step
 
 ## On the command line
 
-Use this for scripts, for air-gapped machines, or when you would rather read the code that does the checking. The packages are not on npm yet, so build the verifier from the public repository. You need Node.js 22.18 or newer and pnpm.
+Use this for scripts, for air-gapped machines, or when you would rather read the code that does the checking. You need Node.js 22.18 or newer. Install the verifier once while you are online; after that it checks evidence without a connection.
 
 ```sh
-git clone https://github.com/FileOnchain/fileonchain-org
-cd fileonchain-org
-pnpm install
-pnpm --filter "@fileonchain/verify..." build
+npm install -g @fileonchain/verify
 
-node packages/verify/dist/cli.js verify evidence.json --artifact report.pdf
+fileonchain verify evidence.json --artifact report.pdf
 ```
+
+The source is in [`packages/verify`](https://github.com/FileOnchain/fileonchain-org/tree/main/packages/verify).
 
 | Flag | Effect |
 | --- | --- |

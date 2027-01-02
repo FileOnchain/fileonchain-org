@@ -104,9 +104,17 @@ const ChangelogPage = async () => {
           <dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
             Packages
           </dt>
-          <dd className="mt-1 text-sm font-semibold text-foreground">Not on npm yet</dd>
+          <dd className="mt-1 text-sm font-semibold text-foreground">On npm</dd>
           <dd className="mt-1 text-xs text-muted">
-            Install from the monorepo for now.{" "}
+            <a
+              href="https://www.npmjs.com/org/fileonchain"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-4 hover:text-foreground hover:underline"
+            >
+              @fileonchain
+            </a>
+            .{" "}
             <Link href="/docs" className="underline-offset-4 hover:text-foreground hover:underline">
               SDK documentation
             </Link>

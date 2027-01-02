@@ -549,8 +549,8 @@ const DocsPage = () => (
         </p>
         <CodeBlock title="terminal" language="sh" code={MCP_CLAUDE_CODE_SNIPPET} />
         <p className="max-w-[70ch] text-sm leading-relaxed text-muted md:text-base">
-          Cursor, Claude Desktop, and other JSON-configured clients use the same
-          build. Replace the path with the location of your clone:
+          Cursor, Claude Desktop, and other JSON-configured clients run
+          the same package:
         </p>
         <CodeBlock title="mcp-config.json" language="json" code={MCP_CONFIG_SNIPPET} />
         <p className="max-w-[70ch] text-sm leading-relaxed text-muted md:text-base">
@@ -610,8 +610,7 @@ const DocsPage = () => (
           Without a signing key the envelope proves integrity and time only;
           with an ed25519 seed the workflow signs both the artifact and the
           envelope. Status: starter, it runs on this repository&apos;s own
-          releases and installs the SDK from the monorepo because the packages
-          are not on npm yet.
+          releases and installs the SDK from the monorepo on each run.
         </p>
         <CodeBlock title=".github/workflows/release.yml" language="yaml" code={SEAL_ACTION_SNIPPET} />
       </section>

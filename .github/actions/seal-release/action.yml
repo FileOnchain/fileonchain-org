@@ -7,7 +7,7 @@ description: >-
 author: FileOnChain
 
 # Starter composite action. It runs the monorepo's own SDK straight from
-# the workspace (the @fileonchain/* packages are not on npm yet), so the
+# the workspace instead of the npm packages, so the
 # first step installs a filtered slice of this repository. Use it from
 # another repository as
 #   uses: FileOnchain/fileonchain-org/.github/actions/seal-release@main

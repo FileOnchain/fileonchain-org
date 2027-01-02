@@ -18,7 +18,7 @@ updated: 2026-12-23
 | Proof file | `.ots`, a binary proof for one file | `evidence.json`, readable JSON |
 | Signatures inside the proof | No | Artifact and envelope signatures, reported separately |
 | Checking the time | The command-line client needs a local Bitcoin Core node. The website has a browser verifier | Read the transaction in an explorer. The verifier decodes EVM anchors itself with `--online` |
-| Track record | In use for many years, with a stable format | A young project. The packages are not on npm yet |
+| Track record | In use for many years, with a stable format | A young project. The first npm release was in January 2027 |
 
 OpenTimestamps details come from its [client README](https://github.com/opentimestamps/opentimestamps-client) and [website](https://opentimestamps.org/), read in December 2026.
 

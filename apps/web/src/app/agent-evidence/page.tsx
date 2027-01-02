@@ -196,7 +196,7 @@ const AgentEvidencePage = () => (
         API. Add it to Claude Code:
       </p>
       <CodeBlock className="mt-4" title="terminal" language="sh" code={MCP_CLAUDE_CODE_SNIPPET} />
-      <p className="mt-3 max-w-[70ch] text-sm text-muted">Or to Cursor and other JSON-configured clients, with the path to your clone:</p>
+      <p className="mt-3 max-w-[70ch] text-sm text-muted">Or to Cursor and other JSON-configured clients:</p>
       <CodeBlock className="mt-3" title="mcp.json" language="json" code={MCP_CONFIG_SNIPPET} />
     </section>
 

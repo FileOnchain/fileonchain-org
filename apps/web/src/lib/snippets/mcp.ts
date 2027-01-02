@@ -1,10 +1,7 @@
-import { buildFromRepo } from "@/lib/snippets/install";
-
 /**
  * MCP install snippets for `@fileonchain/mcp`, shared by the homepage
  * quickstart, /docs, /agent-evidence and /integrations so the four never
  * drift apart. Client-safe: plain string constants, no server imports.
- * The package is not on npm, so the server runs from a built clone.
  *
  * The MCP server is a FileOnChain Cloud + reference-SDK integration, not
  * part of the Evidence Protocol. Every surface that shows these snippets
@@ -12,21 +9,15 @@ import { buildFromRepo } from "@/lib/snippets/install";
  * verifier as the CLI, and only the anchoring tools need an API key.
  */
 
-/** Build the server from the repository, then register it with the Claude Code CLI. */
-export const MCP_CLAUDE_CODE_SNIPPET = `# Not on npm yet: build it from the repository
-${buildFromRepo("@fileonchain/mcp")}
+/** Register the server with the Claude Code CLI. */
+export const MCP_CLAUDE_CODE_SNIPPET = "claude mcp add fileonchain -- npx -y @fileonchain/mcp";
 
-claude mcp add fileonchain -- node "$PWD/packages/mcp/dist/index.js"`;
-
-/**
- * `mcpServers` entry for Cursor, Claude Desktop, and other JSON-configured
- * clients. The path is a placeholder for the built clone.
- */
+/** `mcpServers` entry for Cursor, Claude Desktop, and other JSON-configured clients. */
 export const MCP_CONFIG_SNIPPET = `{
   "mcpServers": {
     "fileonchain": {
-      "command": "node",
-      "args": ["/absolute/path/to/fileonchain-org/packages/mcp/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "@fileonchain/mcp"],
       "env": { "FILEONCHAIN_API_KEY": "\${FILEONCHAIN_API_KEY}" }
     }
   }

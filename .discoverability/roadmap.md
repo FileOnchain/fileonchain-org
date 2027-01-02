@@ -29,8 +29,8 @@ Updated 2026-12-30. Mode: iterate.
 ## Next
 | # | Skill | Why (evidence) | Pages or fixes | Potential | Confidence | Effort | Risk | Status |
 |---|-------|----------------|----------------|-----------|------------|--------|------|--------|
-| 8 | (packages) | `@fileonchain/*` returns 404 on npm; the site now shows from-repo commands, see `docs/deploy/npm-publishing.md` | 1 | 3 | 3 | 2 | none | blocked: owner publishes |
-| 10 | how-to-pages | MCP setup guide for Claude and Cursor. The server runs from a clone since #601 | 1 | 2 | 2 | 1 | none | todo |
+| 8 | (packages) | `@fileonchain/*` returned 404 on npm. 0.1.0 is published and the site shows the npm commands, see `docs/deploy/npm-publishing.md` | 1 | 3 | 3 | 2 | none | PR open |
+| 10 | how-to-pages | MCP setup guide for Claude and Cursor. The server runs with `npx -y @fileonchain/mcp` | 1 | 2 | 2 | 1 | none | todo |
 
 ## Later and on a cadence
 - Quarterly: re-read the sources cited on comparison pages and move `updated`.
